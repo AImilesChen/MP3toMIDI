@@ -77,8 +77,8 @@ export default function TermsPage() {
           <h2 className="font-display text-xl font-bold text-ink">7. Contact</h2>
           <p>
             For questions regarding these Terms or copyright inquiries, please contact{" "}
-            <a href="mailto:privacy@mp3tomidi.cc" className="font-medium text-accent-hover underline">
-              privacy@mp3tomidi.cc
+            <a href="mailto:support@mp3tomidi.cc" className="font-medium text-accent-hover underline">
+              support@mp3tomidi.cc
             </a>
             .
           </p>

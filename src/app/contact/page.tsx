@@ -26,10 +26,10 @@ export default function ContactPage() {
             Include your browser name and device type if you are reporting an audio decoding or conversion issue.
           </p>
           <a
-            href="mailto:privacy@mp3tomidi.cc"
+            href="mailto:support@mp3tomidi.cc"
             className="inline-flex min-h-11 items-center font-mono text-sm font-semibold text-accent-hover underline"
           >
-            privacy@mp3tomidi.cc
+            support@mp3tomidi.cc
           </a>
         </div>
 
@@ -39,8 +39,8 @@ export default function ContactPage() {
           </h2>
           <p className="text-sm text-ink-secondary">
             MP3toMIDI.cc processes user-selected audio strictly inside the user&apos;s own browser and does not host or distribute audio files. If you believe any static content on this website infringes your copyright, email{" "}
-            <a href="mailto:privacy@mp3tomidi.cc" className="font-medium text-accent-hover underline">
-              privacy@mp3tomidi.cc
+            <a href="mailto:support@mp3tomidi.cc" className="font-medium text-accent-hover underline">
+              support@mp3tomidi.cc
             </a>{" "}
             with the exact URL and details of the work, and we will review and respond promptly.
           </p>

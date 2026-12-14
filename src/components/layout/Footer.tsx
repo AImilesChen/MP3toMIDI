@@ -90,8 +90,8 @@ export function Footer() {
         <div className="space-y-1.5 border-t border-hairline pt-6 text-xs text-ink-muted">
           <p>
             © 2026 MP3toMIDI.cc. All rights reserved. Contact:{" "}
-            <a href="mailto:privacy@mp3tomidi.cc" className="underline hover:text-ink">
-              privacy@mp3tomidi.cc
+            <a href="mailto:support@mp3tomidi.cc" className="underline hover:text-ink">
+              support@mp3tomidi.cc
             </a>
           </p>
           <p>

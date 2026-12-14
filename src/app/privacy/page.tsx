@@ -84,8 +84,8 @@ export default function PrivacyPage() {
           </p>
           <p>
             To exercise any of these rights, email us at{" "}
-            <a href="mailto:privacy@mp3tomidi.cc" className="font-medium text-accent-hover underline">
-              privacy@mp3tomidi.cc
+            <a href="mailto:support@mp3tomidi.cc" className="font-medium text-accent-hover underline">
+              support@mp3tomidi.cc
             </a>
             . We will respond within 30 days.
           </p>
@@ -102,8 +102,8 @@ export default function PrivacyPage() {
           <h2 className="font-display text-xl font-bold text-ink">7. Contact Us</h2>
           <p>
             For questions about this Privacy Policy, please contact{" "}
-            <a href="mailto:privacy@mp3tomidi.cc" className="font-medium text-accent-hover underline">
-              privacy@mp3tomidi.cc
+            <a href="mailto:support@mp3tomidi.cc" className="font-medium text-accent-hover underline">
+              support@mp3tomidi.cc
             </a>
             .
           </p>
