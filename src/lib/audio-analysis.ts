@@ -102,12 +102,60 @@ export function transposeKeyLabel(
   rootIndex: number,
   scale: "Major" | "Minor",
   semitones: number
-): { label: string; camelotCode: string } {
+): { rootIndex: number; label: string; camelotCode: string } {
   const shifted = ((rootIndex + semitones) % 12 + 12) % 12;
   return {
+    rootIndex: shifted,
     label: `${PITCH_CLASS_NAMES[shifted]} ${scale}`,
     camelotCode: scale === "Major" ? CAMELOT_MAJOR[shifted] : CAMELOT_MINOR[shifted],
   };
+}
+
+const MAJOR_INTERVALS = [0, 2, 4, 5, 7, 9, 11];
+const MINOR_INTERVALS = [0, 2, 3, 5, 7, 8, 10];
+
+export function getScaleNotes(
+  rootIndex: number,
+  scale: "Major" | "Minor"
+): { noteIndices: number[]; noteNames: string[] } {
+  const intervals = scale === "Major" ? MAJOR_INTERVALS : MINOR_INTERVALS;
+  const noteIndices = intervals.map((iv) => (rootIndex + iv) % 12);
+  return {
+    noteIndices,
+    noteNames: noteIndices.map((idx) => PITCH_CLASS_NAMES[idx]),
+  };
+}
+
+export function getCompatibleCamelotKeys(
+  rootIndex: number,
+  scale: "Major" | "Minor"
+): Array<{ relation: string; label: string; camelotCode: string }> {
+  // Fifth up (+7 semitones = Camelot +1), Fourth up (+5 semitones = Camelot -1), Relative (-3/+3)
+  const fifthUp = (rootIndex + 7) % 12;
+  const fifthDown = (rootIndex + 5) % 12;
+  const relativeRoot = scale === "Major" ? (rootIndex + 9) % 12 : (rootIndex + 3) % 12;
+  const relativeScale: "Major" | "Minor" = scale === "Major" ? "Minor" : "Major";
+
+  const codeOf = (r: number, s: "Major" | "Minor") =>
+    s === "Major" ? CAMELOT_MAJOR[r] : CAMELOT_MINOR[r];
+
+  return [
+    {
+      relation: "Relative Key",
+      label: `${PITCH_CLASS_NAMES[relativeRoot]} ${relativeScale}`,
+      camelotCode: codeOf(relativeRoot, relativeScale),
+    },
+    {
+      relation: "Energy Up (+1)",
+      label: `${PITCH_CLASS_NAMES[fifthUp]} ${scale}`,
+      camelotCode: codeOf(fifthUp, scale),
+    },
+    {
+      relation: "Energy Down (-1)",
+      label: `${PITCH_CLASS_NAMES[fifthDown]} ${scale}`,
+      camelotCode: codeOf(fifthDown, scale),
+    },
+  ];
 }
 
 // Krumhansl-Schmuckler key profiles

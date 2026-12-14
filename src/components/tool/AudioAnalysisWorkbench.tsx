@@ -7,6 +7,8 @@ import {
   detectBpm,
   detectChords,
   detectKey,
+  getCompatibleCamelotKeys,
+  getScaleNotes,
   getTempoMarking,
   PITCH_CLASS_NAMES,
   transposeKeyLabel,
@@ -99,16 +101,38 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
   const [semitoneShift, setSemitoneShift] = useState(0);
   const [copied, setCopied] = useState(false);
 
+  // BPM Finder exclusive: Metronome & Tap Tempo
+  const [metronomeOn, setMetronomeOn] = useState(false);
+  const [metronomeBeat, setMetronomeBeat] = useState(0);
+  const [tapTimestamps, setTapTimestamps] = useState<number[]>([]);
+  const [tapBpm, setTapBpm] = useState<number | null>(null);
+
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const audioElRef = useRef<HTMLAudioElement | null>(null);
   const stopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const metroTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const metroCtxRef = useRef<AudioContext | null>(null);
+
+  const stopMetronome = useCallback(() => {
+    setMetronomeOn(false);
+    setMetronomeBeat(0);
+    if (metroTimerRef.current) {
+      clearInterval(metroTimerRef.current);
+      metroTimerRef.current = null;
+    }
+    if (metroCtxRef.current) {
+      void metroCtxRef.current.close().catch(() => undefined);
+      metroCtxRef.current = null;
+    }
+  }, []);
 
   useEffect(() => {
     return () => {
       if (audioUrl) URL.revokeObjectURL(audioUrl);
       if (stopTimerRef.current) clearTimeout(stopTimerRef.current);
+      stopMetronome();
     };
-  }, [audioUrl]);
+  }, [audioUrl, stopMetronome]);
 
   // Sync speed slider with native audio player playbackRate
   useEffect(() => {
@@ -229,6 +253,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
   };
 
   const handleReset = () => {
+    stopMetronome();
     if (stopTimerRef.current) clearTimeout(stopTimerRef.current);
     if (audioUrl) URL.revokeObjectURL(audioUrl);
     setFileName(null);
@@ -242,7 +267,68 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
     setSpeedMultiplier(1.0);
     setSemitoneShift(0);
     setCopied(false);
+    setTapTimestamps([]);
+    setTapBpm(null);
     if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  const handleToggleMetronome = (targetBpm: number) => {
+    if (metronomeOn) {
+      stopMetronome();
+      return;
+    }
+    const safeBpm = Math.max(40, Math.min(240, targetBpm || 100));
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext })
+        .webkitAudioContext;
+    const ctx = new AudioCtx();
+    metroCtxRef.current = ctx;
+
+    let beat = 0;
+    const playClick = (accent: boolean) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = accent ? 1180 : 820;
+      gain.gain.setValueAtTime(accent ? 0.35 : 0.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.05);
+    };
+
+    playClick(true);
+    setMetronomeBeat(1);
+    setMetronomeOn(true);
+
+    metroTimerRef.current = setInterval(() => {
+      beat = (beat + 1) % 4;
+      playClick(beat === 0);
+      setMetronomeBeat(beat + 1);
+    }, Math.round((60 / safeBpm) * 1000));
+  };
+
+  const handleTapTempo = () => {
+    const now = performance.now();
+    setTapTimestamps((prev) => {
+      const recent =
+        prev.length > 0 && now - prev[prev.length - 1] > 2500
+          ? [now]
+          : [...prev.slice(-7), now];
+      if (recent.length >= 2) {
+        let sumDiff = 0;
+        for (let i = 1; i < recent.length; i++) {
+          sumDiff += recent[i] - recent[i - 1];
+        }
+        const avgMs = sumDiff / (recent.length - 1);
+        if (avgMs > 0) {
+          setTapBpm(Math.round(60000 / avgMs));
+        }
+      }
+      return recent;
+    });
   };
 
   const handleCopyReport = async () => {
@@ -570,31 +656,158 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
               </div>
             </div>
 
-            {/* Chromagram Bar Chart (shown on Key Finder) */}
-            {mode === "key" ? (
-              <div className="space-y-2">
-                <span className="block font-mono text-xs text-studio-muted">
-                  12-PITCH-CLASS ENERGY PROFILE (CHROMAGRAM)
-                </span>
-                <div className="grid grid-cols-12 items-end gap-1.5 rounded-lg border border-studio-border bg-[#141312] p-3 pt-5">
-                  {keyResult.chroma.map((val, i) => (
-                    <div
-                      key={PITCH_CLASS_NAMES[i]}
-                      className="flex flex-col items-center gap-1.5"
-                    >
-                      <div className="flex h-20 w-full items-end">
-                        <div
-                          style={{ height: `${Math.max(8, Math.round(val * 100))}%` }}
-                          className={`w-full rounded-t ${
-                            val >= 0.7 ? "bg-accent" : "bg-[#57534E]"
+            {/* BPM Finder Exclusive: Metronome Click + Tap Tempo */}
+            {mode === "bpm" ? (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="rounded-[12px] border border-studio-border bg-[#141312] p-4">
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs uppercase tracking-wider text-studio-muted">
+                      Metronome Check ({liveRoundedBpm} BPM)
+                    </span>
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                      {[1, 2, 3, 4].map((b) => (
+                        <span
+                          key={b}
+                          className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                            metronomeOn && metronomeBeat === b
+                              ? b === 1
+                                ? "bg-accent"
+                                : "bg-amber-400"
+                              : "bg-[#2E2B28]"
                           }`}
                         />
-                      </div>
-                      <span className="font-mono text-[10px] text-studio-muted">
-                        {PITCH_CLASS_NAMES[i]}
-                      </span>
+                      ))}
                     </div>
-                  ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleMetronome(liveRoundedBpm)}
+                    className={`min-h-11 w-full rounded-lg font-display text-sm font-semibold transition-colors ${
+                      metronomeOn
+                        ? "bg-accent text-white hover:bg-accent-hover"
+                        : "border border-[#3F3B36] bg-[#1E1C1A] text-studio-text hover:border-accent"
+                    }`}
+                  >
+                    {metronomeOn
+                      ? "Stop Metronome Click"
+                      : `Play ${liveRoundedBpm} BPM Click`}
+                  </button>
+                </div>
+
+                <div className="rounded-[12px] border border-studio-border bg-[#141312] p-4">
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs uppercase tracking-wider text-studio-muted">
+                      Manual Tap Tempo
+                    </span>
+                    <span className="font-mono text-xs font-semibold text-accent">
+                      {tapBpm ? `${tapBpm} BPM` : "Tap 3+ times"}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleTapTempo}
+                      className="min-h-11 flex-1 rounded-lg border border-[#3F3B36] bg-[#1E1C1A] font-display text-sm font-semibold text-studio-text transition-colors hover:border-accent active:bg-accent active:text-white"
+                    >
+                      Tap Beat Here
+                    </button>
+                    {tapBpm ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTapTimestamps([]);
+                          setTapBpm(null);
+                        }}
+                        className="min-h-11 rounded-lg border border-studio-border px-3 font-mono text-xs text-studio-muted hover:text-studio-text"
+                      >
+                        Reset
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
+            ) : null}
+
+            {/* Key Finder Exclusive: Scale Notes + Compatible Camelot Keys + Chromagram */}
+            {mode === "key" ? (
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {/* Scale Notes Mini Keyboard */}
+                  <div className="rounded-[12px] border border-studio-border bg-[#141312] p-4">
+                    <span className="mb-2 block font-mono text-xs uppercase tracking-wider text-studio-muted">
+                      Notes in {liveKey.label}
+                    </span>
+                    <div className="mb-3 flex flex-wrap gap-1.5">
+                      {getScaleNotes(liveKey.rootIndex, keyResult.primary.scale).noteNames.map(
+                        (noteName, idx) => (
+                          <span
+                            key={`${noteName}-${idx}`}
+                            className={`rounded-md px-2.5 py-1 font-mono text-xs font-semibold ${
+                              idx === 0
+                                ? "bg-accent text-white"
+                                : "border border-studio-border bg-[#1E1C1A] text-studio-text"
+                            }`}
+                          >
+                            {noteName}
+                          </span>
+                        )
+                      )}
+                    </div>
+                    <p className="text-xs text-studio-muted">
+                      Root note highlighted in orange. Use these 7 notes for melodies, solos, or basslines.
+                    </p>
+                  </div>
+
+                  {/* Harmonic Mixing Compatible Keys */}
+                  <div className="rounded-[12px] border border-studio-border bg-[#141312] p-4">
+                    <span className="mb-2 block font-mono text-xs uppercase tracking-wider text-studio-muted">
+                      Harmonic Mixing Compatible Keys
+                    </span>
+                    <div className="space-y-2">
+                      {getCompatibleCamelotKeys(
+                        liveKey.rootIndex,
+                        keyResult.primary.scale
+                      ).map((compat) => (
+                        <div
+                          key={compat.relation}
+                          className="flex items-center justify-between text-xs"
+                        >
+                          <span className="text-studio-muted">{compat.relation}</span>
+                          <span className="font-mono font-semibold text-studio-text">
+                            {compat.label}{" "}
+                            <span className="text-accent">({compat.camelotCode})</span>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* 12-Pitch-Class Chromagram */}
+                <div className="space-y-2">
+                  <span className="block font-mono text-xs text-studio-muted">
+                    12-PITCH-CLASS ENERGY PROFILE (CHROMAGRAM)
+                  </span>
+                  <div className="grid grid-cols-12 items-end gap-1.5 rounded-lg border border-studio-border bg-[#141312] p-3 pt-5">
+                    {keyResult.chroma.map((val, i) => (
+                      <div
+                        key={PITCH_CLASS_NAMES[i]}
+                        className="flex flex-col items-center gap-1.5"
+                      >
+                        <div className="flex h-20 w-full items-end">
+                          <div
+                            style={{ height: `${Math.max(8, Math.round(val * 100))}%` }}
+                            className={`w-full rounded-t ${
+                              val >= 0.7 ? "bg-accent" : "bg-[#57534E]"
+                            }`}
+                          />
+                        </div>
+                        <span className="font-mono text-[10px] text-studio-muted">
+                          {PITCH_CLASS_NAMES[i]}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             ) : null}
