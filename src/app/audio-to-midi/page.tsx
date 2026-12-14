@@ -98,10 +98,10 @@ export default function AudioToMidiPage() {
             id="audio-formats-heading"
             className="mb-3 font-display text-2xl font-bold text-ink sm:text-3xl"
           >
-            Audio Format Compatibility &amp; Best Practices
+            Audio to MIDI Format Compatibility &amp; Best Practices
           </h2>
           <p className="mb-8 max-w-[66ch] text-base text-ink-secondary">
-            All decoding happens natively inside your browser via Web Audio API. Here is the current format support matrix and how to get the cleanest transcription.
+            Our online Audio to MIDI converter decodes recordings natively inside your browser via Web Audio API. Check the table below to see which audio formats work best for Audio to MIDI transcription.
           </p>
 
           <div className="overflow-x-auto rounded-[14px] border border-hairline bg-surface">
@@ -141,31 +141,31 @@ export default function AudioToMidiPage() {
             id="audio-tips-heading"
             className="mb-8 font-display text-2xl font-bold text-ink sm:text-3xl"
           >
-            3 Quick Ways to Get Cleaner Audio-to-MIDI Results
+            3 Quick Ways to Get Cleaner Audio to MIDI Results
           </h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <article className="rounded-[14px] border border-hairline bg-surface p-6">
               <h3 className="mb-2 font-display text-lg font-bold text-ink">
-                1. Trim Out Drums &amp; Intros
+                1. Trim Out Drums Before Audio to MIDI
               </h3>
               <p className="text-sm text-ink-secondary">
-                Use the built-in Audio Trimmer to cut directly to the piano solo, acoustic verse, or vocal hook before converting.
+                Use the built-in Audio Trimmer to cut directly to the solo piano, acoustic guitar, or vocal hook before running Audio to MIDI conversion.
               </p>
             </article>
             <article className="rounded-[14px] border border-hairline bg-surface p-6">
               <h3 className="mb-2 font-display text-lg font-bold text-ink">
-                2. Pair With BPM &amp; Key Finders
+                2. Pair Audio to MIDI With BPM &amp; Key Finders
               </h3>
               <p className="text-sm text-ink-secondary">
-                Check the song&apos;s tempo and musical key first so you can snap your exported .mid file onto the right DAW grid and scale.
+                Detect your recording&apos;s tempo and musical key first so you can snap your exported .mid file cleanly onto the right DAW beat grid and scale.
               </p>
             </article>
             <article className="rounded-[14px] border border-hairline bg-surface p-6">
               <h3 className="mb-2 font-display text-lg font-bold text-ink">
-                3. Preview Before Importing
+                3. Preview Audio to MIDI Output Locally
               </h3>
               <p className="text-sm text-ink-secondary">
-                Inspect the Piano Roll and play the synthesized MIDI right in the browser to confirm the melody is captured before downloading.
+                Inspect every detected pitch on the Piano Roll and play back the synthesized MIDI right in your browser before downloading the .mid file.
               </p>
             </article>
           </div>

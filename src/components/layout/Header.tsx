@@ -220,44 +220,30 @@ export function Header() {
           </div>
 
           <Link
-            href="/bpm-finder"
-            className={`hidden min-h-11 items-center rounded-lg px-3 text-[0.92rem] font-medium transition-colors lg:inline-flex ${
-              pathname === "/bpm-finder"
-                ? "bg-accent-tint text-accent-hover"
-                : "text-ink-secondary hover:bg-subtle hover:text-ink"
-            }`}
+            href={navHref("#how-it-works")}
+            className="inline-flex min-h-11 items-center rounded-lg px-3.5 text-[0.94rem] font-medium text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
           >
-            BPM Finder
-          </Link>
-          <Link
-            href="/key-finder"
-            className={`hidden min-h-11 items-center rounded-lg px-3 text-[0.92rem] font-medium transition-colors lg:inline-flex ${
-              pathname === "/key-finder"
-                ? "bg-accent-tint text-accent-hover"
-                : "text-ink-secondary hover:bg-subtle hover:text-ink"
-            }`}
-          >
-            Key Finder
-          </Link>
-          <Link
-            href="/chord-detector"
-            className={`hidden min-h-11 items-center rounded-lg px-3 text-[0.92rem] font-medium transition-colors lg:inline-flex ${
-              pathname === "/chord-detector"
-                ? "bg-accent-tint text-accent-hover"
-                : "text-ink-secondary hover:bg-subtle hover:text-ink"
-            }`}
-          >
-            Chord Detector
+            How It Works
           </Link>
           <Link
             href={navHref("#faq")}
-            className="inline-flex min-h-11 items-center rounded-lg px-3 text-[0.92rem] font-medium text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
+            className="inline-flex min-h-11 items-center rounded-lg px-3.5 text-[0.94rem] font-medium text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
           >
             FAQ
           </Link>
           <Link
+            href="/about"
+            className={`inline-flex min-h-11 items-center rounded-lg px-3.5 text-[0.94rem] font-medium transition-colors ${
+              pathname === "/about"
+                ? "bg-accent-tint text-accent-hover"
+                : "text-ink-secondary hover:bg-subtle hover:text-ink"
+            }`}
+          >
+            About
+          </Link>
+          <Link
             href={navHref("#workbench")}
-            className="ml-1 inline-flex min-h-11 items-center rounded-lg bg-ink px-4 text-[0.92rem] font-semibold text-paper transition-colors hover:bg-accent hover:text-white"
+            className="ml-1 inline-flex min-h-11 items-center rounded-lg bg-ink px-4 text-[0.94rem] font-semibold text-paper transition-colors hover:bg-accent hover:text-white"
           >
             Convert Free
           </Link>

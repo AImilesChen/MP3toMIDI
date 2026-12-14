@@ -79,7 +79,7 @@ export default function ChordDetectorPage() {
             id="chord-steps-heading"
             className="mb-8 font-display text-2xl font-bold text-ink sm:text-3xl"
           >
-            Extract a Song&apos;s Chord Timeline in 3 Steps
+            How to Use Our Online Chord Detector in 3 Steps
           </h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <article className="rounded-[14px] border border-hairline bg-surface p-6">
@@ -132,7 +132,7 @@ export default function ChordDetectorPage() {
             id="chord-table-heading"
             className="mb-3 font-display text-2xl font-bold text-ink sm:text-3xl"
           >
-            Most Common Pop &amp; Acoustic Chord Progressions
+            Common Chord Progressions Spotted by Our Chord Detector
           </h2>
           <p className="mb-8 max-w-[66ch] text-base text-ink-secondary">
             Recognizing these five classic progressions makes it much faster to spot patterns when checking detected chords by ear.

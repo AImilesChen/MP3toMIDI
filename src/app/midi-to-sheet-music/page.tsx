@@ -94,7 +94,7 @@ export default function MidiToSheetMusicPage() {
             id="sheet-steps-heading"
             className="mb-8 font-display text-2xl font-bold text-ink sm:text-3xl"
           >
-            Read, Print &amp; Export Piano Notation in 3 Steps
+            How to Convert MIDI to Sheet Music Online in 3 Steps
           </h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <article className="rounded-[14px] border border-hairline bg-surface p-6">
@@ -147,7 +147,7 @@ export default function MidiToSheetMusicPage() {
             id="sheet-guide-heading"
             className="mb-8 font-display text-2xl font-bold text-ink sm:text-3xl"
           >
-            How Grand-Staff Splitting &amp; MusicXML Export Work
+            How MIDI to Sheet Music Grand-Staff Splitting &amp; MusicXML Work
           </h2>
 
           <div className="overflow-x-auto rounded-[14px] border border-hairline bg-surface">

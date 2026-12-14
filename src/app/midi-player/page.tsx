@@ -94,7 +94,7 @@ export default function MidiPlayerPage() {
             id="player-steps-heading"
             className="mb-8 font-display text-2xl font-bold text-ink sm:text-3xl"
           >
-            Open &amp; Listen to Any .mid File in 3 Steps
+            How to Use Our Online MIDI Player in 3 Steps
           </h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <article className="rounded-[14px] border border-hairline bg-surface p-6">
@@ -147,7 +147,7 @@ export default function MidiPlayerPage() {
             id="midi-audio-table-heading"
             className="mb-8 font-display text-2xl font-bold text-ink sm:text-3xl"
           >
-            MIDI (.mid) vs. Recorded Audio (MP3 / WAV)
+            Why You Need an Online MIDI Player (MIDI vs. MP3 / WAV)
           </h2>
 
           <div className="overflow-x-auto rounded-[14px] border border-hairline bg-surface">

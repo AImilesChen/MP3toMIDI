@@ -99,7 +99,7 @@ export default function WavToMidiPage() {
             id="wav-steps-heading"
             className="mb-8 font-display text-2xl font-bold text-ink sm:text-3xl"
           >
-            Convert Studio WAV Stems to MIDI in 3 Steps
+            How to Convert WAV to MIDI Online in 3 Steps
           </h2>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -155,10 +155,10 @@ export default function WavToMidiPage() {
             id="wav-compare-heading"
             className="mb-3 font-display text-2xl font-bold text-ink sm:text-3xl"
           >
-            WAV vs. MP3 for Audio-to-MIDI Transcription
+            WAV to MIDI vs. MP3 to MIDI: Which Gives Cleaner Notes?
           </h2>
           <p className="mb-8 max-w-[66ch] text-base text-ink-secondary">
-            When you have both a lossless WAV stem and a compressed MP3 bounce, choosing the WAV file usually gives pitch-detection models cleaner note onsets.
+            When you convert WAV to MIDI from a lossless PCM stem instead of a compressed MP3, pitch-detection models receive cleaner note attacks and fewer harmonic artifacts.
           </p>
 
           <div className="overflow-x-auto rounded-[14px] border border-hairline bg-surface">
@@ -180,6 +180,50 @@ export default function WavToMidiPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Use Our Free WAV to MIDI Converter */}
+      <section
+        aria-labelledby="wav-why-heading"
+        className="overflow-hidden border-b border-hairline py-16 sm:py-20"
+      >
+        <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <span className="mb-2 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
+            Built for Musicians &amp; Producers
+          </span>
+          <h2
+            id="wav-why-heading"
+            className="mb-8 font-display text-2xl font-bold text-ink sm:text-3xl"
+          >
+            Why Use Our Browser-Based WAV to MIDI Converter
+          </h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <article className="rounded-[14px] border border-hairline bg-surface p-6">
+              <h3 className="mb-2 font-display text-lg font-bold text-ink">
+                Zero Upload Wait on Large WAV Files
+              </h3>
+              <p className="text-sm text-ink-secondary">
+                Uncompressed WAV recordings can be 20–50 MB. Because our WAV to MIDI converter decodes audio locally in your browser, you skip slow server uploads completely.
+              </p>
+            </article>
+            <article className="rounded-[14px] border border-hairline bg-surface p-6">
+              <h3 className="mb-2 font-display text-lg font-bold text-ink">
+                Trim Stems Before WAV to MIDI Transcription
+              </h3>
+              <p className="text-sm text-ink-secondary">
+                Use the built-in Audio Trimmer to select only the piano chord progression, guitar riff, or vocal take you want to convert from WAV to MIDI.
+              </p>
+            </article>
+            <article className="rounded-[14px] border border-hairline bg-surface p-6">
+              <h3 className="mb-2 font-display text-lg font-bold text-ink">
+                DAW-Ready Standard .mid Export
+              </h3>
+              <p className="text-sm text-ink-secondary">
+                Preview every transcribed note on the Piano Roll and built-in synthesizer, then export a clean .mid file ready for Ableton Live, FL Studio, Logic Pro, or GarageBand.
+              </p>
+            </article>
           </div>
         </div>
       </section>

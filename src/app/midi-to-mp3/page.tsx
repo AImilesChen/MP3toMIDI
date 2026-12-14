@@ -89,7 +89,7 @@ export default function MidiToMp3Page() {
             id="midi-mp3-steps-heading"
             className="mb-8 font-display text-2xl font-bold text-ink sm:text-3xl"
           >
-            Render Playable MP3 Audio From MIDI in 3 Steps
+            How to Convert MIDI to MP3 Online in 3 Steps
           </h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <article className="rounded-[14px] border border-hairline bg-surface p-6">
@@ -142,7 +142,7 @@ export default function MidiToMp3Page() {
             id="midi-mp3-table-heading"
             className="mb-8 font-display text-2xl font-bold text-ink sm:text-3xl"
           >
-            MIDI vs. MP3 vs. WAV — Which Format Should You Use?
+            MIDI to MP3 vs. MIDI to WAV — Which Export Should You Choose?
           </h2>
 
           <div className="overflow-x-auto rounded-[14px] border border-hairline bg-surface">
