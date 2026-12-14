@@ -15,11 +15,48 @@ export type ConversionPhase =
   | "completed"
   | "failed";
 
+export type TranscriptionQuality = "clean" | "balanced" | "detailed";
+
+export const QUALITY_PRESETS: Record<
+  TranscriptionQuality,
+  {
+    label: string;
+    hint: string;
+    onsetThreshold: number;
+    frameThreshold: number;
+    minNoteLen: number;
+  }
+> = {
+  clean: {
+    label: "Clean",
+    hint: "Fewer ghost notes (best for noisy or dense tracks)",
+    onsetThreshold: 0.62,
+    frameThreshold: 0.42,
+    minNoteLen: 8,
+  },
+  balanced: {
+    label: "Balanced",
+    hint: "Recommended for most piano, guitar & vocal clips",
+    onsetThreshold: 0.5,
+    frameThreshold: 0.3,
+    minNoteLen: 5,
+  },
+  detailed: {
+    label: "Detailed",
+    hint: "Captures softer & faster notes (best for clean solo)",
+    onsetThreshold: 0.35,
+    frameThreshold: 0.2,
+    minNoteLen: 3,
+  },
+};
+
 export interface ConversionResult {
   notes: DetectedNote[];
   durationSec: number;
   midiBytes: Uint8Array;
   fileName: string;
+  quality?: TranscriptionQuality;
+  createdAt?: string;
 }
 
 const NOTE_NAMES = [
@@ -129,7 +166,8 @@ export async function transcribeAudioSegment(
   endSec: number,
   originalFileName: string,
   onPhase: (phase: ConversionPhase) => void,
-  onProgress: (percent: number | null) => void
+  onProgress: (percent: number | null) => void,
+  quality: TranscriptionQuality = "balanced"
 ): Promise<ConversionResult> {
   onPhase("processing_audio");
   onProgress(null);
@@ -172,7 +210,14 @@ export async function transcribeAudioSegment(
   onPhase("generating_midi");
   onProgress(null);
 
-  const rawNotes = outputToNotesPoly(frames, onsets, 0.5, 0.3, 5);
+  const preset = QUALITY_PRESETS[quality] ?? QUALITY_PRESETS.balanced;
+  const rawNotes = outputToNotesPoly(
+    frames,
+    onsets,
+    preset.onsetThreshold,
+    preset.frameThreshold,
+    preset.minNoteLen
+  );
   const notesWithBends = addPitchBendsToNoteEvents(contours, rawNotes);
   const timedNotes = noteFramesToTime(notesWithBends);
 
@@ -222,6 +267,11 @@ export async function transcribeAudioSegment(
     durationSec: maxEnd,
     midiBytes,
     fileName: sanitizeMidiFileName(originalFileName),
+    quality,
+    createdAt: new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    }),
   };
 }
 

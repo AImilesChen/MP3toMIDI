@@ -6,13 +6,16 @@ import {
   decodeAudioFile,
   extractWaveformPeaks,
   formatTime,
+  QUALITY_PRESETS,
   transcribeAudioSegment,
   type ConversionPhase,
   type ConversionResult,
+  type TranscriptionQuality,
 } from "@/lib/audio-to-midi";
 import { createMidiPlaybackController, type MidiPlaybackController } from "@/lib/midi-player";
 import { trackEvent } from "@/lib/analytics";
 import { PianoRoll } from "./PianoRoll";
+import { WaveformTrimmer } from "./WaveformTrimmer";
 
 interface WorkbenchProps {
   pageId: "home" | "wav-to-midi" | "audio-to-midi";
@@ -23,6 +26,8 @@ interface WorkbenchProps {
 
 const MAX_FILE_SIZE_MB = 50;
 const RECOMMENDED_MAX_SEC = 120;
+const SUPPORTED_EXTS = new Set(["mp3", "wav", "m4a", "ogg", "flac", "webm", "aac"]);
+const FORMAT_BADGES = ["MP3", "WAV", "M4A", "FLAC", "OGG"];
 
 const PHASE_LABELS: Record<ConversionPhase, string> = {
   idle: "LOCAL ENGINE · READY",
@@ -36,10 +41,11 @@ const PHASE_LABELS: Record<ConversionPhase, string> = {
 
 export function Workbench({
   pageId,
-  acceptAttr = ".mp3,.wav,audio/mpeg,audio/wav",
-  formatLabel = "MP3 · WAV (PCM) · Best on 15s–120s solo clips",
-  ctaLabel = "Select MP3 / WAV to Convert",
+  acceptAttr = ".mp3,.wav,.m4a,.ogg,.flac,.webm,audio/*",
+  formatLabel = "Best on 15s–120s solo piano, guitar, or vocal clips",
+  ctaLabel = "Select Audio File to Convert",
 }: WorkbenchProps) {
+  const [inputMode, setInputMode] = useState<"upload" | "record">("upload");
   const [dragActive, setDragActive] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
@@ -47,24 +53,33 @@ export function Workbench({
   const [waveform, setWaveform] = useState<number[]>([]);
   const [trimStart, setTrimStart] = useState(0);
   const [trimEnd, setTrimEnd] = useState(0);
+  const [quality, setQuality] = useState<TranscriptionQuality>("balanced");
+
+  // Mic recording state
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordSec, setRecordSec] = useState(0);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const recordChunksRef = useRef<Blob[]>([]);
+  const recordTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const [phase, setPhase] = useState<ConversionPhase>("idle");
   const [progressPct, setProgressPct] = useState<number | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [result, setResult] = useState<ConversionResult | null>(null);
+  const [history, setHistory] = useState<ConversionResult[]>([]);
 
   const [isPlayingMidi, setIsPlayingMidi] = useState(false);
   const [midiPlayhead, setMidiPlayhead] = useState(0);
   const [volume, setVolume] = useState(0.8);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const audioElRef = useRef<HTMLAudioElement | null>(null);
   const playerRef = useRef<MidiPlaybackController | null>(null);
 
   useEffect(() => {
     playerRef.current = createMidiPlaybackController();
     return () => {
       playerRef.current?.dispose();
+      if (recordTimerRef.current) clearInterval(recordTimerRef.current);
     };
   }, []);
 
@@ -92,15 +107,11 @@ export function Workbench({
 
       const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
       const isSupportedType =
-        ext === "mp3" ||
-        ext === "wav" ||
-        file.type === "audio/mpeg" ||
-        file.type === "audio/wav" ||
-        file.type === "audio/x-wav";
+        SUPPORTED_EXTS.has(ext) || file.type.startsWith("audio/");
 
       if (!isSupportedType) {
         setErrorMsg(
-          "Unsupported file format. Please choose a standard MP3 or WAV (PCM) file."
+          "Unsupported file format. Please choose an MP3, WAV, M4A, FLAC, or OGG audio file."
         );
         return;
       }
@@ -120,24 +131,77 @@ export function Workbench({
         setSelectedFile(file);
         setAudioUrl(nextUrl);
         setAudioBuffer(decoded);
-        setWaveform(extractWaveformPeaks(decoded, 72));
+        setWaveform(extractWaveformPeaks(decoded, 84));
         setTrimStart(0);
-        setTrimEnd(Number(Math.min(decoded.duration, decoded.duration).toFixed(1)));
+        setTrimEnd(Number(decoded.duration.toFixed(1)));
 
         trackEvent("upload_success", { page: pageId, format: ext || "audio" });
       } catch (err) {
         const code = err instanceof Error ? err.message : "";
         if (code === "EMPTY_FILE") {
-          setErrorMsg("This file appears to be empty. Please choose a valid MP3 or WAV file.");
+          setErrorMsg("This file appears to be empty. Please choose a valid audio file.");
         } else {
           setErrorMsg(
-            "Unable to decode this audio file in your browser. Please verify it is an undamaged MP3 or PCM WAV file."
+            "Unable to decode this audio file in your browser. Please verify it is an undamaged MP3, WAV, M4A, FLAC, or OGG file."
           );
         }
       }
     },
     [audioUrl, pageId, stopMidiPlayback]
   );
+
+  const handleStartRecording = async () => {
+    setErrorMsg(null);
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setErrorMsg("Microphone recording is not supported in this browser.");
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      recordChunksRef.current = [];
+      mediaRecorderRef.current = recorder;
+
+      recorder.ondataavailable = (e) => {
+        if (e.data.size > 0) recordChunksRef.current.push(e.data);
+      };
+
+      recorder.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        if (recordTimerRef.current) {
+          clearInterval(recordTimerRef.current);
+          recordTimerRef.current = null;
+        }
+        setIsRecording(false);
+        const blob = new Blob(recordChunksRef.current, {
+          type: recorder.mimeType || "audio/webm",
+        });
+        const timestamp = new Date().toISOString().slice(11, 19).replace(/:/g, "-");
+        const recordedFile = new File([blob], `mic-recording-${timestamp}.webm`, {
+          type: blob.type,
+        });
+        await handleFile(recordedFile);
+      };
+
+      recorder.start();
+      setRecordSec(0);
+      setIsRecording(true);
+      recordTimerRef.current = setInterval(() => {
+        setRecordSec((s) => s + 1);
+      }, 1000);
+    } catch {
+      setErrorMsg(
+        "Microphone access was denied. Allow mic permission in your browser to record locally."
+      );
+    }
+  };
+
+  const handleStopRecording = () => {
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
+      mediaRecorderRef.current.stop();
+    }
+  };
 
   const handleConvert = async () => {
     if (!audioBuffer || !selectedFile) return;
@@ -156,9 +220,11 @@ export function Workbench({
         trimEnd,
         selectedFile.name,
         setPhase,
-        setProgressPct
+        setProgressPct,
+        quality
       );
       setResult(output);
+      setHistory((prev) => [output, ...prev].slice(0, 5));
       trackEvent("conversion_success", { page: pageId });
       trackEvent("piano_roll_view", { page: pageId });
     } catch (err) {
@@ -169,7 +235,7 @@ export function Workbench({
       const msg = err instanceof Error ? err.message : "";
       if (msg === "NO_NOTES_DETECTED") {
         setErrorMsg(
-          "No clear musical notes were detected in this clip. Try a cleaner solo instrument or vocal section with less background noise."
+          "No clear musical notes were detected in this clip. Try switching Sensitivity to Detailed or trimming to a cleaner solo phrase."
         );
       } else {
         setErrorMsg(
@@ -184,7 +250,16 @@ export function Workbench({
     setErrorMsg(null);
     trackEvent("example_click", { page: pageId, location: "workbench" });
     const sample = await createSamplePianoResult();
-    setResult(sample);
+    const withTime: ConversionResult = {
+      ...sample,
+      quality: "balanced",
+      createdAt: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    };
+    setResult(withTime);
+    setHistory((prev) => [withTime, ...prev].slice(0, 5));
     setPhase("completed");
     trackEvent("piano_roll_view", { page: pageId });
   };
@@ -209,15 +284,15 @@ export function Workbench({
     );
   };
 
-  const handleDownloadMidi = () => {
-    if (!result) return;
-    const copy = new Uint8Array(result.midiBytes.byteLength);
-    copy.set(result.midiBytes);
+  const handleDownloadMidi = (target: ConversionResult | null = result) => {
+    if (!target) return;
+    const copy = new Uint8Array(target.midiBytes.byteLength);
+    copy.set(target.midiBytes);
     const blob = new Blob([copy], { type: "audio/midi" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = result.fileName;
+    a.download = target.fileName;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -227,6 +302,7 @@ export function Workbench({
 
   const handleResetAll = () => {
     stopMidiPlayback();
+    if (isRecording) handleStopRecording();
     if (audioUrl) URL.revokeObjectURL(audioUrl);
     setSelectedFile(null);
     setAudioUrl(null);
@@ -270,32 +346,73 @@ export function Workbench({
             className={`h-2 w-2 shrink-0 rounded-full ${
               phase === "failed"
                 ? "bg-red-500"
+                : isRecording
+                ? "animate-pulse bg-red-500"
                 : isBusy
                 ? "animate-pulse bg-amber-400"
                 : "bg-emerald-500"
             }`}
           />
           <span className="break-words">
-            {PHASE_LABELS[phase]}
+            {isRecording
+              ? `RECORDING MICROPHONE LOCALLY · ${formatTime(recordSec)}`
+              : PHASE_LABELS[phase]}
             {phase === "converting_notes" && progressPct !== null
               ? ` ${progressPct}%`
               : ""}
           </span>
         </div>
 
-        {(selectedFile || result) && !isBusy ? (
-          <button
-            type="button"
-            onClick={handleResetAll}
-            className="min-h-9 rounded-md border border-studio-border bg-studio px-3 font-mono text-xs text-studio-muted transition-colors hover:border-studio-text hover:text-studio-text"
-          >
-            Start New File
-          </button>
-        ) : null}
+        <div className="flex items-center gap-2">
+          {!selectedFile && !result ? (
+            <div
+              role="tablist"
+              aria-label="Audio input source"
+              className="inline-flex rounded-lg border border-studio-border bg-studio p-0.5"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={inputMode === "upload"}
+                onClick={() => setInputMode("upload")}
+                className={`min-h-8 rounded-md px-3 font-mono text-xs font-medium transition-colors ${
+                  inputMode === "upload"
+                    ? "bg-studio-panel text-studio-text"
+                    : "text-studio-muted hover:text-studio-text"
+                }`}
+              >
+                Upload Audio
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={inputMode === "record"}
+                onClick={() => setInputMode("record")}
+                className={`min-h-8 rounded-md px-3 font-mono text-xs font-medium transition-colors ${
+                  inputMode === "record"
+                    ? "bg-studio-panel text-studio-text"
+                    : "text-studio-muted hover:text-studio-text"
+                }`}
+              >
+                Record Mic
+              </button>
+            </div>
+          ) : null}
+
+          {(selectedFile || result) && !isBusy ? (
+            <button
+              type="button"
+              onClick={handleResetAll}
+              className="min-h-9 rounded-md border border-studio-border bg-studio px-3 font-mono text-xs text-studio-muted transition-colors hover:border-studio-text hover:text-studio-text"
+            >
+              Start New File
+            </button>
+          ) : null}
+        </div>
       </div>
 
       {/* Main Workbench Body */}
-      <div className="space-y-5 p-5 sm:p-6">
+      <div className="space-y-5 p-5 sm:p-7">
         {errorMsg ? (
           <div
             role="alert"
@@ -305,8 +422,8 @@ export function Workbench({
           </div>
         ) : null}
 
-        {/* State 1: Empty Dropzone */}
-        {!selectedFile && !result ? (
+        {/* State 1A: Upload Dropzone */}
+        {!selectedFile && !result && inputMode === "upload" ? (
           <>
             <div
               onDragOver={(e) => {
@@ -320,7 +437,7 @@ export function Workbench({
                 const dropped = e.dataTransfer.files?.[0];
                 if (dropped) void handleFile(dropped);
               }}
-              className={`rounded-[14px] border-[1.5px] border-dashed px-6 py-10 text-center transition-colors ${
+              className={`rounded-[14px] border-[1.5px] border-dashed px-6 py-12 text-center transition-colors ${
                 dragActive
                   ? "border-accent bg-[#241E1B]"
                   : "border-[#44403C] bg-[#1A1816] hover:border-accent/80"
@@ -328,21 +445,34 @@ export function Workbench({
             >
               <div
                 aria-hidden="true"
-                className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-xl border border-[#36322E] bg-[#262320] text-accent"
+                className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-xl border border-[#36322E] bg-[#262320] text-accent"
               >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M9 18V5l12-2v13" />
                   <circle cx="6" cy="18" r="3" />
                   <circle cx="18" cy="16" r="3" />
                 </svg>
               </div>
-              <p className="mb-1.5 font-display text-lg font-semibold text-studio-text">
-                Drop your MP3 or WAV file here, or click to choose a file
+              <p className="mb-2 font-display text-xl font-semibold text-studio-text">
+                Drop your audio file here, or click to choose a file
               </p>
-              <p className="mb-6 font-mono text-xs text-studio-muted">{formatLabel}</p>
+
+              {/* Supported Formats Badges */}
+              <div className="mb-3 flex flex-wrap items-center justify-center gap-1.5">
+                {FORMAT_BADGES.map((fmt) => (
+                  <span
+                    key={fmt}
+                    className="rounded border border-[#36322E] bg-[#24211E] px-2 py-0.5 font-mono text-[11px] font-semibold text-studio-text"
+                  >
+                    {fmt}
+                  </span>
+                ))}
+              </div>
+
+              <p className="mb-7 font-mono text-xs text-studio-muted">{formatLabel}</p>
 
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <label className="inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent px-6 font-display text-base font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto">
+                <label className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent px-7 font-display text-base font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto">
                   {ctaLabel}
                   <input
                     ref={fileInputRef}
@@ -359,7 +489,7 @@ export function Workbench({
                 <button
                   type="button"
                   onClick={() => void handleLoadSample()}
-                  className="inline-flex min-h-[50px] w-full items-center justify-center rounded-lg border border-[#3F3B36] bg-transparent px-5 text-sm font-medium text-studio-text transition-colors hover:border-studio-text hover:bg-[#262320] sm:w-auto"
+                  className="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border border-[#3F3B36] bg-transparent px-5 text-sm font-medium text-studio-text transition-colors hover:border-studio-text hover:bg-[#262320] sm:w-auto"
                 >
                   Load Sample Preview
                 </button>
@@ -376,7 +506,53 @@ export function Workbench({
           </>
         ) : null}
 
-        {/* State 2: File Loaded -> Audio Trimmer & Convert */}
+        {/* State 1B: Record Audio via Microphone */}
+        {!selectedFile && !result && inputMode === "record" ? (
+          <div className="rounded-[14px] border border-studio-border bg-[#1A1816] px-6 py-12 text-center">
+            <div
+              aria-hidden="true"
+              className={`mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full border ${
+                isRecording
+                  ? "animate-pulse border-red-500/60 bg-red-950/60 text-red-400"
+                  : "border-[#36322E] bg-[#262320] text-accent"
+              }`}
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+              </svg>
+            </div>
+            <p className="mb-1.5 font-display text-xl font-semibold text-studio-text">
+              {isRecording
+                ? `Recording... ${formatTime(recordSec)}`
+                : "Hum a melody or play an instrument into your mic"}
+            </p>
+            <p className="mb-6 font-mono text-xs text-studio-muted">
+              Captured 100% locally in your browser · Trim before converting to MIDI
+            </p>
+
+            {isRecording ? (
+              <button
+                type="button"
+                onClick={handleStopRecording}
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-red-600 px-7 font-display text-base font-semibold text-white transition-colors hover:bg-red-700"
+              >
+                Stop &amp; Load Recording
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void handleStartRecording()}
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-accent px-7 font-display text-base font-semibold text-white transition-colors hover:bg-accent-hover"
+              >
+                Start Mic Recording
+              </button>
+            )}
+          </div>
+        ) : null}
+
+        {/* State 2: File Loaded -> Interactive Waveform Trimmer + Quality Preset + Convert */}
         {selectedFile && audioBuffer ? (
           <div className="space-y-4 rounded-[14px] border border-studio-border bg-[#1A1816] p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
@@ -388,99 +564,65 @@ export function Workbench({
               </span>
             </div>
 
-            {audioUrl ? (
-              <audio
-                ref={audioElRef}
-                controls
-                src={audioUrl}
-                className="h-10 w-full rounded"
-              />
+            <WaveformTrimmer
+              waveform={waveform}
+              durationSec={audioBuffer.duration}
+              trimStart={trimStart}
+              trimEnd={trimEnd}
+              audioUrl={audioUrl}
+              disabled={isBusy}
+              onChange={(nextStart, nextEnd) => {
+                setTrimStart(nextStart);
+                setTrimEnd(nextEnd);
+              }}
+            />
+
+            {isLongClip ? (
+              <p className="rounded border border-amber-500/40 bg-amber-950/40 px-3 py-2 text-xs text-amber-200">
+                This selection is over 2 minutes. Drag the orange trim handles to select a 15–120 second section for faster, cleaner results.
+              </p>
             ) : null}
 
-            {/* Visual Waveform + Trim Controls */}
-            <div className="space-y-3 rounded-lg border border-studio-border bg-[#141312] p-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-studio-muted">
-                <span>
-                  AUDIO TRIMMER: {formatTime(trimStart)} – {formatTime(trimEnd)} (Selected{" "}
-                  {selectedDuration.toFixed(1)}s)
+            {/* 3-Tier Transcription Sensitivity Selector */}
+            <div className="flex flex-col gap-2 rounded-lg border border-studio-border bg-[#141312] p-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <span className="block font-mono text-xs uppercase tracking-wider text-studio-muted">
+                  Note Detection Sensitivity
                 </span>
-                <button
-                  type="button"
-                  disabled={isBusy}
-                  onClick={() => {
-                    setTrimStart(0);
-                    setTrimEnd(Number(audioBuffer.duration.toFixed(1)));
-                  }}
-                  className="text-accent underline-offset-2 hover:underline disabled:opacity-50"
-                >
-                  Reset Range
-                </button>
+                <span className="text-xs text-studio-muted">
+                  {QUALITY_PRESETS[quality].hint}
+                </span>
               </div>
-
-              <div
-                aria-hidden="true"
-                className="flex h-12 items-center gap-[3px] overflow-hidden rounded bg-[#1C1B19] px-2"
-              >
-                {waveform.map((peak, idx) => {
-                  const barTime = (idx / waveform.length) * audioBuffer.duration;
-                  const active = barTime >= trimStart && barTime <= trimEnd;
-                  return (
-                    <span
-                      key={idx}
-                      style={{ height: `${Math.round(peak * 90)}%` }}
-                      className={`flex-1 rounded-sm ${
-                        active ? "bg-amber-500" : "bg-[#3F3A36]"
+              <div className="inline-flex rounded-lg border border-studio-border bg-[#1E1C1A] p-0.5">
+                {(["clean", "balanced", "detailed"] as TranscriptionQuality[]).map(
+                  (presetKey) => (
+                    <button
+                      key={presetKey}
+                      type="button"
+                      disabled={isBusy}
+                      onClick={() => setQuality(presetKey)}
+                      className={`min-h-9 rounded-md px-3 font-mono text-xs font-medium transition-colors ${
+                        quality === presetKey
+                          ? "bg-accent text-white"
+                          : "text-studio-muted hover:text-studio-text"
                       }`}
-                    />
-                  );
-                })}
+                    >
+                      {QUALITY_PRESETS[presetKey].label}
+                    </button>
+                  )
+                )}
               </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <label className="flex flex-col gap-1 text-xs text-studio-muted">
-                  <span>Start ({formatTime(trimStart)})</span>
-                  <input
-                    type="range"
-                    min={0}
-                    max={Math.max(0.5, Number((trimEnd - 0.5).toFixed(1)))}
-                    step={0.5}
-                    value={trimStart}
-                    disabled={isBusy}
-                    onChange={(e) => setTrimStart(Number(e.target.value))}
-                    className="h-6 w-full accent-accent"
-                  />
-                </label>
-                <label className="flex flex-col gap-1 text-xs text-studio-muted">
-                  <span>End ({formatTime(trimEnd)})</span>
-                  <input
-                    type="range"
-                    min={Math.min(audioBuffer.duration, Number((trimStart + 0.5).toFixed(1)))}
-                    max={Number(audioBuffer.duration.toFixed(1))}
-                    step={0.5}
-                    value={trimEnd}
-                    disabled={isBusy}
-                    onChange={(e) => setTrimEnd(Number(e.target.value))}
-                    className="h-6 w-full accent-accent"
-                  />
-                </label>
-              </div>
-
-              {isLongClip ? (
-                <p className="rounded border border-amber-500/40 bg-amber-950/40 px-3 py-2 text-xs text-amber-200">
-                  This selection is over 2 minutes. Trimming to a 15–120 second section runs faster and uses less browser memory.
-                </p>
-              ) : null}
             </div>
 
             {/* Convert Action & Real Progress */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <button
                 type="button"
                 disabled={isBusy}
                 onClick={() => void handleConvert()}
-                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 font-display text-base font-semibold text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-accent px-7 font-display text-base font-semibold text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
-                {isBusy ? "Converting Locally..." : "Convert to MIDI — Free"}
+                {isBusy ? "Converting Locally..." : "Convert Selected Clip to MIDI"}
               </button>
 
               {isBusy && progressPct !== null ? (
@@ -561,7 +703,7 @@ export function Workbench({
 
               <button
                 type="button"
-                onClick={handleDownloadMidi}
+                onClick={() => handleDownloadMidi(result)}
                 className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 font-display text-base font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -576,6 +718,59 @@ export function Workbench({
             <p className="border-t border-studio-border pt-3 text-xs leading-relaxed text-studio-muted">
               Transcribed locally in your browser with open-source AI · Results may contain pitch or timing inaccuracies on complex mixes · Make sure you have the right to use the source audio.
             </p>
+          </div>
+        ) : null}
+
+        {/* Recent Conversions (Session-only in browser RAM) */}
+        {history.length > 0 ? (
+          <div className="space-y-2.5 rounded-[14px] border border-studio-border bg-[#181614] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+              <span className="uppercase tracking-wider text-studio-text">
+                Recent Conversions ({history.length})
+              </span>
+              <span className="text-[11px] text-studio-muted">
+                Stored in this browser tab only · Clears when closed
+              </span>
+            </div>
+
+            <div className="divide-y divide-studio-border">
+              {history.map((item, idx) => {
+                const isCurrent = result === item;
+                return (
+                  <div
+                    key={`${item.fileName}-${idx}`}
+                    className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        stopMidiPlayback();
+                        setResult(item);
+                      }}
+                      className={`text-left font-mono transition-colors ${
+                        isCurrent
+                          ? "font-semibold text-accent"
+                          : "text-studio-text hover:text-accent"
+                      }`}
+                    >
+                      {item.fileName}{" "}
+                      <span className="text-studio-muted">
+                        · {item.notes.length} notes · {formatTime(item.durationSec)}
+                        {item.createdAt ? ` · ${item.createdAt}` : ""}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadMidi(item)}
+                      className="rounded border border-studio-border px-2.5 py-1 font-mono text-[11px] text-studio-text hover:border-accent hover:text-accent"
+                    >
+                      Download .mid
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         ) : null}
       </div>
