@@ -7,7 +7,9 @@ import {
   detectBpm,
   detectChords,
   detectKey,
+  getTempoMarking,
   PITCH_CLASS_NAMES,
+  transposeKeyLabel,
   type BpmResult,
   type ChordResult,
   type ChordSegment,
@@ -33,16 +35,16 @@ const MODE_CONFIG: Record<
   }
 > = {
   bpm: {
-    statusReady: "LOCAL BPM ENGINE · READY",
-    dropTitle: "Drop an MP3 or WAV file to estimate its tempo (BPM)",
+    statusReady: "LOCAL BPM & KEY ENGINE · READY",
+    dropTitle: "Drop an MP3 or WAV file to get a full Tempo & Key track report",
     ctaLabel: "Select Audio to Find BPM",
     sampleLabel: "Load 100 BPM Sample",
     notice:
       "Estimated locally in your browser · Tracks with free tempo (rubato), tempo changes, or weak percussion may return approximate or half/double-time values.",
   },
   key: {
-    statusReady: "LOCAL KEY ENGINE · READY",
-    dropTitle: "Drop an MP3 or WAV file to estimate its musical key",
+    statusReady: "LOCAL KEY & BPM ENGINE · READY",
+    dropTitle: "Drop an MP3 or WAV file to get a full Key, Camelot & Tempo report",
     ctaLabel: "Select Audio to Find Key",
     sampleLabel: "Load C Major Sample",
     notice:
@@ -92,6 +94,11 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
   const [chordResult, setChordResult] = useState<ChordResult | null>(null);
   const [activeChordIdx, setActiveChordIdx] = useState<number | null>(null);
 
+  // Interactive Track Analysis sliders
+  const [speedMultiplier, setSpeedMultiplier] = useState(1.0);
+  const [semitoneShift, setSemitoneShift] = useState(0);
+  const [copied, setCopied] = useState(false);
+
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const audioElRef = useRef<HTMLAudioElement | null>(null);
   const stopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -103,20 +110,30 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
     };
   }, [audioUrl]);
 
+  // Sync speed slider with native audio player playbackRate
+  useEffect(() => {
+    if (audioElRef.current) {
+      audioElRef.current.playbackRate = speedMultiplier;
+    }
+  }, [speedMultiplier, audioUrl]);
+
   const runAnalysis = useCallback(
     (buffer: AudioBuffer) => {
       setAnalyzing(true);
       setErrorMsg(null);
       setActiveChordIdx(null);
+      setSpeedMultiplier(1.0);
+      setSemitoneShift(0);
+      setCopied(false);
 
       setTimeout(() => {
         try {
-          if (mode === "bpm") {
+          if (mode === "bpm" || mode === "key") {
             setBpmResult(detectBpm(buffer));
-            trackEvent("bpm_analysis", { page: "bpm-finder" });
-          } else if (mode === "key") {
             setKeyResult(detectKey(buffer));
-            trackEvent("key_analysis", { page: "key-finder" });
+            trackEvent(mode === "bpm" ? "bpm_analysis" : "key_analysis", {
+              page: mode === "bpm" ? "bpm-finder" : "key-finder",
+            });
           } else {
             const chords = detectChords(buffer);
             if (chords.segments.length === 0) {
@@ -222,10 +239,126 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
     setChordResult(null);
     setErrorMsg(null);
     setActiveChordIdx(null);
+    setSpeedMultiplier(1.0);
+    setSemitoneShift(0);
+    setCopied(false);
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
+  const handleCopyReport = async () => {
+    if (!bpmResult || !keyResult) return;
+    const adjustedBpm = Number((bpmResult.preciseBpm * speedMultiplier).toFixed(1));
+    const shifted = transposeKeyLabel(
+      keyResult.primary.rootIndex,
+      keyResult.primary.scale,
+      semitoneShift
+    );
+    const summary = [
+      `Track Analysis — ${fileName || "Audio"}`,
+      `Key: ${shifted.label} (Camelot ${shifted.camelotCode})`,
+      `Relative Key: ${keyResult.primary.relativeLabel}`,
+      `Second Most Likely: ${keyResult.candidates[1]?.label ?? "—"}`,
+      `Tempo: ${Math.round(adjustedBpm)} BPM (${getTempoMarking(adjustedBpm)})`,
+      `Precise Tempo: ${adjustedBpm} BPM`,
+      `Half-Time / Double-Time: ${Math.round(adjustedBpm / 2)} / ${Math.round(adjustedBpm * 2)} BPM`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard permission errors
+    }
+  };
+
   const hasResult = Boolean(bpmResult || keyResult || chordResult);
+
+  // Derived live values for Track Analysis cards
+  const livePreciseBpm = bpmResult
+    ? Number((bpmResult.preciseBpm * speedMultiplier).toFixed(1))
+    : 0;
+  const liveRoundedBpm = Math.round(livePreciseBpm);
+  const liveTempoMarking = getTempoMarking(liveRoundedBpm);
+  const liveKey = keyResult
+    ? transposeKeyLabel(
+        keyResult.primary.rootIndex,
+        keyResult.primary.scale,
+        semitoneShift
+      )
+    : null;
+
+  const tempoCard =
+    bpmResult ? (
+      <div className="flex flex-col justify-between rounded-[14px] border border-studio-border bg-[#141312] p-5">
+        <div className="text-center">
+          <span className="block font-mono text-xs uppercase tracking-widest text-studio-muted">
+            TEMPO
+          </span>
+          <div className="mt-2 font-display text-4xl font-bold text-studio-text sm:text-5xl">
+            {liveRoundedBpm}{" "}
+            <span className="text-xl font-semibold text-accent">BPM</span>
+          </div>
+          <span className="mt-1 inline-block font-mono text-xs text-studio-muted">
+            {liveTempoMarking}
+          </span>
+        </div>
+
+        <div className="mt-5 border-t border-studio-border pt-4">
+          <div className="mb-1.5 flex items-center justify-between font-mono text-xs">
+            <span className="text-studio-muted">Speed</span>
+            <span className="font-semibold text-accent">
+              ×{speedMultiplier.toFixed(2)}
+            </span>
+          </div>
+          <input
+            type="range"
+            aria-label="Adjust playback speed multiplier"
+            min={0.5}
+            max={1.5}
+            step={0.05}
+            value={speedMultiplier}
+            onChange={(e) => setSpeedMultiplier(Number(e.target.value))}
+            className="h-6 w-full accent-accent"
+          />
+        </div>
+      </div>
+    ) : null;
+
+  const keyCard =
+    keyResult && liveKey ? (
+      <div className="flex flex-col justify-between rounded-[14px] border border-studio-border bg-[#141312] p-5">
+        <div className="text-center">
+          <span className="block font-mono text-xs uppercase tracking-widest text-studio-muted">
+            KEY
+          </span>
+          <div className="mt-2 font-display text-4xl font-bold text-studio-text sm:text-5xl">
+            {liveKey.label}
+          </div>
+          <span className="mt-1 inline-block font-mono text-xs text-accent">
+            Camelot {liveKey.camelotCode}
+          </span>
+        </div>
+
+        <div className="mt-5 border-t border-studio-border pt-4">
+          <div className="mb-1.5 flex items-center justify-between font-mono text-xs">
+            <span className="text-studio-muted">Semitones</span>
+            <span className="font-semibold text-accent">
+              {semitoneShift > 0 ? `+${semitoneShift}` : semitoneShift}
+            </span>
+          </div>
+          <input
+            type="range"
+            aria-label="Transpose key in semitones"
+            min={-6}
+            max={6}
+            step={1}
+            value={semitoneShift}
+            onChange={(e) => setSemitoneShift(Number(e.target.value))}
+            className="h-6 w-full accent-accent"
+          />
+        </div>
+      </div>
+    ) : null;
 
   return (
     <div
@@ -357,112 +490,114 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
           </div>
         ) : null}
 
-        {/* Mode 1: BPM Result */}
-        {mode === "bpm" && bpmResult ? (
-          <div className="space-y-4 rounded-[14px] border border-studio-border bg-[#1A1816] p-5">
+        {/* Upgraded Unified Track Analysis Report (for BPM Finder & Key Finder) */}
+        {(mode === "bpm" || mode === "key") && bpmResult && keyResult && liveKey ? (
+          <div className="space-y-5 rounded-[14px] border border-studio-border bg-[#1A1816] p-5 sm:p-6">
+            {/* Report Header */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <span className="block font-mono text-xs uppercase tracking-wider text-studio-muted">
-                  Estimated Tempo
-                </span>
-                <div className="mt-1 font-display text-5xl font-bold text-studio-text sm:text-6xl">
-                  {bpmResult.bpm}{" "}
-                  <span className="text-2xl font-medium text-accent">BPM</span>
-                </div>
+                <h2 className="font-display text-xl font-bold text-studio-text">
+                  Track Analysis
+                </h2>
+                <p className="font-mono text-xs text-studio-muted">{fileName}</p>
               </div>
-              <ConfidenceBadge level={bpmResult.confidence} />
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-lg border border-studio-border bg-[#141312] p-4">
-                <span className="block font-mono text-xs text-studio-muted">
-                  Half-Time Reference
-                </span>
-                <span className="mt-1 block font-display text-2xl font-bold text-studio-text">
-                  {bpmResult.halfTimeBpm} BPM
-                </span>
-              </div>
-              <div className="rounded-lg border border-studio-border bg-[#141312] p-4">
-                <span className="block font-mono text-xs text-studio-muted">
-                  Double-Time Reference
-                </span>
-                <span className="mt-1 block font-display text-2xl font-bold text-studio-text">
-                  {bpmResult.doubleTimeBpm} BPM
-                </span>
-              </div>
-            </div>
-
-            <p className="border-t border-studio-border pt-3 text-xs leading-relaxed text-studio-muted">
-              {cfg.notice}
-            </p>
-          </div>
-        ) : null}
-
-        {/* Mode 2: Key Result */}
-        {mode === "key" && keyResult ? (
-          <div className="space-y-5 rounded-[14px] border border-studio-border bg-[#1A1816] p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <span className="block font-mono text-xs uppercase tracking-wider text-studio-muted">
-                  Estimated Primary Key
-                </span>
-                <div className="mt-1 font-display text-4xl font-bold text-studio-text sm:text-5xl">
-                  {keyResult.primary.label}
-                </div>
-                <p className="mt-1 font-mono text-xs text-studio-muted">
-                  Relative Key: {keyResult.primary.relativeLabel}
-                </p>
-              </div>
-              <ConfidenceBadge level={keyResult.confidence} />
-            </div>
-
-            {/* Top 3 Key Candidates */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {keyResult.candidates.map((cand, idx) => (
-                <div
-                  key={cand.label}
-                  className={`rounded-lg border p-3.5 ${
-                    idx === 0
-                      ? "border-accent/60 bg-[#241B17]"
-                      : "border-studio-border bg-[#141312]"
-                  }`}
+              <div className="flex flex-wrap items-center gap-2">
+                <ConfidenceBadge
+                  level={mode === "bpm" ? bpmResult.confidence : keyResult.confidence}
+                />
+                <button
+                  type="button"
+                  onClick={() => void handleCopyReport()}
+                  className="min-h-8 rounded-md border border-studio-border bg-[#141312] px-3 font-mono text-xs text-studio-text transition-colors hover:border-accent"
                 >
-                  <span className="font-mono text-[11px] uppercase text-studio-muted">
-                    Candidate #{idx + 1}
-                  </span>
-                  <div className="mt-0.5 font-display text-lg font-bold text-studio-text">
-                    {cand.label}
-                  </div>
-                  <span className="font-mono text-xs text-studio-muted">
-                    Match score: {Math.max(0, Math.round(cand.score * 100))}%
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {/* 12-Pitch-Class Chromagram */}
-            <div className="space-y-2">
-              <span className="block font-mono text-xs text-studio-muted">
-                12-PITCH-CLASS ENERGY PROFILE (CHROMAGRAM)
-              </span>
-              <div className="grid grid-cols-12 items-end gap-1.5 rounded-lg border border-studio-border bg-[#141312] p-3 pt-5">
-                {keyResult.chroma.map((val, i) => (
-                  <div key={PITCH_CLASS_NAMES[i]} className="flex flex-col items-center gap-1.5">
-                    <div className="flex h-20 w-full items-end">
-                      <div
-                        style={{ height: `${Math.max(8, Math.round(val * 100))}%` }}
-                        className={`w-full rounded-t ${
-                          val >= 0.7 ? "bg-accent" : "bg-[#57534E]"
-                        }`}
-                      />
-                    </div>
-                    <span className="font-mono text-[10px] text-studio-muted">
-                      {PITCH_CLASS_NAMES[i]}
-                    </span>
-                  </div>
-                ))}
+                  {copied ? "Copied!" : "Copy Report"}
+                </button>
               </div>
             </div>
+
+            {/* Dual Hero Cards: TEMPO + KEY (ordered by active page) */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {mode === "bpm" ? (
+                <>
+                  {tempoCard}
+                  {keyCard}
+                </>
+              ) : (
+                <>
+                  {keyCard}
+                  {tempoCard}
+                </>
+              )}
+            </div>
+
+            {/* Detailed Spec Table */}
+            <div className="divide-y divide-studio-border rounded-[12px] border border-studio-border bg-[#141312] px-4 text-sm">
+              <div className="flex items-center justify-between gap-4 py-3">
+                <span className="text-studio-muted">Relative key</span>
+                <span className="font-display font-semibold text-studio-text">
+                  {keyResult.primary.relativeLabel}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-4 py-3">
+                <span className="text-studio-muted">Camelot code</span>
+                <span className="font-mono font-semibold text-accent">
+                  {liveKey.camelotCode}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-4 py-3">
+                <span className="text-studio-muted">Second most likely key</span>
+                <span className="font-display font-semibold text-studio-text">
+                  {keyResult.candidates[1]?.label ?? "—"}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-4 py-3">
+                <span className="text-studio-muted">Reference pitch</span>
+                <span className="font-mono font-semibold text-studio-text">
+                  440.0 Hz
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-4 py-3">
+                <span className="text-studio-muted">Precise tempo</span>
+                <span className="font-mono font-semibold text-studio-text">
+                  {livePreciseBpm.toFixed(1)} BPM
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-4 py-3">
+                <span className="text-studio-muted">Half-time / double-time</span>
+                <span className="font-mono font-semibold text-studio-text">
+                  {Math.round(livePreciseBpm / 2)} / {Math.round(livePreciseBpm * 2)} BPM
+                </span>
+              </div>
+            </div>
+
+            {/* Chromagram Bar Chart (shown on Key Finder) */}
+            {mode === "key" ? (
+              <div className="space-y-2">
+                <span className="block font-mono text-xs text-studio-muted">
+                  12-PITCH-CLASS ENERGY PROFILE (CHROMAGRAM)
+                </span>
+                <div className="grid grid-cols-12 items-end gap-1.5 rounded-lg border border-studio-border bg-[#141312] p-3 pt-5">
+                  {keyResult.chroma.map((val, i) => (
+                    <div
+                      key={PITCH_CLASS_NAMES[i]}
+                      className="flex flex-col items-center gap-1.5"
+                    >
+                      <div className="flex h-20 w-full items-end">
+                        <div
+                          style={{ height: `${Math.max(8, Math.round(val * 100))}%` }}
+                          className={`w-full rounded-t ${
+                            val >= 0.7 ? "bg-accent" : "bg-[#57534E]"
+                          }`}
+                        />
+                      </div>
+                      <span className="font-mono text-[10px] text-studio-muted">
+                        {PITCH_CLASS_NAMES[i]}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
 
             <p className="border-t border-studio-border pt-3 text-xs leading-relaxed text-studio-muted">
               {cfg.notice}

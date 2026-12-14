@@ -2,6 +2,8 @@ export type ConfidenceLevel = "high" | "medium" | "low";
 
 export interface BpmResult {
   bpm: number;
+  preciseBpm: number;
+  tempoMarking: string;
   halfTimeBpm: number;
   doubleTimeBpm: number;
   confidence: ConfidenceLevel;
@@ -9,10 +11,12 @@ export interface BpmResult {
 }
 
 export interface KeyCandidate {
+  rootIndex: number;
   key: string;
   scale: "Major" | "Minor";
   label: string;
   relativeLabel: string;
+  camelotCode: string;
   score: number;
 }
 
@@ -53,6 +57,59 @@ export const PITCH_CLASS_NAMES = [
   "B",
 ] as const;
 
+// Standard Camelot Wheel codes indexed by pitch class C(0)..B(11)
+const CAMELOT_MAJOR = [
+  "8B", // C
+  "3B", // C# / Db
+  "10B", // D
+  "5B", // Eb
+  "12B", // E
+  "7B", // F
+  "2B", // F# / Gb
+  "9B", // G
+  "4B", // Ab
+  "11B", // A
+  "6B", // Bb
+  "1B", // B
+] as const;
+
+const CAMELOT_MINOR = [
+  "5A", // Cm
+  "12A", // C#m
+  "7A", // Dm
+  "2A", // Ebm
+  "9A", // Em
+  "4A", // Fm
+  "11A", // F#m
+  "6A", // Gm
+  "1A", // Abm
+  "8A", // Am
+  "3A", // Bbm
+  "10A", // Bm
+] as const;
+
+export function getTempoMarking(bpm: number): string {
+  if (bpm < 60) return "Largo";
+  if (bpm < 76) return "Adagio";
+  if (bpm < 108) return "Andante";
+  if (bpm < 120) return "Moderato";
+  if (bpm < 156) return "Allegro";
+  if (bpm < 176) return "Vivace";
+  return "Presto";
+}
+
+export function transposeKeyLabel(
+  rootIndex: number,
+  scale: "Major" | "Minor",
+  semitones: number
+): { label: string; camelotCode: string } {
+  const shifted = ((rootIndex + semitones) % 12 + 12) % 12;
+  return {
+    label: `${PITCH_CLASS_NAMES[shifted]} ${scale}`,
+    camelotCode: scale === "Major" ? CAMELOT_MAJOR[shifted] : CAMELOT_MINOR[shifted],
+  };
+}
+
 // Krumhansl-Schmuckler key profiles
 const MAJOR_PROFILE = [
   6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88,
@@ -92,6 +149,8 @@ export function detectBpm(buffer: AudioBuffer): BpmResult {
   if (frameCount < 32) {
     return {
       bpm: 120,
+      preciseBpm: 120.0,
+      tempoMarking: getTempoMarking(120),
       halfTimeBpm: 60,
       doubleTimeBpm: 240,
       confidence: "low",
@@ -166,6 +225,7 @@ export function detectBpm(buffer: AudioBuffer): BpmResult {
   }
 
   const rawBpm = (60 * framesPerSec) / bestLag;
+  const preciseBpm = Number(rawBpm.toFixed(1));
   const bpm = Math.round(rawBpm);
   const avgScore = lagCount > 0 ? totalScore / lagCount : 0;
   const peakRatio = avgScore > 0 ? bestScore / avgScore : 0;
@@ -175,6 +235,8 @@ export function detectBpm(buffer: AudioBuffer): BpmResult {
 
   return {
     bpm,
+    preciseBpm,
+    tempoMarking: getTempoMarking(bpm),
     halfTimeBpm: Math.round(bpm / 2),
     doubleTimeBpm: Math.round(bpm * 2),
     confidence,
@@ -307,17 +369,21 @@ export function detectKey(buffer: AudioBuffer): KeyResult {
     const relMajorIdx = (root + 3) % 12;
 
     candidates.push({
+      rootIndex: root,
       key: PITCH_CLASS_NAMES[root],
       scale: "Major",
       label: `${PITCH_CLASS_NAMES[root]} Major`,
       relativeLabel: `${PITCH_CLASS_NAMES[relMinorIdx]} Minor`,
+      camelotCode: CAMELOT_MAJOR[root],
       score: majScore,
     });
     candidates.push({
+      rootIndex: root,
       key: PITCH_CLASS_NAMES[root],
       scale: "Minor",
       label: `${PITCH_CLASS_NAMES[root]} Minor`,
       relativeLabel: `${PITCH_CLASS_NAMES[relMajorIdx]} Major`,
+      camelotCode: CAMELOT_MINOR[root],
       score: minScore,
     });
   }
