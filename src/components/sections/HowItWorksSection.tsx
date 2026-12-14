@@ -21,11 +21,11 @@ export function HowItWorksSection() {
     <section
       id="how-it-works"
       aria-labelledby="how-heading"
-      className="overflow-hidden border-b border-hairline py-16 sm:py-24"
+      className="overflow-hidden border-b border-hairline bg-subtle py-16 sm:py-20"
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <span className="mb-3 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
-          How It Works
+        <span className="mb-2.5 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
+          01 / How It Works
         </span>
         <h2
           id="how-heading"

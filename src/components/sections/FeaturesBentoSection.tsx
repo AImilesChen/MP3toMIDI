@@ -3,11 +3,11 @@ export function FeaturesBentoSection() {
     <section
       id="features"
       aria-labelledby="features-heading"
-      className="overflow-hidden border-b border-hairline py-16 sm:py-24"
+      className="overflow-hidden border-b border-hairline bg-subtle py-16 sm:py-20"
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <span className="mb-3 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
-          Built for Checking Results
+        <span className="mb-2.5 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
+          03 / Built for Checking Results
         </span>
         <h2
           id="features-heading"

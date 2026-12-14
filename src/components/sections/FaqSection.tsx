@@ -56,12 +56,12 @@ export function FaqSection({
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="faq-accordion overflow-hidden py-16 sm:py-24"
+      className="faq-accordion overflow-hidden bg-paper py-16 sm:py-20"
     >
       <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-4">
-          <span className="mb-3 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
-            FAQ
+          <span className="mb-2.5 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
+            06 / FAQ
           </span>
           <h2
             id="faq-heading"

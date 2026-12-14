@@ -8,7 +8,7 @@ export function FinalCtaSection({
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="overflow-hidden pb-16 sm:pb-24"
+      className="overflow-hidden bg-paper pb-16 sm:pb-20"
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 rounded-[20px] border border-studio-border bg-studio p-8 text-studio-text sm:p-12 lg:grid-cols-12">

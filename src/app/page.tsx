@@ -10,46 +10,48 @@ import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 export default function HomePage() {
   return (
     <>
-      {/* Tool-First Hero Section */}
+      {/* CRAP Aligned Tool-First Hero (Flush-Left Masthead + Full-Frame 1200px Workbench) */}
       <section
         aria-labelledby="hero-heading"
-        className="overflow-hidden border-b border-hairline pb-10 pt-6 sm:pb-16 sm:pt-9"
+        className="overflow-hidden border-b border-hairline bg-paper pb-12 pt-7 sm:pb-16 sm:pt-10"
       >
-        <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-5 px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-[820px] text-center">
-            <h1
-              id="hero-heading"
-              className="mb-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]"
-            >
-              Free MP3 to MIDI Converter
-            </h1>
-            <p className="mx-auto max-w-[68ch] text-base text-ink-secondary">
-              Upload MP3 or WAV, trim your clip, preview notes on a Piano Roll, and download a standard .mid file.
-            </p>
+        <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div className="max-w-[68ch]">
+              <h1
+                id="hero-heading"
+                className="mb-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]"
+              >
+                Free MP3 to MIDI Converter
+              </h1>
+              <p className="text-base text-ink-secondary">
+                Upload MP3 or WAV, trim your clip, preview notes on a Piano Roll, and download a standard .mid file.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-ink-secondary sm:text-sm lg:justify-end">
+              <span className="inline-flex items-center gap-1.5">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-success" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                No signup
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-success" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Zero uploads
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-success" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Standard .mid
+              </span>
+            </div>
           </div>
 
           <Workbench pageId="home" />
-
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-ink-secondary">
-            <span className="inline-flex items-center gap-1.5">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-success" aria-hidden="true">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              No signup required
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-success" aria-hidden="true">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              No server uploads
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-success" aria-hidden="true">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              Standard .mid download
-            </span>
-          </div>
         </div>
       </section>
 

@@ -260,7 +260,7 @@ export function Workbench({
     <div
       id="workbench"
       aria-label="MP3 to MIDI Converter Workbench"
-      className="mx-auto w-full max-w-[1080px] overflow-hidden rounded-[20px] border border-studio-border bg-studio text-studio-text shadow-[0_24px_48px_-20px_rgba(20,19,18,0.28)]"
+      className="w-full overflow-hidden rounded-[20px] border border-studio-border bg-studio text-studio-text shadow-[0_24px_48px_-20px_rgba(20,19,18,0.28)]"
     >
       {/* Studio Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-studio-panel px-5 py-3.5">

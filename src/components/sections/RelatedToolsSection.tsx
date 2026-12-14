@@ -85,11 +85,11 @@ export function RelatedToolsSection({
     <section
       id="tools"
       aria-labelledby="tools-heading"
-      className="overflow-hidden border-b border-hairline py-16 sm:py-24"
+      className="overflow-hidden border-b border-hairline bg-subtle py-16 sm:py-20"
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <span className="mb-3 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
-          Free Browser Suite
+        <span className="mb-2.5 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
+          05 / Free Browser Suite
         </span>
         <h2
           id="tools-heading"
@@ -101,7 +101,7 @@ export function RelatedToolsSection({
           Explore companion tools—all 100% free, private, and browser-based.
         </p>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {visibleTools.map((tool) => (
             <Link
               key={tool.slug}

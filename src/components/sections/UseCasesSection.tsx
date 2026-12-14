@@ -38,11 +38,11 @@ export function UseCasesSection() {
     <section
       id="use-cases"
       aria-labelledby="usecases-heading"
-      className="overflow-hidden border-b border-hairline py-16 sm:py-24"
+      className="overflow-hidden border-b border-hairline bg-paper py-16 sm:py-20"
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <span className="mb-3 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
-          Use Cases
+        <span className="mb-2.5 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
+          02 / Use Cases
         </span>
         <h2
           id="usecases-heading"

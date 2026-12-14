@@ -25,11 +25,11 @@ export function HonestProofSection() {
   return (
     <section
       aria-labelledby="proof-heading"
-      className="overflow-hidden border-b border-hairline py-16 sm:py-24"
+      className="overflow-hidden border-b border-hairline bg-paper py-16 sm:py-20"
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <span className="mb-3 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
-          Transparent by Design
+        <span className="mb-2.5 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
+          04 / Transparent by Design
         </span>
         <h2
           id="proof-heading"
