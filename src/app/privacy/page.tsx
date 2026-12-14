@@ -32,7 +32,7 @@ export default function PrivacyPage() {
               <strong className="text-ink">Standard Server &amp; Security Logs:</strong> When you load our web pages or model files, our infrastructure provider (Cloudflare) automatically processes technical request data, including your IP address, browser type (User-Agent), requested URL, and timestamp.
             </li>
             <li>
-              <strong className="text-ink">Cookie-Free Aggregated Analytics:</strong> We use privacy-friendly, cookie-free analytics (Cloudflare Web Analytics) to measure aggregate page views, browser performance, and anonymous tool usage counts. We do not record your file names, audio contents, or personal identifiers in analytics events.
+              <strong className="text-ink">Website Analytics:</strong> We use Google Analytics 4 (GA4), Microsoft Clarity, and cookieless Ahrefs Web Analytics to measure page views, browser performance, interaction heatmaps, and anonymous tool usage counts (such as conversion success or MIDI download counts). We do not record your file names, audio contents, or personal identifiers in analytics events.
             </li>
             <li>
               <strong className="text-ink">Communications You Send Us:</strong> If you contact us via email, we collect your email address, name (if provided), and the contents of your message.
@@ -56,14 +56,23 @@ export default function PrivacyPage() {
           <h2 className="font-display text-xl font-bold text-ink">3. Third-Party Services</h2>
           <ul className="list-disc space-y-2 pl-5">
             <li>
-              <strong className="text-ink">Cloudflare, Inc.:</strong> Web hosting, CDN, security/DDoS protection, and cookie-free Cloudflare Web Analytics.
+              <strong className="text-ink">Cloudflare, Inc.:</strong> Web hosting, CDN, and security/DDoS protection.
             </li>
             <li>
-              <strong className="text-ink">Email Routing Provider:</strong> Used solely to receive and reply to messages you send to our support or privacy email addresses.
+              <strong className="text-ink">Google Analytics 4 (Google LLC):</strong> Traffic attribution and anonymous tool usage analytics.
+            </li>
+            <li>
+              <strong className="text-ink">Microsoft Clarity (Microsoft Corporation):</strong> Aggregated UI heatmaps and interaction diagnostics to fix usability bugs.
+            </li>
+            <li>
+              <strong className="text-ink">Ahrefs Web Analytics (Ahrefs Pte. Ltd.):</strong> Cookieless aggregate traffic and SEO performance analytics.
+            </li>
+            <li>
+              <strong className="text-ink">Email Routing Provider:</strong> Used solely to receive and reply to messages you send to our support email address.
             </li>
           </ul>
           <p>
-            We do not use third-party advertising cookies, cross-site tracking pixels, or third-party cloud AI APIs to process your audio files in the current version of this website. If we introduce advertising partners or cloud-based processing in the future, we will update this Privacy Policy and obtain any required consent before enabling them.
+            You can opt out of Google Analytics 4 and Microsoft Clarity at any time by choosing &ldquo;Essential Only&rdquo; in our cookie banner. We do not use third-party cloud AI APIs to process your audio files.
           </p>
         </section>
 
@@ -72,7 +81,7 @@ export default function PrivacyPage() {
           <ul className="list-disc space-y-2 pl-5">
             <li><strong className="text-ink">Audio Files &amp; Generated MIDI:</strong> Stored for <strong className="text-ink">0 seconds</strong> on our servers (never uploaded). Data exists only in your browser&apos;s temporary memory (RAM) and is cleared when you refresh or close the browser tab.</li>
             <li><strong className="text-ink">Server &amp; Security Logs:</strong> Retained by Cloudflare for up to <strong className="text-ink">30 days</strong> for security and operational diagnostics, then automatically purged.</li>
-            <li><strong className="text-ink">Aggregated Analytics:</strong> Retained in anonymized, aggregated form for up to <strong className="text-ink">6 months</strong>.</li>
+            <li><strong className="text-ink">Analytics Data:</strong> Retained in anonymized/aggregated form per provider settings (up to <strong className="text-ink">14 months</strong> in GA4 and <strong className="text-ink">30 days</strong> for Clarity session diagnostics).</li>
             <li><strong className="text-ink">Support &amp; Inquiry Emails:</strong> Retained for <strong className="text-ink">90 days</strong> after your inquiry is resolved, or up to <strong className="text-ink">2 years</strong> if required to document a legal or copyright dispute.</li>
           </ul>
         </section>
