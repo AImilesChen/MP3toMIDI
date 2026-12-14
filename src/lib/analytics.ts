@@ -12,6 +12,9 @@ export type AnalyticsEventName =
   | "midi_preview_play"
   | "piano_roll_view"
   | "midi_download"
+  | "bpm_analysis"
+  | "key_analysis"
+  | "chord_analysis"
   | "outbound_click";
 
 export interface AnalyticsProps {

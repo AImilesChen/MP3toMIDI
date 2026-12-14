@@ -60,6 +60,21 @@ export function Footer() {
                   Online MIDI Player
                 </Link>
               </li>
+              <li>
+                <Link href="/bpm-finder" className="inline-flex min-h-9 items-center hover:text-accent-hover hover:underline">
+                  BPM Finder
+                </Link>
+              </li>
+              <li>
+                <Link href="/key-finder" className="inline-flex min-h-9 items-center hover:text-accent-hover hover:underline">
+                  Key Finder
+                </Link>
+              </li>
+              <li>
+                <Link href="/chord-detector" className="inline-flex min-h-9 items-center hover:text-accent-hover hover:underline">
+                  Chord Detector
+                </Link>
+              </li>
             </ul>
           </div>
 

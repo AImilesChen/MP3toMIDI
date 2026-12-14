@@ -37,6 +37,27 @@ const ALL_TOOLS: ToolItem[] = [
     desc: "Play any .mid file in your browser with a built-in synthesizer and Piano Roll—no DAW required.",
     cta: "Open MIDI Player →",
   },
+  {
+    slug: "bpm-finder",
+    href: "/bpm-finder",
+    title: "BPM Finder",
+    desc: "Estimate the tempo (beats per minute) of any MP3 or WAV track with half/double-time references.",
+    cta: "Open BPM Finder →",
+  },
+  {
+    slug: "key-finder",
+    href: "/key-finder",
+    title: "Key Finder",
+    desc: "Estimate the musical key, relative major/minor scale, and 12-note pitch profile locally.",
+    cta: "Open Key Finder →",
+  },
+  {
+    slug: "chord-detector",
+    href: "/chord-detector",
+    title: "Chord Detector",
+    desc: "Detect major and minor chord changes over time and click any chord to play that segment.",
+    cta: "Open Chord Detector →",
+  },
 ];
 
 export function RelatedToolsSection({

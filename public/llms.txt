@@ -7,6 +7,9 @@
 - [WAV to MIDI Converter](https://mp3tomidi.cc/wav-to-midi): Convert uncompressed PCM WAV recordings into MIDI notes locally in the browser.
 - [Audio to MIDI Converter](https://mp3tomidi.cc/audio-to-midi): Transcribe supported MP3 and WAV recordings into standard MIDI files.
 - [Online MIDI Player](https://mp3tomidi.cc/midi-player): Play any .mid file and inspect notes on a visual Piano Roll without a DAW.
+- [BPM Finder](https://mp3tomidi.cc/bpm-finder): Estimate song tempo (BPM) locally in the browser with half-time and double-time references.
+- [Key Finder](https://mp3tomidi.cc/key-finder): Estimate musical key, relative scale, and 12-pitch-class chromagram locally in the browser.
+- [Chord Detector](https://mp3tomidi.cc/chord-detector): Detect major and minor chord changes over time and play back individual chord segments locally.
 
 ## Policies & Contact
 - [Privacy Policy](https://mp3tomidi.cc/privacy)
