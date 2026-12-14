@@ -12,6 +12,7 @@
 - [Chord Detector](https://mp3tomidi.cc/chord-detector): Detect major and minor chord changes over time and play back individual chord segments locally.
 - [MIDI to MP3](https://mp3tomidi.cc/midi-to-mp3): Synthesize MIDI files into playable MP3 and lossless WAV audio locally in the browser.
 - [MIDI to Sheet Music](https://mp3tomidi.cc/midi-to-sheet-music): Preview MIDI notes as grand-staff sheet music, print to PDF, or export MusicXML for MuseScore.
+- [MP3 Tag Editor](https://mp3tomidi.cc/mp3-tag-editor): Edit ID3v2 title, artist, album, year, track, genre, comment, and album cover art locally in the browser with zero re-encoding.
 
 ## Policies & Contact
 - [About MP3toMIDI.cc](https://mp3tomidi.cc/about)

@@ -72,6 +72,13 @@ const ALL_TOOLS: ToolItem[] = [
     desc: "Preview MIDI notes as treble & bass staff notation, print to PDF, or export MusicXML.",
     cta: "Open Sheet Music →",
   },
+  {
+    slug: "mp3-tag-editor",
+    href: "/mp3-tag-editor",
+    title: "MP3 Tag Editor",
+    desc: "Edit ID3v2 title, artist, album, year, genre, and album cover art locally with zero audio re-encoding.",
+    cta: "Open Tag Editor →",
+  },
 ];
 
 export function RelatedToolsSection({

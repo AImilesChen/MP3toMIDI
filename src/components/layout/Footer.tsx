@@ -85,6 +85,11 @@ export function Footer() {
                   MIDI to Sheet Music
                 </Link>
               </li>
+              <li>
+                <Link href="/mp3-tag-editor" className="inline-flex min-h-9 items-center hover:text-accent-hover hover:underline">
+                  MP3 Tag Editor
+                </Link>
+              </li>
             </ul>
           </div>
 

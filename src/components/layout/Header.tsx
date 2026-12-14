@@ -25,6 +25,7 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
   { href: "/chord-detector", label: "Chord Detector", desc: "Detect chord timeline" },
   { href: "/midi-player", label: "MIDI Player", desc: "Play .mid + Piano Roll" },
   { href: "/midi-to-sheet-music", label: "Sheet Music", desc: "Grand staff & MusicXML" },
+  { href: "/mp3-tag-editor", label: "Tag Editor", desc: "Edit MP3 ID3v2 & cover art" },
 ];
 
 const ALL_NAV_TOOLS = [...CONVERTER_TOOLS, ...DIRECT_NAV_TOOLS];
@@ -185,7 +186,7 @@ export function Header() {
               <Link
                 key={tool.href}
                 href={tool.href}
-                className={`inline-flex min-h-11 items-center rounded-lg px-3 text-[0.92rem] font-medium transition-colors ${
+                className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2.5 text-[0.9rem] font-medium transition-colors ${
                   active
                     ? "bg-accent-tint text-accent-hover"
                     : "text-ink-secondary hover:bg-subtle hover:text-ink"
