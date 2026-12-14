@@ -318,7 +318,7 @@ export function Mp3TagEditorWorkbench() {
           )}
 
           {/* Album Cover Art Card */}
-          <div className="flex flex-1 flex-col justify-between rounded-xl border border-[#2C2A27] bg-[#1A1816] p-4">
+          <div className="flex flex-1 flex-col rounded-xl border border-[#2C2A27] bg-[#1A1816] p-4">
             <div className="mb-3 flex items-center justify-between">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#A8A29E]">
                 Album Cover Art (APIC)
@@ -330,8 +330,8 @@ export function Mp3TagEditorWorkbench() {
               ) : null}
             </div>
 
-            <div className="flex flex-col items-center gap-4 sm:flex-row">
-              <div className="relative flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#322F2B] bg-[#141312]">
+            <div className="my-auto flex flex-col items-center gap-4 py-2 text-center">
+              <div className="relative flex h-44 w-44 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#322F2B] bg-[#141312]">
                 {coverUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -340,35 +340,35 @@ export function Mp3TagEditorWorkbench() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex flex-col items-center gap-1 text-[#78716C]">
+                  <div className="flex flex-col items-center gap-1.5 text-[#78716C]">
                     <svg
-                      width="24"
-                      height="24"
+                      width="32"
+                      height="32"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="1.8"
+                      strokeWidth="1.6"
                       aria-hidden="true"
                     >
                       <rect x="3" y="3" width="18" height="18" rx="2" />
                       <circle cx="8.5" cy="8.5" r="1.5" />
                       <polyline points="21 15 16 10 5 21" />
                     </svg>
-                    <span className="font-mono text-[10px]">No Cover</span>
+                    <span className="font-mono text-[11px]">No Cover Art</span>
                   </div>
                 )}
               </div>
 
-              <div className="flex flex-1 flex-col gap-2 text-center sm:text-left">
-                <p className="text-xs text-[#A8A29E]">
-                  Embed a square JPG or PNG cover (e.g. 500×500 or 1000×1000) directly into the MP3 header.
+              <div className="flex flex-col items-center gap-2.5">
+                <p className="max-w-[30ch] text-xs text-[#A8A29E]">
+                  Square JPG or PNG (e.g. 500×500 or 1000×1000) embedded directly into the MP3 header.
                 </p>
-                <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
+                <div className="flex flex-wrap justify-center gap-2">
                   <button
                     type="button"
                     disabled={!parsed}
                     onClick={() => coverInputRef.current?.click()}
-                    className="rounded-lg border border-[#38342F] bg-[#24211E] px-3 py-1.5 text-xs font-semibold text-[#F5F2EC] transition-colors hover:border-accent disabled:cursor-not-allowed disabled:opacity-45"
+                    className="rounded-lg border border-[#38342F] bg-[#24211E] px-3.5 py-1.5 text-xs font-semibold text-[#F5F2EC] transition-colors hover:border-accent disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     {tags.cover ? "Change Cover" : "Upload Cover"}
                   </button>
@@ -376,7 +376,7 @@ export function Mp3TagEditorWorkbench() {
                     <button
                       type="button"
                       onClick={() => setTags((prev) => ({ ...prev, cover: null }))}
-                      className="rounded-lg border border-[#38342F] bg-transparent px-3 py-1.5 text-xs font-medium text-[#A8A29E] transition-colors hover:border-red-500/50 hover:text-red-300"
+                      className="rounded-lg border border-[#38342F] bg-transparent px-3.5 py-1.5 text-xs font-medium text-[#A8A29E] transition-colors hover:border-red-500/50 hover:text-red-300"
                     >
                       Remove
                     </button>
