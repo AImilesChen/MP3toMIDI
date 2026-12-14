@@ -1,0 +1,91 @@
+import Link from "next/link";
+
+interface ToolItem {
+  slug: string;
+  href: string;
+  title: string;
+  desc: string;
+  cta: string;
+}
+
+const ALL_TOOLS: ToolItem[] = [
+  {
+    slug: "mp3-to-midi",
+    href: "/",
+    title: "MP3 to MIDI",
+    desc: "Convert MP3 recordings into playable MIDI notes with trimming and Piano Roll preview.",
+    cta: "Open MP3 to MIDI →",
+  },
+  {
+    slug: "wav-to-midi",
+    href: "/wav-to-midi",
+    title: "WAV to MIDI",
+    desc: "Convert uncompressed WAV (PCM) recordings to playable .mid notes directly in your browser.",
+    cta: "Open WAV to MIDI →",
+  },
+  {
+    slug: "audio-to-midi",
+    href: "/audio-to-midi",
+    title: "Audio to MIDI",
+    desc: "Transcribe supported audio clips into MIDI with built-in trimming and Piano Roll preview.",
+    cta: "Open Audio to MIDI →",
+  },
+  {
+    slug: "midi-player",
+    href: "/midi-player",
+    title: "Online MIDI Player",
+    desc: "Play any .mid file in your browser with a built-in synthesizer and Piano Roll—no DAW required.",
+    cta: "Open MIDI Player →",
+  },
+];
+
+export function RelatedToolsSection({
+  excludeSlug = "mp3-to-midi",
+}: {
+  excludeSlug?: string;
+}) {
+  const visibleTools = ALL_TOOLS.filter((t) => t.slug !== excludeSlug);
+
+  return (
+    <section
+      id="tools"
+      aria-labelledby="tools-heading"
+      className="overflow-hidden border-b border-hairline py-16 sm:py-24"
+    >
+      <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <span className="mb-3 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
+          Free Browser Suite
+        </span>
+        <h2
+          id="tools-heading"
+          className="mb-3 max-w-[26ch] font-display text-3xl font-bold text-ink sm:text-4xl"
+        >
+          Free Browser Tools for Your Audio &amp; MIDI Workflow
+        </h2>
+        <p className="mb-10 max-w-[58ch] text-base text-ink-secondary">
+          Explore companion tools—all 100% free, private, and browser-based.
+        </p>
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {visibleTools.map((tool) => (
+            <Link
+              key={tool.slug}
+              href={tool.href}
+              className="flex flex-col justify-between gap-4 rounded-[14px] border border-hairline bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-ink"
+            >
+              <div>
+                <h3 className="mb-2 font-display text-lg font-bold text-ink">
+                  {tool.title}
+                </h3>
+                <p className="text-sm text-ink-secondary">{tool.desc}</p>
+              </div>
+              <span className="font-mono text-xs font-semibold text-accent-hover">
+                {tool.cta}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

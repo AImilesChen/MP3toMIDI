@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none" role="img" aria-label="MP3toMIDI.cc OpenGraph preview">
+  <rect width="1200" height="630" fill="#FBF9F5"/>
+  <!-- Subtle editorial grid -->
+  <path d="M0 126H1200M0 252H1200M0 378H1200M0 504H1200M640 0V630" stroke="#E7E2D8" stroke-width="1"/>
+  <!-- Left copy block -->
+  <rect x="72" y="72" width="186" height="34" rx="17" fill="#FDF0EB" stroke="#F4C7B8"/>
+  <text x="90" y="94" fill="#B83E15" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="600">100% LOCAL IN BROWSER</text>
+
+  <text x="72" y="182" fill="#141312" font-family="'Space Grotesk', system-ui, sans-serif" font-size="56" font-weight="700" letter-spacing="-0.03em">Turn MP3 Audio</text>
+  <text x="72" y="248" fill="#141312" font-family="'Space Grotesk', system-ui, sans-serif" font-size="56" font-weight="700" letter-spacing="-0.03em">Into Playable</text>
+  <text x="72" y="314" fill="#D94E1F" font-family="'Space Grotesk', system-ui, sans-serif" font-size="56" font-weight="700" letter-spacing="-0.03em">MIDI Notes.</text>
+
+  <text x="72" y="378" fill="#57534E" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="22" font-weight="400">Trim clips, preview on a Piano Roll, and</text>
+  <text x="72" y="410" fill="#57534E" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="22" font-weight="400">download .mid files—free, with zero uploads.</text>
+
+  <!-- Bottom-left brand -->
+  <rect x="72" y="512" width="44" height="44" rx="10" fill="#141312"/>
+  <rect x="80" y="528" width="3" height="12" rx="1.5" fill="#FBF9F5" opacity="0.6"/>
+  <rect x="85" y="522" width="3" height="24" rx="1.5" fill="#FBF9F5"/>
+  <rect x="92" y="522" width="14" height="4.5" rx="2" fill="#D94E1F"/>
+  <rect x="95" y="532" width="11" height="4.5" rx="2" fill="#FBF9F5"/>
+  <rect x="92" y="542" width="14" height="4.5" rx="2" fill="#D94E1F"/>
+  <text x="130" y="542" fill="#141312" font-family="'Space Grotesk', system-ui, sans-serif" font-size="26" font-weight="700">MP3toMIDI<tspan fill="#D94E1F">.cc</tspan></text>
+
+  <!-- Right ebony studio workbench visual -->
+  <rect x="640" y="72" width="488" height="486" rx="20" fill="#141312"/>
+  <rect x="664" y="96" width="440" height="44" rx="10" fill="#22201E"/>
+  <circle cx="688" cy="118" r="5" fill="#D94E1F"/>
+  <text x="706" y="123" fill="#FBF9F5" font-family="'JetBrains Mono', monospace" font-size="14">piano-etude.mp3  →  piano-etude.mid</text>
+  <!-- Piano keys column -->
+  <rect x="664" y="160" width="44" height="280" rx="6" fill="#2A2724"/>
+  <rect x="668" y="168" width="36" height="28" rx="3" fill="#FBF9F5"/>
+  <rect x="668" y="200" width="24" height="18" rx="2" fill="#141312"/>
+  <rect x="668" y="222" width="36" height="28" rx="3" fill="#FBF9F5"/>
+  <rect x="668" y="254" width="24" height="18" rx="2" fill="#141312"/>
+  <rect x="668" y="276" width="36" height="28" rx="3" fill="#FBF9F5"/>
+  <rect x="668" y="308" width="36" height="28" rx="3" fill="#FBF9F5"/>
+  <rect x="668" y="340" width="24" height="18" rx="2" fill="#141312"/>
+  <rect x="668" y="362" width="36" height="28" rx="3" fill="#FBF9F5"/>
+  <rect x="668" y="394" width="36" height="28" rx="3" fill="#FBF9F5"/>
+  <!-- Piano roll grid & MIDI notes -->
+  <rect x="716" y="160" width="388" height="280" rx="6" fill="#1C1B19"/>
+  <path d="M716 200H1104M716 240H1104M716 280H1104M716 320H1104M716 360H1104M716 400H1104" stroke="#2B2926" stroke-width="1"/>
+  <path d="M794 160V440M872 160V440M950 160V440M1028 160V440" stroke="#2B2926" stroke-width="1"/>
+  <rect x="732" y="246" width="56" height="18" rx="4" fill="#D94E1F"/>
+  <rect x="794" y="208" width="72" height="18" rx="4" fill="#F59E0B"/>
+  <rect x="872" y="286" width="68" height="18" rx="4" fill="#D94E1F"/>
+  <rect x="950" y="172" width="90" height="18" rx="4" fill="#D94E1F"/>
+  <rect x="806" y="366" width="110" height="18" rx="4" fill="#FBF9F5" opacity="0.85"/>
+  <rect x="950" y="326" width="84" height="18" rx="4" fill="#FBF9F5" opacity="0.85"/>
+  <rect x="1044" y="246" width="46" height="18" rx="4" fill="#F59E0B"/>
+  <!-- Playhead -->
+  <line x1="872" y1="160" x2="872" y2="440" stroke="#FBF9F5" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- Bottom bar -->
+  <rect x="664" y="464" width="210" height="54" rx="10" fill="#22201E"/>
+  <text x="684" y="497" fill="#A8A29E" font-family="'JetBrains Mono', monospace" font-size="14">00:14 / 00:42 · C4–G5</text>
+  <rect x="890" y="464" width="214" height="54" rx="10" fill="#D94E1F"/>
+  <text x="997" y="497" text-anchor="middle" fill="#FFFFFF" font-family="'Space Grotesk', system-ui, sans-serif" font-size="18" font-weight="700">Download .mid</text>
+</svg>

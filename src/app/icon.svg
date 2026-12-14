@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="MP3toMIDI.cc icon">
+  <rect width="64" height="64" rx="14" fill="#141312"/>
+  <!-- Left: 3 audio waveform bars -->
+  <rect x="12" y="25" width="4" height="14" rx="2" fill="#FBF9F5" opacity="0.55"/>
+  <rect x="19" y="17" width="4" height="30" rx="2" fill="#FBF9F5" opacity="0.85"/>
+  <rect x="26" y="22" width="4" height="20" rx="2" fill="#FBF9F5"/>
+  <!-- Right: 3 horizontal MIDI piano-roll note blocks -->
+  <rect x="36" y="17" width="16" height="6" rx="3" fill="#D94E1F"/>
+  <rect x="40" y="29" width="12" height="6" rx="3" fill="#FBF9F5"/>
+  <rect x="36" y="41" width="16" height="6" rx="3" fill="#D94E1F"/>
+</svg>

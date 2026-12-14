@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" width="260" height="56" fill="none" role="img" aria-label="MP3toMIDI.cc logo">
+  <rect x="0" y="4" width="48" height="48" rx="11" fill="#141312"/>
+  <rect x="9" y="21" width="3" height="14" rx="1.5" fill="#FBF9F5" opacity="0.55"/>
+  <rect x="14.5" y="15" width="3" height="26" rx="1.5" fill="#FBF9F5" opacity="0.85"/>
+  <rect x="20" y="19" width="3" height="18" rx="1.5" fill="#FBF9F5"/>
+  <rect x="27" y="15" width="12" height="4.5" rx="2.25" fill="#D94E1F"/>
+  <rect x="30" y="25.75" width="9" height="4.5" rx="2.25" fill="#FBF9F5"/>
+  <rect x="27" y="36.5" width="12" height="4.5" rx="2.25" fill="#D94E1F"/>
+  <text x="62" y="36" fill="#141312" font-family="'Space Grotesk', system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.03em">MP3toMIDI<tspan fill="#D94E1F">.cc</tspan></text>
+</svg>

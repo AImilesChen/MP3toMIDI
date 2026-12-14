@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FBF9F5;
+  --color-surface: #FFFFFF;
+  --color-subtle: #F3EFE7;
+  --color-hairline: #E7E2D8;
+  --color-ink: #141312;
+  --color-ink-secondary: #57534E;
+  --color-ink-muted: #78716C;
+  --color-accent: #D94E1F;
+  --color-accent-hover: #B83E15;
+  --color-accent-tint: #FDF0EB;
+  --color-accent-border: #F4C7B8;
+  --color-studio: #141312;
+  --color-studio-panel: #1E1C1A;
+  --color-studio-border: #2E2B28;
+  --color-studio-text: #FBF9F5;
+  --color-studio-muted: #A8A29E;
+  --color-success: #15803D;
+  --color-success-tint: #ECFDF5;
+  --color-amber: #B45309;
+  --color-amber-tint: #FFFBEB;
+
+  --font-display: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Modern native <details> FAQ accordion with progressive enhancement */
+.faq-accordion details summary {
+  list-style: none;
+}
+
+.faq-accordion details summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-accordion details summary::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background-color: var(--color-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.faq-accordion details[open] > summary::before {
+  rotate: 0deg;
+}
+
+.faq-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-accordion details summary::before {
+    transition: rotate 0.2s ease;
+  }
+  .faq-accordion details::details-content {
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out allow-discrete;
+  }
+}

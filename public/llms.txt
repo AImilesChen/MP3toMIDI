@@ -1,0 +1,14 @@
+# MP3toMIDI.cc
+
+> Free, private, browser-based MP3 to MIDI and WAV to MIDI converter. Audio decoding, trimming, open-source note detection, MIDI playback, and Piano Roll visualization run 100% locally in the user's browser with zero server uploads.
+
+## Core Tools
+- [MP3 to MIDI Converter](https://mp3tomidi.cc/): Convert MP3 and WAV audio files to standard .mid files locally with Audio Trimmer, MIDI Player, and Piano Roll preview.
+- [WAV to MIDI Converter](https://mp3tomidi.cc/wav-to-midi): Convert uncompressed PCM WAV recordings into MIDI notes locally in the browser.
+- [Audio to MIDI Converter](https://mp3tomidi.cc/audio-to-midi): Transcribe supported MP3 and WAV recordings into standard MIDI files.
+- [Online MIDI Player](https://mp3tomidi.cc/midi-player): Play any .mid file and inspect notes on a visual Piano Roll without a DAW.
+
+## Policies & Contact
+- [Privacy Policy](https://mp3tomidi.cc/privacy)
+- [Terms of Service](https://mp3tomidi.cc/terms)
+- [Contact & Copyright](https://mp3tomidi.cc/contact)

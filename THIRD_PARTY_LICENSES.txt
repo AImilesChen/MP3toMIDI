@@ -1,0 +1,23 @@
+THIRD-PARTY OPEN-SOURCE LICENSES — MP3toMIDI.cc
+================================================
+
+This application runs audio-to-MIDI transcription and synthesis locally in your browser using the following open-source libraries:
+
+1. @spotify/basic-pitch
+   Copyright 2022 Spotify AB
+   License: Apache License, Version 2.0 (Apache-2.0)
+   https://github.com/spotify/basic-pitch-ts
+   Disclaimer: MP3toMIDI.cc is an independent tool and is not affiliated with, endorsed by, or sponsored by Spotify AB.
+
+2. @tonejs/midi
+   Copyright (c) 2016 Yotam Mann
+   License: MIT License
+   https://github.com/Tonejs/Midi
+
+3. Tone.js
+   Copyright (c) 2014-2024 Yotam Mann
+   License: MIT License
+   https://github.com/Tonejs/Tone.js
+
+4. Next.js / React / Tailwind CSS
+   License: MIT License

@@ -1,0 +1,24 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js & OpenNext / Cloudflare
+/.next/
+/out/
+/.open-next/
+/.wrangler/
+
+# Environment
+.env
+.env*.local
+
+# Debug & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts
+
+# Local audio test samples
+/test-samples/
