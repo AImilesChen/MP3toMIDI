@@ -14,6 +14,7 @@
 - [MIDI to Sheet Music](https://mp3tomidi.cc/midi-to-sheet-music): Preview MIDI notes as grand-staff sheet music, print to PDF, or export MusicXML for MuseScore.
 
 ## Policies & Contact
+- [About MP3toMIDI.cc](https://mp3tomidi.cc/about)
 - [Privacy Policy](https://mp3tomidi.cc/privacy)
 - [Terms of Service](https://mp3tomidi.cc/terms)
 - [Contact & Copyright](https://mp3tomidi.cc/contact)

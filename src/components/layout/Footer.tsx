@@ -94,6 +94,11 @@ export function Footer() {
             </h4>
             <ul className="space-y-1">
               <li>
+                <Link href="/about" className="inline-flex min-h-9 items-center hover:text-accent-hover hover:underline">
+                  About
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className="inline-flex min-h-9 items-center hover:text-accent-hover hover:underline">
                   Privacy Policy
                 </Link>

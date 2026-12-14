@@ -8,6 +8,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Analytics } from "@/components/Analytics";
 import { CookieConsent } from "@/components/CookieConsent";
+import { StructuredData } from "@/components/StructuredData";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -34,7 +35,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://mp3tomidi.cc"),
   title: {
-    default: "MP3 to MIDI Converter — Free, Private & Browser-Based",
+    default: "MP3 to MIDI Converter — Free & Browser-Based | MP3toMIDI.cc",
     template: "%s | MP3toMIDI.cc",
   },
   description:
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "MP3toMIDI.cc",
     url: "https://mp3tomidi.cc",
-    title: "MP3 to MIDI Converter — Free, Private & Browser-Based",
+    title: "MP3 to MIDI Converter — Free & Browser-Based | MP3toMIDI.cc",
     description:
       "Convert MP3 and WAV audio to MIDI right in your browser. Trim clips, preview notes on a Piano Roll, listen before downloading—free with no signup.",
     images: [
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MP3 to MIDI Converter — Free, Private & Browser-Based",
+    title: "MP3 to MIDI Converter — Free & Browser-Based | MP3toMIDI.cc",
     description:
       "Upload MP3 or WAV, trim your clip, preview notes on a Piano Roll, and download a standard .mid file locally.",
     images: ["/og-image.png"],
@@ -78,6 +79,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-paper text-ink antialiased">
+        <StructuredData />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
