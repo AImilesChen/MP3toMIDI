@@ -318,7 +318,7 @@ export function Workbench({
       className="grid w-full grid-cols-1 gap-4 lg:grid-cols-12"
     >
       {/* ================= LEFT PANEL: INPUT, TRIM, QUALITY & CONVERT ================= */}
-      <div className="flex flex-col justify-between gap-4 rounded-[20px] border border-studio-border bg-studio p-5 text-studio-text shadow-[0_24px_48px_-20px_rgba(20,19,18,0.28)] lg:col-span-5">
+      <div className="flex flex-col justify-between gap-5 rounded-[20px] border border-studio-border bg-studio p-6 text-studio-text shadow-[0_24px_48px_-20px_rgba(20,19,18,0.28)] lg:col-span-5 lg:min-h-[540px]">
         <div className="space-y-4">
           {/* Big Prominent 2-Button Input Switcher (Always Visible) */}
           <div
@@ -379,7 +379,7 @@ export function Workbench({
 
           {/* Middle Stage: Dropzone / Mic Recorder / Active Waveform Trimmer */}
           {inputMode === "record" && (!selectedFile || isRecording) ? (
-            <div className="flex min-h-[200px] flex-col items-center justify-center rounded-xl border border-studio-border bg-[#1A1816] px-5 py-7 text-center">
+            <div className="flex min-h-[260px] flex-col items-center justify-center rounded-xl border border-studio-border bg-[#1A1816] px-5 py-8 text-center">
               <div
                 aria-hidden="true"
                 className={`mb-3 grid h-12 w-12 place-items-center rounded-full border ${
@@ -450,7 +450,7 @@ export function Workbench({
                 const dropped = e.dataTransfer.files?.[0];
                 if (dropped) void handleFile(dropped);
               }}
-              className={`flex min-h-[200px] flex-col items-center justify-center rounded-xl border-[1.5px] border-dashed px-5 py-7 text-center transition-colors ${
+              className={`flex min-h-[260px] flex-col items-center justify-center rounded-xl border-[1.5px] border-dashed px-5 py-8 text-center transition-colors ${
                 dragActive
                   ? "border-accent bg-[#241E1B]"
                   : "border-[#44403C] bg-[#1A1816] hover:border-accent/80"
@@ -541,7 +541,7 @@ export function Workbench({
       </div>
 
       {/* ================= RIGHT PANEL: PIANO ROLL PREVIEW & RECENT HISTORY ================= */}
-      <div className="flex flex-col justify-between gap-4 rounded-[20px] border border-studio-border bg-studio p-5 text-studio-text shadow-[0_24px_48px_-20px_rgba(20,19,18,0.28)] lg:col-span-7">
+      <div className="flex flex-col justify-between gap-5 rounded-[20px] border border-studio-border bg-studio p-6 text-studio-text shadow-[0_24px_48px_-20px_rgba(20,19,18,0.28)] lg:col-span-7 lg:min-h-[540px]">
         <div className="flex items-center justify-between gap-2 border-b border-studio-border pb-3">
           <span className="font-display text-sm font-semibold text-studio-text">
             {result ? result.fileName : "MIDI Preview & Recent History"}

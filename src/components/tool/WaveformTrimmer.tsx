@@ -242,7 +242,7 @@ export function WaveformTrimmer({
       <div className="px-2.5">
         <div
           ref={trackRef}
-          className="relative h-20 select-none rounded-lg bg-[#121110] touch-none"
+          className="relative h-24 select-none rounded-lg bg-[#121110] touch-none"
         >
           {/* Waveform bars */}
           <div className="flex h-full items-center gap-[2px] overflow-hidden rounded-lg px-1" aria-hidden="true">

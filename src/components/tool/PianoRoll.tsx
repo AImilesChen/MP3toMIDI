@@ -82,7 +82,7 @@ export function PianoRoll({
         </div>
       </div>
 
-      <div className="grid max-h-[260px] grid-cols-[44px_1fr] overflow-y-auto rounded-lg border border-studio-border bg-[#191816]">
+      <div className="grid max-h-[320px] grid-cols-[44px_1fr] overflow-y-auto rounded-lg border border-studio-border bg-[#191816]">
         {/* Piano keys sidebar */}
         <div
           className="border-r border-studio-border bg-[#24221F]"
