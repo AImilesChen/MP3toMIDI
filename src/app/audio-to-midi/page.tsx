@@ -1,17 +1,61 @@
 import type { Metadata } from "next";
 import { Workbench } from "@/components/tool/Workbench";
-import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
-import { UseCasesSection } from "@/components/sections/UseCasesSection";
 import { RelatedToolsSection } from "@/components/sections/RelatedToolsSection";
-import { FaqSection } from "@/components/sections/FaqSection";
+import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "Free Audio to MIDI Converter — Browser-Based & Private",
+  title: "Free Audio to MIDI Converter — Transcribe Recordings Locally",
   description:
-    "Convert supported audio files (MP3 and WAV) to MIDI right in your browser. Trim your recording, play back notes, inspect the Piano Roll, and download .mid.",
+    "Convert supported audio files (MP3 and WAV) into playable MIDI notes right in your browser. Trim audio, preview the Piano Roll, and download .mid free.",
   alternates: { canonical: "/audio-to-midi" },
 };
+
+const FORMAT_MATRIX = [
+  {
+    format: "MP3 (.mp3)",
+    status: "Supported & Verified",
+    notes: "Works across desktop Chrome, Edge, Safari, and mobile browsers.",
+  },
+  {
+    format: "WAV PCM (.wav)",
+    status: "Supported & Verified",
+    notes: "Best option for clean DAW stems, studio pianos, and guitar takes.",
+  },
+  {
+    format: "M4A / Voice Memos (.m4a)",
+    status: "Convert to MP3/WAV first",
+    notes: "Export or convert iPhone Voice Memos to WAV or MP3 before uploading.",
+  },
+  {
+    format: "FLAC / OGG (.flac, .ogg)",
+    status: "Planned after browser testing",
+    notes: "Only formats verified across browsers are enabled to avoid silent decoding failures.",
+  },
+];
+
+const AUDIO_FAQS: FaqItem[] = [
+  {
+    question: "What types of audio recordings transcribe best to MIDI?",
+    lead: "Solo piano, clean acoustic or electric guitar, solo vocals, and isolated instrument stems work best.",
+    body: "Polyphonic audio-to-MIDI models detect pitch most cleanly when one instrument plays without drums or thick reverb. If you are transcribing a full pop song, isolating the target stem first produces dramatically cleaner MIDI notes.",
+  },
+  {
+    question: "Why does Audio to MIDI only list MP3 and WAV right now?",
+    lead: "We only enable audio formats that decode reliably across desktop and mobile browsers.",
+    body: "Rather than accepting every extension and failing silently on unsupported codecs, we restrict uploads to verified MP3 and PCM WAV files. If your clip is an M4A voice memo or FLAC file, convert it to WAV or MP3 first.",
+  },
+  {
+    question: "How long does local audio-to-MIDI conversion take?",
+    lead: "Most 15–60 second audio clips finish converting in a few seconds on modern desktop browsers.",
+    body: "The first time you run conversion, your browser downloads and caches a lightweight ~916 KB open-source neural model. Subsequent conversions run immediately inside your browser memory without waiting in a server queue.",
+  },
+  {
+    question: "Does converting audio to MIDI separate drums, bass, and vocals into tracks?",
+    lead: "No, browser-based transcription outputs a single pitched MIDI note track rather than multi-instrument stems.",
+    body: "It is designed for melodies, chords, solo instrument practice, and songwriting drafts—not full-band multitrack stem separation. Trimming to a cleaner section gives you the highest note precision.",
+  },
+];
 
 export default function AudioToMidiPage() {
   return (
@@ -29,7 +73,7 @@ export default function AudioToMidiPage() {
               Free Audio to MIDI Converter
             </h1>
             <p className="mx-auto max-w-[68ch] text-base text-ink-secondary">
-              Convert supported MP3 and WAV recordings to standard MIDI files locally in your browser—no uploads or signup.
+              Transcribe supported MP3 and WAV recordings into standard MIDI files locally in your browser—with trimming, Piano Roll preview, and zero uploads.
             </p>
           </div>
 
@@ -41,10 +85,95 @@ export default function AudioToMidiPage() {
         </div>
       </section>
 
-      <HowItWorksSection />
-      <UseCasesSection />
+      {/* Supported Audio Format Table */}
+      <section
+        aria-labelledby="audio-formats-heading"
+        className="overflow-hidden border-b border-hairline py-16 sm:py-20"
+      >
+        <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <span className="mb-2 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
+            Supported Audio Formats
+          </span>
+          <h2
+            id="audio-formats-heading"
+            className="mb-3 font-display text-2xl font-bold text-ink sm:text-3xl"
+          >
+            Audio Format Compatibility &amp; Best Practices
+          </h2>
+          <p className="mb-8 max-w-[66ch] text-base text-ink-secondary">
+            All decoding happens natively inside your browser via Web Audio API. Here is the current format support matrix and how to get the cleanest transcription.
+          </p>
+
+          <div className="overflow-x-auto rounded-[14px] border border-hairline bg-surface">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-hairline bg-subtle font-mono text-xs uppercase tracking-wider text-ink-muted">
+                  <th className="px-5 py-3.5">Audio Format</th>
+                  <th className="px-5 py-3.5">Status</th>
+                  <th className="px-5 py-3.5">Recommendation</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-hairline">
+                {FORMAT_MATRIX.map((row) => (
+                  <tr key={row.format}>
+                    <td className="px-5 py-3.5 font-mono font-semibold text-ink">
+                      {row.format}
+                    </td>
+                    <td className="px-5 py-3.5 font-medium text-accent-hover">
+                      {row.status}
+                    </td>
+                    <td className="px-5 py-3.5 text-ink-secondary">{row.notes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 3 Practical Tips for Cleaner Transcription */}
+      <section
+        aria-labelledby="audio-tips-heading"
+        className="overflow-hidden border-b border-hairline py-16 sm:py-20"
+      >
+        <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <h2
+            id="audio-tips-heading"
+            className="mb-8 font-display text-2xl font-bold text-ink sm:text-3xl"
+          >
+            3 Quick Ways to Get Cleaner Audio-to-MIDI Results
+          </h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <article className="rounded-[14px] border border-hairline bg-surface p-6">
+              <h3 className="mb-2 font-display text-lg font-bold text-ink">
+                1. Trim Out Drums &amp; Intros
+              </h3>
+              <p className="text-sm text-ink-secondary">
+                Use the built-in Audio Trimmer to cut directly to the piano solo, acoustic verse, or vocal hook before converting.
+              </p>
+            </article>
+            <article className="rounded-[14px] border border-hairline bg-surface p-6">
+              <h3 className="mb-2 font-display text-lg font-bold text-ink">
+                2. Pair With BPM &amp; Key Finders
+              </h3>
+              <p className="text-sm text-ink-secondary">
+                Check the song&apos;s tempo and musical key first so you can snap your exported .mid file onto the right DAW grid and scale.
+              </p>
+            </article>
+            <article className="rounded-[14px] border border-hairline bg-surface p-6">
+              <h3 className="mb-2 font-display text-lg font-bold text-ink">
+                3. Preview Before Importing
+              </h3>
+              <p className="text-sm text-ink-secondary">
+                Inspect the Piano Roll and play the synthesized MIDI right in the browser to confirm the melody is captured before downloading.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <RelatedToolsSection excludeSlug="audio-to-midi" />
-      <FaqSection />
+      <FaqSection items={AUDIO_FAQS} />
       <FinalCtaSection />
     </>
   );
