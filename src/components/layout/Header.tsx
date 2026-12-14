@@ -241,12 +241,6 @@ export function Header() {
           >
             About
           </Link>
-          <Link
-            href={navHref("#workbench")}
-            className="ml-1 inline-flex min-h-11 items-center rounded-lg bg-ink px-4 text-[0.94rem] font-semibold text-paper transition-colors hover:bg-accent hover:text-white"
-          >
-            Convert Free
-          </Link>
         </nav>
       </div>
 
@@ -295,11 +289,11 @@ export function Header() {
               FAQ
             </Link>
             <Link
-              href={navHref("#workbench")}
+              href="/about"
               onClick={() => setMenuOpen(false)}
-              className="mt-1 inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 font-semibold text-white"
+              className="inline-flex min-h-11 items-center rounded-lg px-2 font-medium text-ink-secondary hover:bg-subtle hover:text-ink"
             >
-              Convert Free
+              About
             </Link>
           </div>
         </nav>
