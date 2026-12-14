@@ -10,6 +10,8 @@
 - [BPM Finder](https://mp3tomidi.cc/bpm-finder): Estimate song tempo (BPM) locally in the browser with half-time and double-time references.
 - [Key Finder](https://mp3tomidi.cc/key-finder): Estimate musical key, relative scale, and 12-pitch-class chromagram locally in the browser.
 - [Chord Detector](https://mp3tomidi.cc/chord-detector): Detect major and minor chord changes over time and play back individual chord segments locally.
+- [MIDI to MP3](https://mp3tomidi.cc/midi-to-mp3): Synthesize MIDI files into playable MP3 and lossless WAV audio locally in the browser.
+- [MIDI to Sheet Music](https://mp3tomidi.cc/midi-to-sheet-music): Preview MIDI notes as grand-staff sheet music, print to PDF, or export MusicXML for MuseScore.
 
 ## Policies & Contact
 - [Privacy Policy](https://mp3tomidi.cc/privacy)

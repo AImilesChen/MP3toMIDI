@@ -75,6 +75,16 @@ export function Footer() {
                   Chord Detector
                 </Link>
               </li>
+              <li>
+                <Link href="/midi-to-mp3" className="inline-flex min-h-9 items-center hover:text-accent-hover hover:underline">
+                  MIDI to MP3
+                </Link>
+              </li>
+              <li>
+                <Link href="/midi-to-sheet-music" className="inline-flex min-h-9 items-center hover:text-accent-hover hover:underline">
+                  MIDI to Sheet Music
+                </Link>
+              </li>
             </ul>
           </div>
 

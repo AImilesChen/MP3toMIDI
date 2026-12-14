@@ -58,6 +58,20 @@ const ALL_TOOLS: ToolItem[] = [
     desc: "Detect major and minor chord changes over time and click any chord to play that segment.",
     cta: "Open Chord Detector →",
   },
+  {
+    slug: "midi-to-mp3",
+    href: "/midi-to-mp3",
+    title: "MIDI to MP3",
+    desc: "Synthesize any .mid file into playable 128 kbps MP3 and lossless WAV audio locally.",
+    cta: "Open MIDI to MP3 →",
+  },
+  {
+    slug: "midi-to-sheet-music",
+    href: "/midi-to-sheet-music",
+    title: "MIDI to Sheet Music",
+    desc: "Preview MIDI notes as treble & bass staff notation, print to PDF, or export MusicXML.",
+    cta: "Open Sheet Music →",
+  },
 ];
 
 export function RelatedToolsSection({

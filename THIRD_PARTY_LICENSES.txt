@@ -19,5 +19,9 @@ This application runs audio-to-MIDI transcription and synthesis locally in your 
    License: MIT License
    https://github.com/Tonejs/Tone.js
 
-4. Next.js / React / Tailwind CSS
+4. @breezystack/lamejs
+   License: GNU Lesser General Public License v3.0 (LGPL-3.0)
+   Used for browser-side MP3 audio encoding in /midi-to-mp3.
+
+5. Next.js / React / Tailwind CSS
    License: MIT License
