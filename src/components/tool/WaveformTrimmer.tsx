@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 interface WaveformTrimmerProps {
+  fileName: string;
   waveform: number[];
   durationSec: number;
   trimStart: number;
@@ -10,6 +11,7 @@ interface WaveformTrimmerProps {
   audioUrl: string | null;
   disabled?: boolean;
   onChange: (nextStart: number, nextEnd: number) => void;
+  onRemove: () => void;
 }
 
 function formatPreciseTime(sec: number): string {
@@ -19,7 +21,15 @@ function formatPreciseTime(sec: number): string {
   return `${mins}:${rem.toFixed(1).padStart(4, "0")}`;
 }
 
+function formatShortTime(sec: number): string {
+  if (!Number.isFinite(sec) || sec < 0) return "0:00";
+  const mins = Math.floor(sec / 60);
+  const secs = Math.floor(sec % 60);
+  return `${mins}:${String(secs).padStart(2, "0")}`;
+}
+
 export function WaveformTrimmer({
+  fileName,
   waveform,
   durationSec,
   trimStart,
@@ -27,11 +37,13 @@ export function WaveformTrimmer({
   audioUrl,
   disabled = false,
   onChange,
+  onRemove,
 }: WaveformTrimmerProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const rafRef = useRef<number | null>(null);
 
+  const [trimActive, setTrimActive] = useState(true);
   const [dragging, setDragging] = useState<"start" | "end" | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playheadSec, setPlayheadSec] = useState(trimStart);
@@ -40,6 +52,7 @@ export function WaveformTrimmer({
   const startPct = Math.max(0, Math.min(100, (trimStart / safeDuration) * 100));
   const endPct = Math.max(0, Math.min(100, (trimEnd / safeDuration) * 100));
   const playheadPct = Math.max(0, Math.min(100, (playheadSec / safeDuration) * 100));
+  const isTrimmed = trimStart > 0.1 || trimEnd < safeDuration - 0.1;
 
   const stopPlayback = useCallback(() => {
     if (rafRef.current !== null) {
@@ -97,7 +110,7 @@ export function WaveformTrimmer({
     };
   }, [dragging, clientXToSec, trimStart, trimEnd, safeDuration, onChange]);
 
-  const handleTogglePlaySelection = () => {
+  const handleTogglePlay = () => {
     const el = audioRef.current;
     if (!el || !audioUrl) return;
 
@@ -127,185 +140,239 @@ export function WaveformTrimmer({
   const selectedSec = Math.max(0, trimEnd - trimStart);
 
   return (
-    <div className="space-y-3 rounded-xl border border-studio-border bg-[#141312] p-4">
+    <div className="space-y-3 rounded-xl border border-studio-border bg-[#1A1816] p-4">
       {audioUrl ? <audio ref={audioRef} src={audioUrl} preload="metadata" hidden /> : null}
 
-      {/* Header controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
+      {/* Compact Top Bar: Circle Play + Filename + Icon Controls */}
+      <div className="flex items-center justify-between gap-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
           <button
             type="button"
             disabled={!audioUrl}
-            onClick={handleTogglePlaySelection}
-            aria-label={isPlaying ? "Stop selected audio preview" : "Play selected audio clip"}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#3F3B36] bg-[#1E1C1A] px-3.5 font-display text-xs font-semibold text-studio-text transition-colors hover:border-accent hover:text-accent disabled:opacity-50"
+            onClick={handleTogglePlay}
+            aria-label={isPlaying ? "Pause audio" : "Play audio"}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2A2724] text-studio-text transition-colors hover:bg-accent hover:text-white disabled:opacity-50"
           >
             {isPlaying ? (
-              <>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <rect x="6" y="6" width="12" height="12" rx="1" />
-                </svg>
-                Stop Clip
-              </>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" rx="1" />
+                <rect x="14" y="5" width="4" height="14" rx="1" />
+              </svg>
             ) : (
-              <>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <polygon points="6 4 20 12 6 20 6 4" />
-                </svg>
-                Play Selected Clip
-              </>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="translate-x-0.5">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
             )}
           </button>
-          <span className="font-mono text-xs text-studio-muted">
-            Drag handles on waveform to trim
-          </span>
+
+          <div className="min-w-0">
+            <p className="truncate font-display text-sm font-semibold text-studio-text">
+              {fileName}
+            </p>
+            <p className="font-mono text-[11px] text-studio-muted">
+              {formatShortTime(playheadSec)} / {formatShortTime(safeDuration)}
+            </p>
+          </div>
         </div>
 
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={() => {
-            stopPlayback();
-            onChange(0, Number(safeDuration.toFixed(1)));
-          }}
-          className="font-mono text-xs text-accent underline-offset-2 hover:underline disabled:opacity-50"
-        >
-          Reset Trim
-        </button>
+        {/* Action Icons: Trim Scissors, Reset, Delete */}
+        <div className="flex shrink-0 items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setTrimActive((v) => !v)}
+            title="Toggle Trim Handles"
+            aria-pressed={trimActive}
+            className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 font-mono text-xs transition-colors ${
+              trimActive
+                ? "border-accent/60 bg-accent/15 text-accent"
+                : "border-studio-border bg-studio text-studio-muted hover:text-studio-text"
+            }`}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="6" cy="6" r="3" />
+              <circle cx="6" cy="18" r="3" />
+              <line x1="20" y1="4" x2="8.12" y2="15.88" />
+              <line x1="14.47" y1="14.48" x2="20" y2="20" />
+              <line x1="8.12" y1="8.12" x2="12" y2="12" />
+            </svg>
+            <span>Trim</span>
+          </button>
+
+          {isTrimmed ? (
+            <button
+              type="button"
+              disabled={disabled}
+              title="Reset trim"
+              aria-label="Reset trim"
+              onClick={() => {
+                stopPlayback();
+                onChange(0, Number(safeDuration.toFixed(1)));
+              }}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-studio-border bg-studio text-studio-muted transition-colors hover:text-studio-text disabled:opacity-50"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </button>
+          ) : null}
+
+          <button
+            type="button"
+            disabled={disabled}
+            title="Remove audio"
+            aria-label="Remove audio"
+            onClick={() => {
+              stopPlayback();
+              onRemove();
+            }}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-studio-border bg-studio text-studio-muted transition-colors hover:border-red-500/50 hover:text-red-400 disabled:opacity-50"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <path d="M10 11v6" />
+              <path d="M14 11v6" />
+            </svg>
+          </button>
+        </div>
       </div>
 
-      {/* Interactive Waveform with Dual Draggable Handles */}
-      <div
-        ref={trackRef}
-        className="relative h-20 select-none overflow-hidden rounded-lg border border-studio-border bg-[#1C1B19] touch-none"
-      >
-        {/* Waveform bars */}
-        <div className="flex h-full items-center gap-[2px] px-1.5" aria-hidden="true">
-          {waveform.map((peak, idx) => {
-            const barTime = ((idx + 0.5) / Math.max(1, waveform.length)) * safeDuration;
-            const inRange = barTime >= trimStart && barTime <= trimEnd;
-            return (
-              <span
-                key={idx}
-                style={{ height: `${Math.max(14, Math.round(peak * 86))}%` }}
-                className={`flex-1 rounded-sm transition-colors ${
-                  inRange ? "bg-amber-500" : "bg-[#383430]"
-                }`}
+      {/* Waveform Canvas with Unclipped Horizontal Padding for Handles */}
+      <div className="px-2.5">
+        <div
+          ref={trackRef}
+          className="relative h-20 select-none rounded-lg bg-[#121110] touch-none"
+        >
+          {/* Waveform bars */}
+          <div className="flex h-full items-center gap-[2px] overflow-hidden rounded-lg px-1" aria-hidden="true">
+            {waveform.map((peak, idx) => {
+              const barTime = ((idx + 0.5) / Math.max(1, waveform.length)) * safeDuration;
+              const inRange = !trimActive || (barTime >= trimStart && barTime <= trimEnd);
+              return (
+                <span
+                  key={idx}
+                  style={{ height: `${Math.max(14, Math.round(peak * 86))}%` }}
+                  className={`flex-1 rounded-sm transition-colors ${
+                    inRange ? "bg-amber-500" : "bg-[#383430]"
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          {trimActive ? (
+            <>
+              {/* Dimmed excluded areas */}
+              <div
+                aria-hidden="true"
+                style={{ width: `${startPct}%` }}
+                className="pointer-events-none absolute inset-y-0 left-0 rounded-l-lg bg-black/55"
               />
-            );
-          })}
+              <div
+                aria-hidden="true"
+                style={{ width: `${Math.max(0, 100 - endPct)}%` }}
+                className="pointer-events-none absolute inset-y-0 right-0 rounded-r-lg bg-black/55"
+              />
+
+              {/* Highlighted trim frame */}
+              <div
+                aria-hidden="true"
+                style={{
+                  left: `${startPct}%`,
+                  width: `${Math.max(0, endPct - startPct)}%`,
+                }}
+                className="pointer-events-none absolute inset-y-0 border-y-2 border-accent/90 bg-accent/10"
+              />
+
+              {/* Left (Start) Handle — completely visible, never clipped */}
+              <button
+                type="button"
+                role="slider"
+                aria-label="Trim start time"
+                aria-valuemin={0}
+                aria-valuemax={Number((trimEnd - 0.5).toFixed(1))}
+                aria-valuenow={trimStart}
+                disabled={disabled}
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  stopPlayback();
+                  setDragging("start");
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowLeft") {
+                    onChange(Math.max(0, Number((trimStart - 0.5).toFixed(1))), trimEnd);
+                  } else if (e.key === "ArrowRight") {
+                    onChange(
+                      Math.min(Number((trimEnd - 0.5).toFixed(1)), Number((trimStart + 0.5).toFixed(1))),
+                      trimEnd
+                    );
+                  }
+                }}
+                style={{ left: `${startPct}%` }}
+                className="absolute inset-y-0 z-10 flex w-6 -translate-x-1/2 cursor-ew-resize items-center justify-center focus-visible:outline-none"
+              >
+                <span className="h-full w-[3px] rounded-full bg-accent" />
+                <span className="absolute flex h-8 w-4.5 items-center justify-center rounded-md border border-white/40 bg-accent text-[10px] font-bold text-white shadow-md">
+                  ||
+                </span>
+              </button>
+
+              {/* Right (End) Handle — completely visible, never clipped */}
+              <button
+                type="button"
+                role="slider"
+                aria-label="Trim end time"
+                aria-valuemin={Number((trimStart + 0.5).toFixed(1))}
+                aria-valuemax={Number(safeDuration.toFixed(1))}
+                aria-valuenow={trimEnd}
+                disabled={disabled}
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  stopPlayback();
+                  setDragging("end");
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowLeft") {
+                    onChange(
+                      trimStart,
+                      Math.max(Number((trimStart + 0.5).toFixed(1)), Number((trimEnd - 0.5).toFixed(1)))
+                    );
+                  } else if (e.key === "ArrowRight") {
+                    onChange(trimStart, Math.min(safeDuration, Number((trimEnd + 0.5).toFixed(1))));
+                  }
+                }}
+                style={{ left: `${endPct}%` }}
+                className="absolute inset-y-0 z-10 flex w-6 -translate-x-1/2 cursor-ew-resize items-center justify-center focus-visible:outline-none"
+              >
+                <span className="h-full w-[3px] rounded-full bg-accent" />
+                <span className="absolute flex h-8 w-4.5 items-center justify-center rounded-md border border-white/40 bg-accent text-[10px] font-bold text-white shadow-md">
+                  ||
+                </span>
+              </button>
+            </>
+          ) : null}
+
+          {/* Live playhead */}
+          {isPlaying ? (
+            <div
+              aria-hidden="true"
+              style={{ left: `${playheadPct}%` }}
+              className="pointer-events-none absolute inset-y-0 z-20 w-[2px] bg-white shadow"
+            />
+          ) : null}
         </div>
-
-        {/* Dimmed excluded left & right overlays */}
-        <div
-          aria-hidden="true"
-          style={{ width: `${startPct}%` }}
-          className="pointer-events-none absolute inset-y-0 left-0 bg-black/55"
-        />
-        <div
-          aria-hidden="true"
-          style={{ width: `${Math.max(0, 100 - endPct)}%` }}
-          className="pointer-events-none absolute inset-y-0 right-0 bg-black/55"
-        />
-
-        {/* Selected region border highlight */}
-        <div
-          aria-hidden="true"
-          style={{ left: `${startPct}%`, width: `${Math.max(0, endPct - startPct)}%` }}
-          className="pointer-events-none absolute inset-y-0 border-y-2 border-accent/80 bg-accent/10"
-        />
-
-        {/* Live playhead */}
-        {isPlaying ? (
-          <div
-            aria-hidden="true"
-            style={{ left: `${playheadPct}%` }}
-            className="pointer-events-none absolute inset-y-0 w-[2px] bg-white shadow"
-          />
-        ) : null}
-
-        {/* Left (Start) Draggable Handle */}
-        <button
-          type="button"
-          role="slider"
-          aria-label="Trim start time"
-          aria-valuemin={0}
-          aria-valuemax={Number((trimEnd - 0.5).toFixed(1))}
-          aria-valuenow={trimStart}
-          disabled={disabled}
-          onPointerDown={(e) => {
-            e.preventDefault();
-            stopPlayback();
-            setDragging("start");
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowLeft") {
-              onChange(Math.max(0, Number((trimStart - 0.5).toFixed(1))), trimEnd);
-            } else if (e.key === "ArrowRight") {
-              onChange(
-                Math.min(Number((trimEnd - 0.5).toFixed(1)), Number((trimStart + 0.5).toFixed(1))),
-                trimEnd
-              );
-            }
-          }}
-          style={{ left: `${startPct}%` }}
-          className="absolute inset-y-0 z-10 flex w-6 -translate-x-1/2 cursor-ew-resize items-center justify-center focus-visible:outline-none"
-        >
-          <span className="h-full w-[3px] bg-accent" />
-          <span className="absolute flex h-7 w-4 items-center justify-center rounded-full border border-white/30 bg-accent text-[9px] font-bold text-white shadow">
-            ||
-          </span>
-        </button>
-
-        {/* Right (End) Draggable Handle */}
-        <button
-          type="button"
-          role="slider"
-          aria-label="Trim end time"
-          aria-valuemin={Number((trimStart + 0.5).toFixed(1))}
-          aria-valuemax={Number(safeDuration.toFixed(1))}
-          aria-valuenow={trimEnd}
-          disabled={disabled}
-          onPointerDown={(e) => {
-            e.preventDefault();
-            stopPlayback();
-            setDragging("end");
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowLeft") {
-              onChange(
-                trimStart,
-                Math.max(Number((trimStart + 0.5).toFixed(1)), Number((trimEnd - 0.5).toFixed(1)))
-              );
-            } else if (e.key === "ArrowRight") {
-              onChange(trimStart, Math.min(safeDuration, Number((trimEnd + 0.5).toFixed(1))));
-            }
-          }}
-          style={{ left: `${endPct}%` }}
-          className="absolute inset-y-0 z-10 flex w-6 -translate-x-1/2 cursor-ew-resize items-center justify-center focus-visible:outline-none"
-        >
-          <span className="h-full w-[3px] bg-accent" />
-          <span className="absolute flex h-7 w-4 items-center justify-center rounded-full border border-white/30 bg-accent text-[9px] font-bold text-white shadow">
-            ||
-          </span>
-        </button>
       </div>
 
-      {/* Precise 3-column time readout */}
-      <div className="grid grid-cols-3 gap-2 rounded-lg border border-studio-border bg-[#1A1816] px-3 py-2 text-center font-mono text-xs">
-        <div>
-          <span className="block text-[10px] uppercase text-studio-muted">Start</span>
-          <span className="font-semibold text-studio-text">{formatPreciseTime(trimStart)}</span>
-        </div>
-        <div>
-          <span className="block text-[10px] uppercase text-studio-muted">End</span>
-          <span className="font-semibold text-studio-text">{formatPreciseTime(trimEnd)}</span>
-        </div>
-        <div>
-          <span className="block text-[10px] uppercase text-studio-muted">Selected</span>
+      {/* Minimal 1-Line Trim Range Footer */}
+      {trimActive ? (
+        <div className="flex items-center justify-between px-1 font-mono text-xs text-studio-muted">
+          <span>
+            {formatPreciseTime(trimStart)} – {formatPreciseTime(trimEnd)}
+          </span>
           <span className="font-semibold text-accent">{selectedSec.toFixed(1)}s</span>
         </div>
-      </div>
+      ) : null}
     </div>
   );
 }
