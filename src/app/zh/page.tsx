@@ -62,13 +62,16 @@ export default function ZhHomePage() {
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-ink-muted">
               <span className="inline-flex items-center gap-1">
+                <span className="text-emerald-600">✓</span> 100% 免费
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="text-emerald-600">✓</span> 不限次数
+              </span>
+              <span className="inline-flex items-center gap-1">
                 <span className="text-emerald-600">✓</span> 无需注册
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="text-emerald-600">✓</span> 零服务器上传
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="text-emerald-600">✓</span> 标准 .mid 导出
+                <span className="text-emerald-600">✓</span> 浏览器本地处理
               </span>
             </div>
           </div>

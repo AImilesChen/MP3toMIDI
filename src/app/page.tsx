@@ -29,24 +29,30 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-ink-secondary sm:text-sm lg:justify-end">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-ink-secondary sm:text-sm lg:justify-end">
               <span className="inline-flex items-center gap-1.5">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-success" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                No signup
+                100% Free
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-success" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                Zero uploads
+                Unlimited
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-success" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                Standard .mid
+                No Signup
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-success" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Local in Browser
               </span>
             </div>
           </div>
