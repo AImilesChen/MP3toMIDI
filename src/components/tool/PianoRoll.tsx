@@ -19,6 +19,7 @@ const ROLL_LABELS: Record<Locale, { title: string; notes: string; fit: string }>
   it: { title: "PIANO ROLL", notes: "note", fit: "Adatta" },
   id: { title: "PIANO ROLL", notes: "not", fit: "Pas" },
   vi: { title: "PIANO ROLL", notes: "nốt", fit: "Vừa khung" },
+  th: { title: "เปียโนโรล", notes: "โน้ต", fit: "พอดีจอ" },
 };
 
 interface PianoRollProps {

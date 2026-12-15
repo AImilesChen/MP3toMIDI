@@ -22,7 +22,7 @@ interface NavTool {
 const DIRECT_NAV_TOOLS: NavTool[] = [
   {
     href: "/",
-    label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", fr: "MP3 en MIDI", de: "MP3 zu MIDI", es: "MP3 a MIDI", ja: "MP3→MIDI", ko: "MP3→MIDI", pt: "MP3 para MIDI", ru: "MP3 в MIDI", it: "MP3 in MIDI", id: "MP3 ke MIDI", vi: "MP3 sang MIDI" },
+    label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", fr: "MP3 en MIDI", de: "MP3 zu MIDI", es: "MP3 a MIDI", ja: "MP3→MIDI", ko: "MP3→MIDI", pt: "MP3 para MIDI", ru: "MP3 в MIDI", it: "MP3 in MIDI", id: "MP3 ke MIDI", vi: "MP3 sang MIDI", th: "MP3→MIDI" },
     desc: {
       en: "Convert MP3 to .mid locally",
       zh: "浏览器本地 MP3 转 .mid",
@@ -36,11 +36,12 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
       it: "Converti MP3 in .mid localmente",
       id: "Ubah MP3 ke .mid lokal di browser",
       vi: "Chuyển MP3 sang .mid tại trình duyệt",
+      th: "แปลง MP3 เป็น .mid บนเบราว์เซอร์",
     },
   },
   {
     href: "/midi-to-mp3",
-    label: { en: "MIDI to MP3", zh: "MIDI 转 MP3", fr: "MIDI en MP3", de: "MIDI zu MP3", es: "MIDI a MP3", ja: "MIDI→MP3", ko: "MIDI→MP3", pt: "MIDI para MP3", ru: "MIDI в MP3", it: "MIDI in MP3", id: "MIDI ke MP3", vi: "MIDI sang MP3" },
+    label: { en: "MIDI to MP3", zh: "MIDI 转 MP3", fr: "MIDI en MP3", de: "MIDI zu MP3", es: "MIDI a MP3", ja: "MIDI→MP3", ko: "MIDI→MP3", pt: "MIDI para MP3", ru: "MIDI в MP3", it: "MIDI in MP3", id: "MIDI ke MP3", vi: "MIDI sang MP3", th: "MIDI→MP3" },
     desc: {
       en: "Synthesize .mid to MP3/WAV",
       zh: "本地合成 MP3 与无损 WAV",
@@ -54,11 +55,12 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
       it: "Sintetizza .mid in MP3 e WAV",
       id: "Sintesis .mid ke MP3 & WAV lokal",
       vi: "Xuất .mid sang MP3 & WAV cục bộ",
+      th: "แปลง .mid เป็น MP3 และ WAV ในเครื่อง",
     },
   },
   {
     href: "/midi-to-sheet-music",
-    label: { en: "Sheet Music", zh: "五线谱", fr: "Partitions", de: "Noten", es: "Partituras", ja: "楽譜変換", ko: "악보 변환", pt: "Partituras", ru: "Ноты", it: "Spartiti", id: "Partitur", vi: "Bản nhạc" },
+    label: { en: "Sheet Music", zh: "五线谱", fr: "Partitions", de: "Noten", es: "Partituras", ja: "楽譜変換", ko: "악보 변환", pt: "Partituras", ru: "Ноты", it: "Spartiti", id: "Partitur", vi: "Bản nhạc", th: "โน้ตเพลง" },
     desc: {
       en: "Grand staff & MusicXML",
       zh: "大谱表预览、打印与 MusicXML",
@@ -72,11 +74,12 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
       it: "Spartito live, PDF, SVG e MusicXML",
       id: "Partitur live, PDF, SVG & MusicXML",
       vi: "Bản nhạc tương tác, PDF, SVG & MusicXML",
+      th: "โน้ตเปียโนสด, PDF, SVG & MusicXML",
     },
   },
   {
     href: "/bpm-finder",
-    label: { en: "BPM Finder", zh: "BPM 测速", fr: "BPM", de: "BPM", es: "BPM", ja: "BPM測定", ko: "BPM 측정", pt: "BPM", ru: "BPM", it: "BPM", id: "BPM", vi: "BPM" },
+    label: { en: "BPM Finder", zh: "BPM 测速", fr: "BPM", de: "BPM", es: "BPM", ja: "BPM測定", ko: "BPM 측정", pt: "BPM", ru: "BPM", it: "BPM", id: "BPM", vi: "BPM", th: "วัด BPM" },
     desc: {
       en: "Estimate song tempo",
       zh: "本地测算歌曲速度与节拍",
@@ -90,11 +93,12 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
       it: "Tempo, metronomo e Tap Tempo",
       id: "Cek tempo, metronom & Tap Tempo",
       vi: "Đo nhịp độ, metronome & Tap Tempo",
+      th: "วัดจังหวะ เมโทรนอม และ Tap Tempo",
     },
   },
   {
     href: "/chord-detector",
-    label: { en: "Chord Detector", zh: "和弦检测", fr: "Accords", de: "Akkorde", es: "Acordes", ja: "コード検出", ko: "코드 찾기", pt: "Acordes", ru: "Аккорды", it: "Accordi", id: "Chord", vi: "Hợp âm" },
+    label: { en: "Chord Detector", zh: "和弦检测", fr: "Accords", de: "Akkorde", es: "Acordes", ja: "コード検出", ko: "코드 찾기", pt: "Acordes", ru: "Аккорды", it: "Accordi", id: "Chord", vi: "Hợp âm", th: "แกะคอร์ด" },
     desc: {
       en: "Detect chord timeline",
       zh: "实时扒和弦、钢琴键位与导出",
@@ -108,6 +112,7 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
       it: "Accordi live, tastiera piano e .mid",
       id: "Chord live, tuts piano & ekspor .mid",
       vi: "Bắt hợp âm trực tiếp, piano & .mid",
+      th: "แกะคอร์ดสด ลิ่มเปียโน และส่งออก .mid",
     },
   },
 ];
@@ -115,7 +120,7 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
 const MORE_TOOLS: NavTool[] = [
   {
     href: "/wav-to-midi",
-    label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", fr: "WAV en MIDI", de: "WAV zu MIDI", es: "WAV a MIDI", ja: "WAV→MIDI", ko: "WAV→MIDI", pt: "WAV para MIDI", ru: "WAV в MIDI", it: "WAV in MIDI", id: "WAV ke MIDI", vi: "WAV sang MIDI" },
+    label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", fr: "WAV en MIDI", de: "WAV zu MIDI", es: "WAV a MIDI", ja: "WAV→MIDI", ko: "WAV→MIDI", pt: "WAV para MIDI", ru: "WAV в MIDI", it: "WAV in MIDI", id: "WAV ke MIDI", vi: "WAV sang MIDI", th: "WAV→MIDI" },
     desc: {
       en: "Uncompressed WAV to .mid",
       zh: "无损 WAV 录音转 MIDI 音符",
@@ -129,11 +134,12 @@ const MORE_TOOLS: NavTool[] = [
       it: "WAV senza perdita in .mid",
       id: "WAV tanpa kompresi ke .mid",
       vi: "WAV không nén sang .mid cục bộ",
+      th: "แปลง WAV ไม่บีบอัดเป็น .mid ในเครื่อง",
     },
   },
   {
     href: "/audio-to-midi",
-    label: { en: "Audio to MIDI", zh: "音频转 MIDI", fr: "Audio en MIDI", de: "Audio zu MIDI", es: "Audio a MIDI", ja: "音声→MIDI", ko: "오디오→MIDI", pt: "Áudio para MIDI", ru: "Аудио в MIDI", it: "Audio in MIDI", id: "Audio ke MIDI", vi: "Âm thanh sang MIDI" },
+    label: { en: "Audio to MIDI", zh: "音频转 MIDI", fr: "Audio en MIDI", de: "Audio zu MIDI", es: "Audio a MIDI", ja: "音声→MIDI", ko: "오디오→MIDI", pt: "Áudio para MIDI", ru: "Аудио в MIDI", it: "Audio in MIDI", id: "Audio ke MIDI", vi: "Âm thanh sang MIDI", th: "เสียง→MIDI" },
     desc: {
       en: "Transcribe supported audio",
       zh: "支持多种音频格式本地转码",
@@ -147,11 +153,12 @@ const MORE_TOOLS: NavTool[] = [
       it: "MP3, WAV, M4A, FLAC e microfono",
       id: "MP3, WAV, M4A, FLAC & mikrofon",
       vi: "MP3, WAV, M4A, FLAC & micro",
+      th: "MP3, WAV, M4A, FLAC และไมโครโฟน",
     },
   },
   {
     href: "/key-finder",
-    label: { en: "Key Finder", zh: "调性检测", fr: "Tonalité", de: "Tonart-Finder", es: "Tonalidad", ja: "キー判定", ko: "키 찾기", pt: "Tom Musical", ru: "Тональность", it: "Tonalità", id: "Kunci Nada", vi: "Tìm tông nhạc" },
+    label: { en: "Key Finder", zh: "调性检测", fr: "Tonalité", de: "Tonart-Finder", es: "Tonalidad", ja: "キー判定", ko: "키 찾기", pt: "Tom Musical", ru: "Тональность", it: "Tonalità", id: "Kunci Nada", vi: "Tìm tông nhạc", th: "หาคีย์เพลง" },
     desc: {
       en: "Musical key, scale & Camelot",
       zh: "检测大小调、音阶与 Camelot 码",
@@ -165,11 +172,12 @@ const MORE_TOOLS: NavTool[] = [
       it: "Tonalità, scala e ruota Camelot",
       id: "Kunci nada, tangga nada & Camelot",
       vi: "Tông nhạc, âm giai & mã Camelot",
+      th: "หาคีย์ สเกล และรหัส Camelot",
     },
   },
   {
     href: "/midi-player",
-    label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI", de: "MIDI Player", es: "Reproductor MIDI", ja: "MIDI 再生", ko: "MIDI 플레이어", pt: "Player MIDI", ru: "MIDI-плеер", it: "Lettore MIDI", id: "Pemutar MIDI", vi: "Trình phát MIDI" },
+    label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI", de: "MIDI Player", es: "Reproductor MIDI", ja: "MIDI 再生", ko: "MIDI 플레이어", pt: "Player MIDI", ru: "MIDI-плеер", it: "Lettore MIDI", id: "Pemutar MIDI", vi: "Trình phát MIDI", th: "ตัวเล่น MIDI" },
     desc: {
       en: "Play .mid + Piano Roll",
       zh: "在线试听 .mid 与钢琴卷帘预览",
@@ -183,11 +191,12 @@ const MORE_TOOLS: NavTool[] = [
       it: "Ascolta .mid e guarda il Piano Roll",
       id: "Putar .mid & lihat Piano Roll",
       vi: "Phát .mid & xem Piano Roll",
+      th: "เปิดฟัง .mid พร้อมดูเปียโนโรล",
     },
   },
   {
     href: "/mp3-tag-editor",
-    label: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器", fr: "Tags MP3", de: "MP3 Tag Editor", es: "Etiquetas MP3", ja: "MP3 タグ編集", ko: "MP3 태그 편집", pt: "Tags MP3", ru: "Теги MP3", it: "Tag MP3", id: "Tag MP3", vi: "Thẻ MP3" },
+    label: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器", fr: "Tags MP3", de: "MP3 Tag Editor", es: "Etiquetas MP3", ja: "MP3 タグ編集", ko: "MP3 태그 편집", pt: "Tags MP3", ru: "Теги MP3", it: "Tag MP3", id: "Tag MP3", vi: "Thẻ MP3", th: "แก้แท็ก MP3" },
     desc: {
       en: "Edit ID3v2 tags & cover art",
       zh: "无损修改歌名、歌手与专辑封面",
@@ -201,6 +210,7 @@ const MORE_TOOLS: NavTool[] = [
       it: "Tag ID3v2 e copertina senza perdita",
       id: "Edit tag ID3v2 & sampul tanpa kompresi",
       vi: "Sửa thẻ ID3v2 & ảnh bìa không nén lại",
+      th: "แก้แท็ก ID3v2 และปกอัลบั้มไม่ลดคุณภาพ",
     },
   },
 ];
