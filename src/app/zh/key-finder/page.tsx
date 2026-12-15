@@ -4,7 +4,7 @@ import { AudioAnalysisWorkbench } from "@/components/tool/AudioAnalysisWorkbench
 import { ZhToolPageTemplate } from "@/components/zh/ZhToolPageTemplate";
 
 export const metadata: Metadata = {
-  title: "免费在线调性检测工具（Key Finder）— 识别歌曲大小调与 Camelot 码",
+  title: "免费在线调性检测工具 — 大小调与 Camelot 码、本地免费、无需注册",
   description:
     "在浏览器本地检测任意 MP3 或 WAV 音频的音乐调性（Key）、关系大小调、7 个音阶组成音、Camelot 和声混音兼容调与 12 音高能量谱。",
   alternates: getAlternates("zh", "/key-finder"),

@@ -4,7 +4,7 @@ import { MidiToSheetWorkbench } from "@/components/tool/MidiToSheetWorkbench";
 import { ZhToolPageTemplate } from "@/components/zh/ZhToolPageTemplate";
 
 export const metadata: Metadata = {
-  title: "免费在线 MIDI 转五线谱工具 — 大谱表预览、打印 PDF 与导出 MusicXML",
+  title: "免费在线 MIDI 转五线谱 — 大谱表打印 PDF 与 MusicXML、无需注册",
   description:
     "在浏览器本地将 .mid / .midi 文件实时渲染为高音+低音大谱表五线谱，支持同步试听、缩放、一键打印导出 PDF 以及导出 MusicXML 导入 MuseScore。",
   alternates: getAlternates("zh", "/midi-to-sheet-music"),

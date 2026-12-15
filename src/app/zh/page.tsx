@@ -6,7 +6,7 @@ import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "免费在线 MP3 转 MIDI 转换器 — 浏览器本地转换与钢琴卷帘预览",
+  title: "免费在线 MP3 转 MIDI 转换器 — 不限次数、本地处理、无需注册",
   description:
     "在浏览器本地免费将 MP3、WAV 音频转为标准 MIDI（.mid）文件。支持波形裁剪、麦克风录制、钢琴卷帘预览与在线试听，无需注册、零文件上传。",
   alternates: getAlternates("zh", "/"),

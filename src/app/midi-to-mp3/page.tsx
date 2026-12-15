@@ -6,7 +6,7 @@ import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "Free Online MIDI to MP3 Converter — Synthesize .mid to MP3 & WAV",
+  title: "Free MIDI to MP3 Converter — Unlimited MP3/WAV, No Signup",
   description:
     "Convert MIDI (.mid) files to playable 128 kbps MP3 and lossless WAV audio locally in your browser using a clean piano synthesizer—free with zero uploads.",
   alternates: getAlternates("en", "/midi-to-mp3"),

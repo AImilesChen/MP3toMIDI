@@ -4,7 +4,7 @@ import { AudioAnalysisWorkbench } from "@/components/tool/AudioAnalysisWorkbench
 import { ZhToolPageTemplate } from "@/components/zh/ZhToolPageTemplate";
 
 export const metadata: Metadata = {
-  title: "免费在线 BPM 测速工具 — 本地精准测算歌曲速度与节拍",
+  title: "免费在线 BPM 测速工具 — 不限次数、精准节拍器、无需注册",
   description:
     "在浏览器本地测算任意 MP3 或 WAV 音频的 BPM（每分钟节拍数）、精准小数 BPM、半速/倍速参考，附带实时节拍器与手动打拍（Tap Tempo）。",
   alternates: getAlternates("zh", "/bpm-finder"),

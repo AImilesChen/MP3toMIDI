@@ -6,7 +6,7 @@ import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "Free WAV to MIDI Converter Online — Local PCM Transcription",
+  title: "Free WAV to MIDI Converter — Unlimited, Lossless & No Signup",
   description:
     "Convert uncompressed WAV (PCM) recordings to playable MIDI (.mid) files locally in your browser. Trim clips, inspect Piano Roll notes, and export free with zero uploads.",
   alternates: getAlternates("en", "/wav-to-midi"),

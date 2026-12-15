@@ -4,7 +4,7 @@ import { AudioAnalysisWorkbench } from "@/components/tool/AudioAnalysisWorkbench
 import { ZhToolPageTemplate } from "@/components/zh/ZhToolPageTemplate";
 
 export const metadata: Metadata = {
-  title: "免费在线和弦检测工具（Chord Detector）— 扒和弦、钢琴键位图与导出 MIDI",
+  title: "免费在线和弦检测工具 — 钢琴键位、移调导出 MIDI、无需注册",
   description:
     "在浏览器本地识别 MP3、WAV 歌曲的和弦走向，支持播放实时高亮、钢琴键位指法图、0.5× 慢放练琴、一键移调（变调夹）与导出和弦 .mid 文件。",
   alternates: getAlternates("zh", "/chord-detector"),

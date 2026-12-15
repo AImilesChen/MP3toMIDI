@@ -6,7 +6,7 @@ import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "Free Audio to MIDI Converter — Transcribe Recordings Locally",
+  title: "Free Audio to MIDI Converter — Unlimited, Private & No Signup",
   description:
     "Convert supported audio files (MP3 and WAV) into playable MIDI notes right in your browser. Trim audio, preview the Piano Roll, and download .mid free.",
   alternates: getAlternates("en", "/audio-to-midi"),

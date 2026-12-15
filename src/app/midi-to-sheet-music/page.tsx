@@ -6,7 +6,7 @@ import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "Free Online MIDI to Sheet Music — Grand Staff Preview & MusicXML",
+  title: "Free MIDI to Sheet Music — Grand Staff, PDF & MusicXML",
   description:
     "Turn any .mid file into readable treble and bass staff sheet music locally in your browser. Zoom, listen, print to PDF, or export MusicXML for MuseScore.",
   alternates: getAlternates("en", "/midi-to-sheet-music"),

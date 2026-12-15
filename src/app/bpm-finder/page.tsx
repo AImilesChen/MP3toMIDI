@@ -6,7 +6,7 @@ import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "Free Online BPM Finder — Detect Song Tempo, Metronome & Tap Tempo",
+  title: "Free Online BPM Finder — Instant Tempo & Key, No Signup",
   description:
     "Find the exact BPM (beats per minute) of any MP3 or WAV song locally in your browser. Includes precise tempo, half/double-time, metronome check, and Tap Tempo—100% free.",
   alternates: getAlternates("en", "/bpm-finder"),

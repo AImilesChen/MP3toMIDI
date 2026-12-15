@@ -4,7 +4,7 @@ import { Workbench } from "@/components/tool/Workbench";
 import { ZhToolPageTemplate } from "@/components/zh/ZhToolPageTemplate";
 
 export const metadata: Metadata = {
-  title: "免费在线音频转 MIDI 工具 — 支持 MP3、WAV、M4A、FLAC、OGG",
+  title: "免费在线音频转 MIDI 转换器 — 不限次数、多格式本地、无需注册",
   description:
     "在浏览器本地将常见音频格式（MP3、WAV、M4A、FLAC、OGG）及麦克风录音转为可编辑的标准 .mid MIDI 文件，免费且零上传。",
   alternates: getAlternates("zh", "/audio-to-midi"),

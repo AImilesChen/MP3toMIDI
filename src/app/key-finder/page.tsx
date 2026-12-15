@@ -6,7 +6,7 @@ import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "Free Online Key Finder — Song Key, Camelot Wheel & Scale Notes",
+  title: "Free Online Key Finder — Musical Key, Camelot & No Signup",
   description:
     "Detect the musical key, Camelot harmonic mixing code, 7 scale notes, and 12-pitch chromagram of any MP3 or WAV song locally in your browser—100% free.",
   alternates: getAlternates("en", "/key-finder"),

@@ -6,7 +6,7 @@ import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "Free Online Chord Detector — Find Chords From MP3 & WAV Audio",
+  title: "Free Online Chord Detector — Piano Diagrams, Transpose & MIDI",
   description:
     "Detect major and minor chord progressions over time from any MP3 or WAV song locally in your browser. Click any chord segment to play back that moment—100% free.",
   alternates: getAlternates("en", "/chord-detector"),

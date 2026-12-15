@@ -4,7 +4,7 @@ import { MidiPlayerWorkbench } from "@/components/tool/MidiPlayerWorkbench";
 import { ZhToolPageTemplate } from "@/components/zh/ZhToolPageTemplate";
 
 export const metadata: Metadata = {
-  title: "免费在线 MIDI 播放器 — 浏览器试听 .mid 与钢琴卷帘预览",
+  title: "免费在线 MIDI 播放器 — 钢琴卷帘预览、本地试听、无需注册",
   description:
     "无需安装编曲软件，直接在浏览器本地打开并播放任意 .mid / .midi 文件，实时同步钢琴卷帘音符网格与音量调节，100% 免费私密。",
   alternates: getAlternates("zh", "/midi-player"),

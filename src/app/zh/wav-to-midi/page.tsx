@@ -4,7 +4,7 @@ import { Workbench } from "@/components/tool/Workbench";
 import { ZhToolPageTemplate } from "@/components/zh/ZhToolPageTemplate";
 
 export const metadata: Metadata = {
-  title: "免费在线 WAV 转 MIDI 转换器 — 无损音频本地转 .mid",
+  title: "免费在线 WAV 转 MIDI 转换器 — 不限次数、无损本地、无需注册",
   description:
     "直接在浏览器本地将无损 PCM WAV（也兼容 MP3）录音转换为标准 MIDI（.mid）文件，附带波形裁剪、钢琴卷帘预览与在线试听，零服务器上传。",
   alternates: getAlternates("zh", "/wav-to-midi"),

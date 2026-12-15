@@ -4,7 +4,7 @@ import { MidiToMp3Workbench } from "@/components/tool/MidiToMp3Workbench";
 import { ZhToolPageTemplate } from "@/components/zh/ZhToolPageTemplate";
 
 export const metadata: Metadata = {
-  title: "免费在线 MIDI 转 MP3 转换器 — 浏览器本地合成 MP3 与无损 WAV",
+  title: "免费在线 MIDI 转 MP3 转换器 — 不限次数、本地合成、无需注册",
   description:
     "无需安装音源插件，直接在浏览器本地将标准 MIDI（.mid）文件合成并编码为可播放的 128 kbps MP3 与无损 WAV 音频，免费且零上传。",
   alternates: getAlternates("zh", "/midi-to-mp3"),

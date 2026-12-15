@@ -37,7 +37,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://mp3tomidi.cc"),
   title: {
-    default: "MP3 to MIDI Converter — Free & Browser-Based | MP3toMIDI.cc",
+    default: "Free MP3 to MIDI Converter — Unlimited, Private & No Signup | MP3toMIDI.cc",
     template: "%s | MP3toMIDI.cc",
   },
   description:
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "MP3toMIDI.cc",
     url: "https://mp3tomidi.cc",
-    title: "MP3 to MIDI Converter — Free & Browser-Based | MP3toMIDI.cc",
+    title: "Free MP3 to MIDI Converter — Unlimited, Private & No Signup | MP3toMIDI.cc",
     description:
       "Convert MP3 and WAV audio to MIDI right in your browser. Trim clips, preview notes on a Piano Roll, listen before downloading—free with no signup.",
     images: [
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MP3 to MIDI Converter — Free & Browser-Based | MP3toMIDI.cc",
+    title: "Free MP3 to MIDI Converter — Unlimited, Private & No Signup | MP3toMIDI.cc",
     description:
       "Upload MP3 or WAV, trim your clip, preview notes on a Piano Roll, and download a standard .mid file locally.",
     images: ["/og-image.png"],

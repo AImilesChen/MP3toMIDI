@@ -4,7 +4,7 @@ import { Mp3TagEditorWorkbench } from "@/components/tool/Mp3TagEditorWorkbench";
 import { ZhToolPageTemplate } from "@/components/zh/ZhToolPageTemplate";
 
 export const metadata: Metadata = {
-  title: "免费在线 MP3 标签编辑器 — 浏览器无损修改 ID3v2 信息与专辑封面",
+  title: "免费在线 MP3 标签编辑器 — 不限次数、无损改封面、无需注册",
   description:
     "直接在浏览器本地编辑 MP3 的歌曲标题、艺术家、专辑、年份、音轨号、流派、备注与专辑封面图。无损重写 ID3v2.3 标签，不重新编码音频、零上传。",
   alternates: getAlternates("zh", "/mp3-tag-editor"),

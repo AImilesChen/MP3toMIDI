@@ -6,7 +6,7 @@ import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "Free Online MIDI Player & Piano Roll Viewer — Play .mid in Browser",
+  title: "Free Online MIDI Player — Piano Roll Preview & No Signup",
   description:
     "Play .mid and .midi files right in your browser with a built-in synthesizer and visual Piano Roll. Inspect pitch, note timing, and melody—free with no DAW install.",
   alternates: getAlternates("en", "/midi-player"),
