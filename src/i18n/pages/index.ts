@@ -10,6 +10,7 @@ import { PT_PAGES } from "./pt";
 import { RU_PAGES } from "./ru";
 import { IT_PAGES } from "./it";
 import { ID_PAGES } from "./id";
+import { VI_PAGES } from "./vi";
 
 const LOCALE_PAGES: Record<NonDefaultLocale, LocalePagesDictionary> = {
   zh: ZH_PAGES,
@@ -22,6 +23,7 @@ const LOCALE_PAGES: Record<NonDefaultLocale, LocalePagesDictionary> = {
   ru: RU_PAGES,
   it: IT_PAGES,
   id: ID_PAGES,
+  vi: VI_PAGES,
 };
 
 export function getLocalePages(locale: NonDefaultLocale): LocalePagesDictionary {
