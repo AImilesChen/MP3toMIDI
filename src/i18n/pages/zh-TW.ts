@@ -96,7 +96,7 @@ export const ZH_TW_PAGES: LocalePagesDictionary = {
         rows: [
           ["高頻泛音與起音", "完整保留音頭（Transient）與泛音細節", "壓縮過程可能裁減高頻泛音"],
           ["複音與和弦辨識", "多聲部和弦與踏板音分離更乾淨", "低位元率容易出現零碎雜音符"],
-          ["適用場景", "DAW 匯出分軌、錄音室檔案與精細扒譜", "日常歌曲、網路音訊與快速草稿"],
+          ["適用場景", "DAW 匯出分軌、錄音室檔案與精細採譜", "日常歌曲、網路音訊與快速草稿"],
         ],
       },
       faqs: [
@@ -149,7 +149,7 @@ export const ZH_TW_PAGES: LocalePagesDictionary = {
           ["MP3 (.mp3)", "流行歌曲、伴奏檔、Demo", "全平台瀏覽器原生支援"],
           ["WAV (.wav)", "錄音室成品與分軌 Stem", "辨識準確度最高"],
           ["M4A / AAC (.m4a)", "iPhone 語音備忘錄、行動錄音", "Chrome、Safari、Edge 完整支援"],
-          ["FLAC / OGG", "無損音樂典藏與網路音訊", "現代桌面瀏覽器本機解碼"],
+          ["FLAC / OGG", "無損音樂典藏與網路音訊", "現代電腦版瀏覽器本機解碼"],
           ["麥克風即時錄音", "哼唱靈感、吹口哨或現場樂器", "免外掛一鍵錄製"],
         ],
       },
@@ -198,10 +198,10 @@ export const ZH_TW_PAGES: LocalePagesDictionary = {
       table: {
         kicker: "02 / 為什麼用線上 MIDI 播放器",
         heading: "什麼時候用瀏覽器 MIDI 播放器最省時？",
-        columns: ["使用情境", "MP3toMIDI.cc 線上播放器", "開啟桌面 DAW 軟體"],
+        columns: ["使用情境", "MP3toMIDI.cc 線上播放器", "開啟電腦版 DAW 軟體"],
         rows: [
           ["快速篩選下載的 MIDI 素材", "拖進去立刻發聲", "需等待軟體啟動並掛載虛擬音源"],
-          ["檢查音域與音符密疏", "鋼琴捲簾自動完整呈現", "需手動建立專案與音軌"],
+          ["檢查音域與音符疏密", "鋼琴捲簾自動完整呈現", "需手動建立專案與音軌"],
           ["跨裝置或教室電腦使用", "免安裝、隨開即用", "受限於軟體授權與硬體環境"],
         ],
       },
@@ -400,7 +400,7 @@ export const ZH_TW_PAGES: LocalePagesDictionary = {
         },
         {
           title: "本機鋼琴合成與 LAME MP3 編碼",
-          desc: "在瀏覽器內完成鋼琴音色渲染，同時生成 128 kbps MP3 與無損 WAV。",
+          desc: "在瀏覽器內完成鋼琴音色合成，同時生成 128 kbps MP3 與無損 WAV。",
         },
         {
           title: "即時試聽並下載音訊檔",

@@ -60,7 +60,7 @@ export const TR_PAGES: LocalePagesDictionary = {
       {
         question: "Bu aracı MP3'ten piyano notasına (Sheet Music) çevirmek için kullanabilir miyim?",
         lead: "Evet, 2 ücretsiz adımda tamamlayabilirsiniz.",
-        body: "Önce bu sayfada MP3 dosyanızı .mid formatına çevirin, ardından üst menüdeki \"MIDI'den Notaya\" aracını açıp PDF yazdırın veya MusicXML indirin.",
+        body: "Önce bu sayfada MP3 dosyanızı .mid formatına çevirin, ardından üst menüdeki \"Nota\" (MIDI'den Notaya) aracını açıp PDF yazdırın veya MusicXML indirin.",
       },
     ],
   },
@@ -111,7 +111,7 @@ export const TR_PAGES: LocalePagesDictionary = {
           body: "Farklı bir formattaki dosyanızı bırakmanız yeterlidir; sayfa değiştirmeden dönüştürebilirsiniz.",
         },
         {
-          question: "Dönüştürme sonrası MIDI hız (velocity) ve nota uzunluğu korunuyor mu?",
+          question: "Dönüştürme sonrası MIDI tuş şiddeti (velocity) ve nota uzunluğu korunuyor mu?",
           lead: "Evet, her notanın başlangıç zamanı, süresi ve tuş şiddeti (velocity) .mid dosyasına yazılır.",
           body: "DAW içinde isterseniz tek tıkla 1/8 veya 1/16 ızgaraya quantize edebilirsiniz.",
         },
@@ -157,7 +157,7 @@ export const TR_PAGES: LocalePagesDictionary = {
         {
           question: "Şarkıdaki vokal ve enstrümanları otomatik olarak ayrı MIDI kanallarına böler mi?",
           lead: "Şu anda tüm algılanan notalar tek bir çok sesli (polifonik) MIDI kanalına aktarılır.",
-          body: "Vokal veya solo enstrüman için ayrı kanal istiyorsanız önce stem ayırıcı kullanıp ardından her stem'i buraya yüklemeniz en temiz sonucu verir.",
+          body: "Vokal veya solo enstrüman için ayrı kanal istiyorsanız önce stem ayırıcı kullanıp ardından her stem'i buraya bırakmanız en temiz sonucu verir.",
         },
         {
           question: "Telefonumdan kaydettiğim M4A sesli notu doğrudan MIDI'ye çevirebilir miyim?",
@@ -404,7 +404,7 @@ export const TR_PAGES: LocalePagesDictionary = {
         },
         {
           title: "Dinleyin ve .mp3 veya .wav indirin",
-          desc: "Telefon, WhatsApp, araba teybi veya video editörlerinde hemen kullanabileceğiniz ses dosyasını indirin.",
+          desc: "Telefon, WhatsApp, araç ses sistemi veya video editörlerinde hemen kullanabileceğiniz ses dosyasını indirin.",
         },
       ],
       table: {
@@ -529,7 +529,7 @@ export const TR_PAGES: LocalePagesDictionary = {
           body: "Yalnızca dosyanın başındaki meta veri bloğu güncellenir; orijinal MP3 ses verisi aynen korunur.",
         },
         {
-          question: "Türkçe karakterler (ğ, ü, ş, ı, ö, ç) Windows ve araba teybinde düzgün görünür mü?",
+          question: "Türkçe karakterler (ğ, ü, ş, ı, ö, ç) Windows ve araç ses sisteminde düzgün görünür mü?",
           lead: "Evet, en geniş uyumluluğa sahip ID3v2.3 + Unicode UTF-16 standardıyla kaydediyoruz.",
           body: "Türkçe harfler Windows, macOS, Android, iOS, VLC ve araç ekranlarında bozulmadan görünür.",
         },

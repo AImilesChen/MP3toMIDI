@@ -4199,7 +4199,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       downloadMp3: "下載 .mp3",
       downloadWav: "下載 .wav（無損）",
       resultFootnote:
-        "以輕量級鋼琴合成器於本機渲染。如需管弦樂或多軌混音，請將 .mid 匯入 DAW 軟體。",
+        "以輕量級鋼琴合成器於本機合成。如需管弦樂或多軌混音，請將 .mid 匯入 DAW 軟體。",
     },
     midiToSheet: {
       statusReady: "本機大譜表引擎（高音與低音譜號）· 已就緒",
