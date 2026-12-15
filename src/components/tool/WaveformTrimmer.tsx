@@ -11,6 +11,7 @@ const TRIM_LABEL: Record<Locale, string> = {
   de: "Trimmen",
   es: "Recortar",
   ja: "トリミング",
+  ko: "자르기",
 };
 
 interface WaveformTrimmerProps {
