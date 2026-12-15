@@ -604,7 +604,7 @@ export const VI_PAGES: LocalePagesDictionary = {
       metaTitle: "Chuyển giọng hát & ngân nga sang MIDI miễn phí — Khóa đơn âm",
       metaDescription:
         "Chuyển giọng hát, ngân nga, acapella hoặc ghi âm M4A thành giai điệu MIDI đơn âm sạch trên trình duyệt. Khóa đơn âm, lọc hơi thở, quãng giọng & dịch tông ±12.",
-      h1: "Công cụ chuyển giọng hát & ngân nga sang MIDI miễn phí",
+      h1: "Chuyển giọng hát sang MIDI miễn phí online",
       subtitle:
         "Hát hoặc ngân nga qua micro — hay thả ghi âm M4A — để trích xuất giai điệu .mid đơn âm sạch với khóa đơn âm, lọc hơi thở và dịch tông ±12 nửa cung.",
       stepsKicker: "01 / Giọng hát sang MIDI",

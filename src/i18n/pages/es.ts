@@ -604,7 +604,7 @@ export const ES_PAGES: LocalePagesDictionary = {
       metaTitle: "Convertidor gratis de Voz / Tarareo a MIDI online — Monofónico",
       metaDescription:
         "Convierte canto, tarareo, acapella o notas de voz M4A en MIDI monofónico limpio en tu navegador. Incluye bloqueo monofónico, filtro de aire, rango vocal y transposición.",
-      h1: "Convertidor gratis de Voz y Tarareo a MIDI online",
+      h1: "Convertidor gratis de Voz a MIDI online",
       subtitle:
         "Canta o tararea al micrófono — o sube una nota de voz M4A — para extraer melodías .mid monofónicas limpias en local con filtro de respiración, rango vocal y transposición ±12.",
       stepsKicker: "01 / Voz a MIDI",

@@ -597,7 +597,7 @@ export const TR_PAGES: LocalePagesDictionary = {
       metaTitle: "Ücretsiz Online Vokal ve Mırıldanmadan MIDI'ye — Monofonik Temizleme",
       metaDescription:
         "Şarkı söyleme, mırıldanma, akapella veya M4A sesli notlarını tarayıcıda temiz monofonik MIDI'ye (.mid) çevirin. Nefes filtresi, vokal aralığı ve ±12 transpoze.",
-      h1: "Ücretsiz Online Vokal ve Mırıldanmadan MIDI'ye Dönüştürücü",
+      h1: "Ücretsiz Online Vokalden MIDI'ye Dönüştürücü",
       subtitle:
         "Mikrofona mırıldanın veya M4A sesli not bırakın — monofonik kilitleme, nefes filtresi, vokal aralığı ve ±12 transpoze ile temiz .mid melodisi çıkarın.",
       stepsKicker: "01 / Vokalden MIDI'ye",

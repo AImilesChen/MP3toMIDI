@@ -604,7 +604,7 @@ export const FR_PAGES: LocalePagesDictionary = {
       metaTitle: "Convertisseur Voix / Fredonnement en MIDI gratuit — Monophonique",
       metaDescription:
         "Transformez chant, fredonnement, acapella ou mémo vocal M4A en MIDI monophonique propre dans votre navigateur. Filtre de souffle, tessiture et transposition ±12.",
-      h1: "Convertisseur Voix et Fredonnement en MIDI gratuit",
+      h1: "Convertisseur Voix en MIDI gratuit",
       subtitle:
         "Chantez ou fredonnez au micro — ou importez un mémo vocal M4A — pour extraire une mélodie .mid monophonique propre avec filtre de souffle, choix de tessiture et transposition.",
       stepsKicker: "01 / Voix vers MIDI",

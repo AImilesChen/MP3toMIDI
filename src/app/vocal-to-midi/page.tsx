@@ -76,10 +76,10 @@ export default function VocalToMidiPage() {
               id="vocal-midi-heading"
               className="mb-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]"
             >
-              Free Online Vocal to MIDI &amp; Hum to MIDI Converter
+              Free Online Vocal to MIDI Converter
             </h1>
             <p className="mx-auto max-w-[68ch] text-base text-ink-secondary">
-              Sing or hum into your mic—or drop an acapella or M4A Voice Memo—to extract a clean monophonic MIDI (.mid) melody locally in your browser with Monophonic Lock, Breath Filter, and Transpose.
+              Sing, hum, or drop an acapella or M4A voice memo to turn your melody into a clean .mid file—with Breath Filter and Transpose.
             </p>
             <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs font-medium text-ink-muted">
               <span className="inline-flex items-center gap-1">

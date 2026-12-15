@@ -604,7 +604,7 @@ export const DE_PAGES: LocalePagesDictionary = {
       metaTitle: "Kostenloser Online Gesang & Summen zu MIDI Konverter — Monophon",
       metaDescription:
         "Wandeln Sie Gesang, Summen, Acapella oder M4A-Sprachmemos lokal im Browser in sauberes monophones MIDI (.mid) um. Mit Atemfilter, Stimmumfang & Transponieren.",
-      h1: "Kostenloser Online Gesang & Summen zu MIDI Konverter",
+      h1: "Kostenloser Online Gesang zu MIDI Konverter",
       subtitle:
         "Singen oder summen Sie ins Mikrofon — oder laden Sie eine M4A-Sprachmemo — für saubere monophone MIDI-Melodien (.mid) mit Atemfilter, Stimmumfang und ±12-Transposition.",
       stepsKicker: "01 / Gesang zu MIDI",
