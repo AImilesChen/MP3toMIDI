@@ -318,7 +318,7 @@ export function Workbench({
       className="grid w-full grid-cols-1 gap-4 lg:grid-cols-12"
     >
       {/* ================= LEFT PANEL: INPUT, TRIM, QUALITY & CONVERT ================= */}
-      <div className="flex flex-col justify-between gap-5 rounded-[20px] border border-studio-border bg-studio p-6 text-studio-text shadow-[0_24px_48px_-20px_rgba(20,19,18,0.28)] lg:col-span-5 lg:min-h-[540px]">
+      <div className="flex flex-col justify-between gap-5 rounded-[20px] border border-studio-border bg-studio p-6 text-studio-text shadow-[0_24px_48px_-20px_rgba(20,19,18,0.28)] lg:col-span-5 lg:min-h-[580px]">
         <div className="space-y-4">
           {/* Big Prominent 2-Button Input Switcher (Always Visible) */}
           <div

@@ -109,7 +109,7 @@ export function MidiToSheetWorkbench() {
   return (
     <div
       id="workbench"
-      className="mx-auto w-full max-w-[1080px] overflow-hidden rounded-[20px] border border-studio-border bg-studio text-studio-text shadow-[0_24px_48px_-20px_rgba(20,19,18,0.28)]"
+      className="w-full overflow-hidden rounded-[20px] border border-studio-border bg-studio text-studio-text shadow-[0_24px_48px_-20px_rgba(20,19,18,0.28)]"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-studio-panel px-5 py-3.5">
         <div className="inline-flex items-center gap-2 font-mono text-xs text-studio-muted">
@@ -149,18 +149,31 @@ export function MidiToSheetWorkbench() {
                 const f = e.dataTransfer.files?.[0];
                 if (f) void handleFile(f);
               }}
-              className={`rounded-[14px] border-[1.5px] border-dashed px-6 py-10 text-center transition-colors ${
-                dragActive ? "border-accent bg-[#241E1B]" : "border-[#44403C] bg-[#1A1816]"
+              className={`flex min-h-[340px] flex-col items-center justify-center rounded-[14px] border-[1.5px] border-dashed px-6 py-14 text-center transition-colors sm:min-h-[380px] ${
+                dragActive ? "border-accent bg-[#241E1B]" : "border-[#44403C] bg-[#1A1816] hover:border-accent/70"
               }`}
             >
-              <p className="mb-1.5 font-display text-lg font-semibold text-studio-text">
-                Drop your .mid or .midi file to preview readable grand-staff sheet music
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#322F2B] bg-[#221F1C] text-accent">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+              </div>
+              <p className="mb-2 font-display text-xl font-bold text-studio-text sm:text-2xl">
+                Drop your .mid or .midi file to preview grand-staff sheet music
               </p>
-              <p className="mb-6 font-mono text-xs text-studio-muted">
-                Standard MIDI (.mid / .midi) · Treble &amp; Bass clefs · Export MusicXML for MuseScore
+              <p className="mb-5 font-mono text-xs text-studio-muted">
+                Treble &amp; Bass clefs · Print to PDF · Export MusicXML for MuseScore
               </p>
+              <div className="mb-6 flex flex-wrap items-center justify-center gap-1.5 font-mono text-[11px] text-[#D6D3D1]">
+                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">.MID</span>
+                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">.MIDI</span>
+                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">MusicXML</span>
+                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">PDF Print</span>
+              </div>
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <label className="inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center rounded-lg bg-accent px-6 font-display text-base font-semibold text-white hover:bg-accent-hover sm:w-auto">
+                <label className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center rounded-lg bg-accent px-7 font-display text-base font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto">
                   Select MIDI File
                   <input
                     ref={fileInputRef}
@@ -176,7 +189,7 @@ export function MidiToSheetWorkbench() {
                 <button
                   type="button"
                   onClick={() => void handleLoadSample()}
-                  className="inline-flex min-h-[50px] w-full items-center justify-center rounded-lg border border-[#3F3B36] px-5 text-sm font-medium text-studio-text hover:border-studio-text hover:bg-[#262320] sm:w-auto"
+                  className="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border border-[#3F3B36] px-6 text-sm font-medium text-studio-text transition-colors hover:border-studio-text hover:bg-[#262320] sm:w-auto"
                 >
                   Load Sample Sheet Music
                 </button>
