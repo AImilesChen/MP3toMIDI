@@ -16,6 +16,7 @@ const ROLL_LABELS: Record<Locale, { title: string; notes: string; fit: string }>
   ko: { title: "피아노 롤", notes: "음표", fit: "맞춤" },
   pt: { title: "PIANO ROLL", notes: "notas", fit: "Ajustar" },
   ru: { title: "PIANO ROLL", notes: "нот", fit: "Вместить" },
+  it: { title: "PIANO ROLL", notes: "note", fit: "Adatta" },
 };
 
 interface PianoRollProps {
