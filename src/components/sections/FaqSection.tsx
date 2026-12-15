@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import { getUiCopy } from "@/i18n/ui";
 
 export interface FaqItem {
   question: string;
@@ -56,7 +57,7 @@ export function FaqSection({
   items?: FaqItem[];
   locale?: Locale;
 }) {
-  const isZh = locale === "zh";
+  const ui = getUiCopy(locale).faq;
   return (
     <section
       id="faq"
@@ -66,19 +67,15 @@ export function FaqSection({
       <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-4">
           <span className="mb-2.5 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
-            {isZh ? "06 / 常见问题" : "06 / FAQ"}
+            {ui.kicker}
           </span>
           <h2
             id="faq-heading"
             className="mb-4 font-display text-3xl font-bold text-ink sm:text-4xl"
           >
-            {isZh ? "常见问题解答" : "Frequently Asked Questions"}
+            {ui.heading}
           </h2>
-          <p className="text-base text-ink-secondary">
-            {isZh
-              ? "关于隐私安全、转换准确度、支持格式与版权使用的透明解答。"
-              : "Straight answers about privacy, accuracy, supported audio formats, and copyright."}
-          </p>
+          <p className="text-base text-ink-secondary">{ui.subtitle}</p>
         </div>
 
         <div className="flex flex-col gap-3 lg:col-span-8">

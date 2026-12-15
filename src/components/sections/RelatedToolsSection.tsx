@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { localePath, type Locale } from "@/i18n/config";
+import { getUiCopy } from "@/i18n/ui";
 
 interface ToolItem {
   slug: string;
@@ -13,102 +14,112 @@ const ALL_TOOLS: ToolItem[] = [
   {
     slug: "mp3-to-midi",
     href: "/",
-    title: { en: "MP3 to MIDI", zh: "MP3 转 MIDI" },
+    title: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", fr: "MP3 en MIDI" },
     desc: {
       en: "Convert MP3 recordings into playable MIDI notes with trimming and Piano Roll preview.",
       zh: "浏览器本地将 MP3 音频转为标准 MIDI 音符，支持裁剪与钢琴卷帘预览。",
+      fr: "Convertissez vos MP3 en notes MIDI jouables avec découpe et aperçu Piano Roll.",
     },
-    cta: { en: "Open MP3 to MIDI →", zh: "打开 MP3 转 MIDI →" },
+    cta: { en: "Open MP3 to MIDI →", zh: "打开 MP3 转 MIDI →", fr: "Ouvrir MP3 en MIDI →" },
   },
   {
     slug: "wav-to-midi",
     href: "/wav-to-midi",
-    title: { en: "WAV to MIDI", zh: "WAV 转 MIDI" },
+    title: { en: "WAV to MIDI", zh: "WAV 转 MIDI", fr: "WAV en MIDI" },
     desc: {
       en: "Convert uncompressed WAV (PCM) recordings to playable .mid notes directly in your browser.",
       zh: "将无损 PCM WAV 录音直接在本地转为可编辑的 .mid 音符文件。",
+      fr: "Convertissez vos WAV PCM sans perte en notes .mid directement dans votre navigateur.",
     },
-    cta: { en: "Open WAV to MIDI →", zh: "打开 WAV 转 MIDI →" },
+    cta: { en: "Open WAV to MIDI →", zh: "打开 WAV 转 MIDI →", fr: "Ouvrir WAV en MIDI →" },
   },
   {
     slug: "audio-to-midi",
     href: "/audio-to-midi",
-    title: { en: "Audio to MIDI", zh: "音频转 MIDI" },
+    title: { en: "Audio to MIDI", zh: "音频转 MIDI", fr: "Audio en MIDI" },
     desc: {
       en: "Transcribe supported audio clips into MIDI with built-in trimming and Piano Roll preview.",
       zh: "支持多种常见音频格式本地扒谱转 MIDI，附带波形裁剪与即时试听。",
+      fr: "Transcrivez vos fichiers MP3, WAV, M4A ou FLAC en MIDI localement.",
     },
-    cta: { en: "Open Audio to MIDI →", zh: "打开音频转 MIDI →" },
+    cta: { en: "Open Audio to MIDI →", zh: "打开音频转 MIDI →", fr: "Ouvrir Audio en MIDI →" },
   },
   {
     slug: "midi-player",
     href: "/midi-player",
-    title: { en: "Online MIDI Player", zh: "在线 MIDI 播放器" },
+    title: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI" },
     desc: {
       en: "Play any .mid file in your browser with a built-in synthesizer and Piano Roll—no DAW required.",
       zh: "无需安装宿主软件，直接在浏览器播放任意 .mid 并查看钢琴卷帘音符。",
+      fr: "Écoutez tout fichier .mid avec synthétiseur intégré et Piano Roll sans DAW.",
     },
-    cta: { en: "Open MIDI Player →", zh: "打开 MIDI 播放器 →" },
+    cta: { en: "Open MIDI Player →", zh: "打开 MIDI 播放器 →", fr: "Ouvrir le lecteur →" },
   },
   {
     slug: "bpm-finder",
     href: "/bpm-finder",
-    title: { en: "BPM Finder", zh: "BPM 测速工具" },
+    title: { en: "BPM Finder", zh: "BPM 测速工具", fr: "Détecteur de BPM" },
     desc: {
       en: "Estimate the tempo (beats per minute) of any MP3 or WAV track with half/double-time references.",
       zh: "本地测算歌曲 BPM 速度、半速/倍速参考，附带节拍器与手动打拍。",
+      fr: "Mesurez le BPM, le demi/double-tempo et vérifiez au métronome ou Tap Tempo.",
     },
-    cta: { en: "Open BPM Finder →", zh: "打开 BPM 测速 →" },
+    cta: { en: "Open BPM Finder →", zh: "打开 BPM 测速 →", fr: "Ouvrir BPM →" },
   },
   {
     slug: "key-finder",
     href: "/key-finder",
-    title: { en: "Key Finder", zh: "调性检测工具" },
+    title: { en: "Key Finder", zh: "调性检测工具", fr: "Détecteur de tonalité" },
     desc: {
       en: "Estimate the musical key, relative major/minor scale, and 12-note pitch profile locally.",
       zh: "本地分析歌曲大小调、音阶音符、Camelot 混音码与 12 音高能量图。",
+      fr: "Identifiez tonalité, gamme, code Camelot et chromagramme en local.",
     },
-    cta: { en: "Open Key Finder →", zh: "打开调性检测 →" },
+    cta: { en: "Open Key Finder →", zh: "打开调性检测 →", fr: "Ouvrir Tonalité →" },
   },
   {
     slug: "chord-detector",
     href: "/chord-detector",
-    title: { en: "Chord Detector", zh: "和弦检测工具" },
+    title: { en: "Chord Detector", zh: "和弦检测工具", fr: "Détecteur d'accords" },
     desc: {
       en: "Detect major and minor chord changes over time with piano diagrams, transpose, and MIDI export.",
       zh: "实时检测歌曲和弦走向，配钢琴键位图、慢放移调与一键导出 .mid 和弦轨。",
+      fr: "Relevez les accords en temps réel avec diagramme piano, transposition et export .mid.",
     },
-    cta: { en: "Open Chord Detector →", zh: "打开和弦检测 →" },
+    cta: { en: "Open Chord Detector →", zh: "打开和弦检测 →", fr: "Ouvrir Accords →" },
   },
   {
     slug: "midi-to-mp3",
     href: "/midi-to-mp3",
-    title: { en: "MIDI to MP3", zh: "MIDI 转 MP3" },
+    title: { en: "MIDI to MP3", zh: "MIDI 转 MP3", fr: "MIDI en MP3" },
     desc: {
       en: "Synthesize any .mid file into playable 128 kbps MP3 and lossless WAV audio locally.",
       zh: "内置钢琴音色本地将 .mid 合成导出为 128 kbps MP3 或无损 WAV 音频。",
+      fr: "Synthétisez tout fichier .mid en MP3 128 kbps et WAV sans perte en local.",
     },
-    cta: { en: "Open MIDI to MP3 →", zh: "打开 MIDI 转 MP3 →" },
+    cta: { en: "Open MIDI to MP3 →", zh: "打开 MIDI 转 MP3 →", fr: "Ouvrir MIDI en MP3 →" },
   },
   {
     slug: "midi-to-sheet-music",
     href: "/midi-to-sheet-music",
-    title: { en: "MIDI to Sheet Music", zh: "MIDI 转五线谱" },
+    title: { en: "MIDI to Sheet Music", zh: "MIDI 转五线谱", fr: "MIDI en partition" },
     desc: {
       en: "Preview MIDI notes as treble & bass staff notation, print to PDF, or export MusicXML.",
       zh: "将 MIDI 音符渲染为高/低音大谱表五线谱，支持打印 PDF 或导出 MusicXML。",
+      fr: "Affichez vos notes MIDI en partition clés de sol/fa, PDF ou MusicXML.",
     },
-    cta: { en: "Open Sheet Music →", zh: "打开五线谱预览 →" },
+    cta: { en: "Open Sheet Music →", zh: "打开五线谱预览 →", fr: "Ouvrir Partitions →" },
   },
   {
     slug: "mp3-tag-editor",
     href: "/mp3-tag-editor",
-    title: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器" },
+    title: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器", fr: "Éditeur de tags MP3" },
     desc: {
       en: "Edit ID3v2 title, artist, album, year, genre, and album cover art locally with zero audio re-encoding.",
       zh: "浏览器无损编辑 MP3 的歌名、歌手、专辑、年份、流派与专辑封面图。",
+      fr: "Modifiez titre, artiste, album, genre et pochette ID3v2 sans réencodage.",
     },
-    cta: { en: "Open Tag Editor →", zh: "打开标签编辑器 →" },
+    cta: { en: "Open Tag Editor →", zh: "打开标签编辑器 →", fr: "Ouvrir Tags MP3 →" },
   },
 ];
 
@@ -120,7 +131,7 @@ export function RelatedToolsSection({
   locale?: Locale;
 }) {
   const visibleTools = ALL_TOOLS.filter((t) => t.slug !== excludeSlug);
-  const isZh = locale === "zh";
+  const ui = getUiCopy(locale).relatedTools;
 
   return (
     <section
@@ -130,20 +141,16 @@ export function RelatedToolsSection({
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <span className="mb-2.5 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
-          {isZh ? "05 / 免费浏览器音频工具箱" : "05 / Free Browser Suite"}
+          {ui.kicker}
         </span>
         <h2
           id="tools-heading"
           className="mb-3 max-w-[26ch] font-display text-3xl font-bold text-ink sm:text-4xl"
         >
-          {isZh
-            ? "一站式音频与 MIDI 免费工具"
-            : "Free Browser Tools for Your Audio & MIDI Workflow"}
+          {ui.heading}
         </h2>
         <p className="mb-10 max-w-[58ch] text-base text-ink-secondary">
-          {isZh
-            ? "探索更多配套工具——全部 100% 免费、隐私优先、浏览器本地运行。"
-            : "Explore companion tools—all 100% free, private, and browser-based."}
+          {ui.subtitle}
         </p>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

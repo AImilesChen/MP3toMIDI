@@ -10,10 +10,11 @@ import {
 import { renderMidiToAudio, type RenderedAudioResult } from "@/lib/midi-to-audio";
 import { trackEvent } from "@/lib/analytics";
 import { useLocale } from "@/i18n/LocaleContext";
+import { getUiCopy } from "@/i18n/ui";
 import { PianoRoll } from "./PianoRoll";
 
 export function MidiToMp3Workbench() {
-  const isZh = useLocale() === "zh";
+  const ui = getUiCopy(useLocale()).midiToMp3;
   const [dragActive, setDragActive] = useState(false);
   const [midiData, setMidiData] = useState<ConversionResult | null>(null);
   const [rendered, setRendered] = useState<RenderedAudioResult | null>(null);
@@ -113,15 +114,7 @@ export function MidiToMp3Workbench() {
               rendering ? "animate-pulse bg-amber-400" : "bg-emerald-500"
             }`}
           />
-          <span>
-            {rendering
-              ? isZh
-                ? "正在本地合成音频并编码 MP3..."
-                : "SYNTHESIZING & ENCODING MP3 LOCALLY..."
-              : isZh
-                ? "本地 MIDI 合成与 MP3 编码引擎 · 已就绪"
-                : "LOCAL MIDI SYNTH & MP3 ENCODER · READY"}
-          </span>
+          <span>{rendering ? ui.statusWorking : ui.statusReady}</span>
         </div>
 
         {rendered && !rendering ? (
@@ -130,7 +123,7 @@ export function MidiToMp3Workbench() {
             onClick={handleReset}
             className="min-h-9 rounded-md border border-studio-border bg-studio px-3 font-mono text-xs text-studio-muted hover:border-studio-text hover:text-studio-text"
           >
-            {isZh ? "转换其他 MIDI" : "Convert Another MIDI"}
+            {ui.convertAnother}
           </button>
         ) : null}
       </div>
@@ -170,24 +163,20 @@ export function MidiToMp3Workbench() {
                 </svg>
               </div>
               <p className="mb-2 font-display text-xl font-bold text-studio-text sm:text-2xl">
-                {isZh
-                  ? "拖入 .mid 或 .midi 文件，合成导出可播放的 MP3 与 WAV"
-                  : "Drop your .mid or .midi file to render playable MP3 & WAV"}
+                {ui.dropTitle}
               </p>
               <p className="mb-5 font-mono text-xs text-studio-muted">
-                {isZh
-                  ? "100% 浏览器本地合成与编码 · 零文件上传"
-                  : "Synthesized & encoded 100% locally in your browser · Zero uploads"}
+                {ui.dropSub}
               </p>
               <div className="mb-6 flex flex-wrap items-center justify-center gap-1.5 font-mono text-[11px] text-[#D6D3D1]">
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">.MID</span>
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">.MIDI</span>
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">→ 128 kbps MP3</span>
-                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">{isZh ? "→ 无损 WAV" : "→ Lossless WAV"}</span>
+                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">{ui.wavBadge}</span>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <label className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center rounded-lg bg-accent px-7 font-display text-base font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto">
-                  {isZh ? "选择 MIDI 文件转换" : "Select MIDI File to Convert"}
+                  {ui.selectMidi}
                   <input
                     ref={fileInputRef}
                     type="file"
@@ -204,15 +193,13 @@ export function MidiToMp3Workbench() {
                   onClick={() => void handleLoadSample()}
                   className="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border border-[#3F3B36] px-6 text-sm font-medium text-studio-text transition-colors hover:border-studio-text hover:bg-[#262320] sm:w-auto"
                 >
-                  {isZh ? "加载示例 MIDI" : "Load Sample MIDI"}
+                  {ui.loadSample}
                 </button>
               </div>
             </div>
 
             <div className="rounded-lg border border-studio-border bg-[#1B1917] px-4 py-3 text-xs text-studio-muted">
-              {isZh
-                ? "内置钢琴音色与 LAME MP3 编码器全程在浏览器本地运行，文件不上传服务器。"
-                : "Synthesized locally in your browser using a clean piano synth and LAME MP3 encoder. Your files are never uploaded."}
+              {ui.localNotice}
             </div>
           </>
         ) : null}

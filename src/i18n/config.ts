@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-export const LOCALES = ["en", "zh"] as const;
-export const NON_DEFAULT_LOCALES = ["zh"] as const;
+export const LOCALES = ["en", "zh", "fr"] as const;
+export const NON_DEFAULT_LOCALES = ["zh", "fr"] as const;
 
 export type Locale = (typeof LOCALES)[number];
 export type NonDefaultLocale = (typeof NON_DEFAULT_LOCALES)[number];
@@ -24,6 +24,12 @@ export const LOCALE_META: Record<
     shortLabel: "中文",
     htmlLang: "zh-CN",
     hreflang: "zh-Hans",
+  },
+  fr: {
+    label: "Français",
+    shortLabel: "FR",
+    htmlLang: "fr",
+    hreflang: "fr",
   },
 };
 
@@ -69,11 +75,13 @@ export function getAlternates(
 ): NonNullable<Metadata["alternates"]> {
   const normalized = basePath.startsWith("/") ? basePath : `/${basePath}`;
   const canonical = localePath(locale, normalized);
-  const languages: Record<string, string> = {
-    en: `${SITE_URL}${localePath("en", normalized)}`,
-    "zh-Hans": `${SITE_URL}${localePath("zh", normalized)}`,
-    "x-default": `${SITE_URL}${localePath("en", normalized)}`,
-  };
+  const languages: Record<string, string> = {};
+
+  for (const loc of LOCALES) {
+    languages[LOCALE_META[loc].hreflang] = `${SITE_URL}${localePath(loc, normalized)}`;
+  }
+  languages["x-default"] = `${SITE_URL}${localePath(DEFAULT_LOCALE, normalized)}`;
+
   return {
     canonical,
     languages,

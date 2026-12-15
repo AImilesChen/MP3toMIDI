@@ -1,0 +1,636 @@
+import type { Locale } from "@/i18n/config";
+import type { ConversionPhase, TranscriptionQuality } from "@/lib/audio-to-midi";
+
+export interface UiCopy {
+  trustStrip: [string, string, string, string];
+  header: {
+    moreTools: string;
+    allFreeTools: string;
+    languageLabel: string;
+    about: string;
+    contact: string;
+    toggleMenuAria: string;
+    selectLanguageAria: string;
+    moreToolsAria: string;
+    languagesAria: string;
+  };
+  footer: {
+    tagline: string;
+    toolsHeading: string;
+    legalHeading: string;
+    rightsPrefix: string;
+    trademarkNotice: string;
+  };
+  cookie: {
+    message: string;
+    policyLink: string;
+    essentialOnly: string;
+    accept: string;
+  };
+  relatedTools: {
+    kicker: string;
+    heading: string;
+    subtitle: string;
+  };
+  faq: {
+    kicker: string;
+    heading: string;
+    subtitle: string;
+  };
+  finalCta: {
+    heading: string;
+    body: string;
+    button: string;
+    footnote: string;
+  };
+  workbench: {
+    uploadAudio: string;
+    recordMic: string;
+    recordPrompt: string;
+    recordingPrefix: string;
+    stopRecording: string;
+    startRecording: string;
+    dropPrompt: string;
+    chooseAudioFile: string;
+    qualityLabel: string;
+    qualityNames: Record<TranscriptionQuality, string>;
+    convertToMidi: string;
+    phases: Record<ConversionPhase, string>;
+    localFootnote: string;
+    rightHeaderEmpty: string;
+    notesWord: string;
+    engineReady: string;
+    downloadMid: string;
+    noConversionsTitle: string;
+    noConversionsDesc: string;
+    trySampleMidi: string;
+    recentLabel: string;
+    tabSessionOnly: string;
+    aiDisclaimer: string;
+  };
+  analysis: {
+    analyzingStatus: string;
+    reAnalyze: string;
+    startNewFile: string;
+    dspSubtitle: string;
+    dspBadge: string;
+    localNotice: string;
+    copyChords: string;
+    copied: string;
+    exportChordsMid: string;
+    modes: Record<
+      "bpm" | "key" | "chord",
+      {
+        statusReady: string;
+        dropTitle: string;
+        ctaLabel: string;
+        sampleLabel: string;
+        notice: string;
+      }
+    >;
+  };
+  midiPlayer: {
+    statusReady: string;
+    loadAnother: string;
+    dropTitle: string;
+    dropSub: string;
+    pianoRollBadge: string;
+    synthBadge: string;
+    selectMidi: string;
+    loadSample: string;
+    localNotice: string;
+  };
+  midiToMp3: {
+    statusWorking: string;
+    statusReady: string;
+    convertAnother: string;
+    dropTitle: string;
+    dropSub: string;
+    wavBadge: string;
+    selectMidi: string;
+    loadSample: string;
+    localNotice: string;
+  };
+  midiToSheet: {
+    statusReady: string;
+    loadAnother: string;
+    dropTitle: string;
+    dropSub: string;
+    pdfBadge: string;
+    selectMidi: string;
+    loadSample: string;
+    localNotice: string;
+  };
+  tagEditor: {
+    dropTitle: string;
+    dropSub: string;
+    chooseMp3: string;
+    metadataHeading: string;
+    saving: string;
+    saveDownload: string;
+  };
+}
+
+export const UI_COPY: Record<Locale, UiCopy> = {
+  en: {
+    trustStrip: ["100% Free", "Unlimited", "No Signup", "Local in Browser"],
+    header: {
+      moreTools: "More Tools",
+      allFreeTools: "All Free Tools",
+      languageLabel: "Language",
+      about: "About",
+      contact: "Contact",
+      toggleMenuAria: "Toggle navigation menu",
+      selectLanguageAria: "Select language",
+      moreToolsAria: "More Audio & MIDI Tools",
+      languagesAria: "Available languages",
+    },
+    footer: {
+      tagline:
+        "MP3toMIDI.cc — Free, browser-based MP3 to MIDI converter. Local processing, no signup.",
+      toolsHeading: "Tools",
+      legalHeading: "Legal & Support",
+      rightsPrefix: "All rights reserved. Contact:",
+      trademarkNotice:
+        "All product names and trademarks (including Spotify, GarageBand, FL Studio, Logic, and Ableton) are the property of their respective owners. Use does not imply affiliation or endorsement.",
+    },
+    cookie: {
+      message:
+        "Your audio always stays local in your browser. We use analytics cookies (Google Analytics 4 & Microsoft Clarity) to improve tool reliability.",
+      policyLink: "Cookie Policy",
+      essentialOnly: "Essential Only",
+      accept: "Accept",
+    },
+    relatedTools: {
+      kicker: "05 / Free Browser Suite",
+      heading: "Free Browser Tools for Your Audio & MIDI Workflow",
+      subtitle: "Explore companion tools—all 100% free, private, and browser-based.",
+    },
+    faq: {
+      kicker: "06 / FAQ",
+      heading: "Frequently Asked Questions",
+      subtitle:
+        "Straight answers about privacy, accuracy, supported audio formats, and copyright.",
+    },
+    finalCta: {
+      heading: "Stop Guessing Notes by Ear",
+      body: "You already have the audio clip sitting on your device. Instead of replaying the same five seconds over and over—or risking sketchy upload sites—drop your file into MP3toMIDI.cc, check the notes on the Piano Roll, and grab your .mid file in one tab.",
+      button: "Convert My MP3 to MIDI — Free",
+      footnote: "Runs locally in your browser · No signup · Standard .mid export",
+    },
+    workbench: {
+      uploadAudio: "Upload Audio",
+      recordMic: "Record Mic",
+      recordPrompt: "Record vocals or instrument",
+      recordingPrefix: "Recording",
+      stopRecording: "Stop Recording",
+      startRecording: "Start Mic Recording",
+      dropPrompt: "Drop audio here or browse",
+      chooseAudioFile: "Choose Audio File",
+      qualityLabel: "Quality",
+      qualityNames: { clean: "Clean", balanced: "Balanced", detailed: "Detailed" },
+      convertToMidi: "Convert to MIDI",
+      phases: {
+        idle: "Ready",
+        processing_audio: "Decoding audio...",
+        loading_model: "Loading model...",
+        converting_notes: "Detecting notes...",
+        generating_midi: "Building .mid...",
+        completed: "Done",
+        failed: "Stopped",
+      },
+      localFootnote: "100% local in browser · Zero server uploads",
+      rightHeaderEmpty: "MIDI Preview & Recent History",
+      notesWord: "notes",
+      engineReady: "Local Engine Ready",
+      downloadMid: "Download .mid",
+      noConversionsTitle: "No conversions yet",
+      noConversionsDesc:
+        "Your Piano Roll preview, MIDI player, and recent conversions appear right here.",
+      trySampleMidi: "Try Sample Piano MIDI",
+      recentLabel: "RECENT",
+      tabSessionOnly: "Tab session only",
+      aiDisclaimer:
+        "Open-source browser AI · Accuracy varies on complex mixes · Ensure you have rights to the source audio.",
+    },
+    analysis: {
+      analyzingStatus: "ANALYZING AUDIO LOCALLY...",
+      reAnalyze: "Re-Analyze",
+      startNewFile: "Start New File",
+      dspSubtitle:
+        "Runs 100% locally in your browser · Instant DSP analysis · Zero uploads",
+      dspBadge: "Browser DSP",
+      localNotice:
+        "Processed locally in your browser. Your audio never leaves your device.",
+      copyChords: "Copy Chords",
+      copied: "Copied!",
+      exportChordsMid: "Export Chords .mid",
+      modes: {
+        bpm: {
+          statusReady: "LOCAL BPM & KEY ENGINE · READY",
+          dropTitle:
+            "Drop an MP3 or WAV file to get a full Tempo & Key track report",
+          ctaLabel: "Select Audio to Find BPM",
+          sampleLabel: "Load 100 BPM Sample",
+          notice:
+            "Estimated locally in your browser · Tracks with free tempo (rubato), tempo changes, or weak percussion may return approximate or half/double-time values.",
+        },
+        key: {
+          statusReady: "LOCAL KEY & BPM ENGINE · READY",
+          dropTitle:
+            "Drop an MP3 or WAV file to get a full Key, Camelot & Tempo report",
+          ctaLabel: "Select Audio to Find Key",
+          sampleLabel: "Load C Major Sample",
+          notice:
+            "Estimated locally via chromagram profile matching · Modulating songs, heavy distortion, or non-standard tuning may produce multiple plausible key candidates.",
+        },
+        chord: {
+          statusReady: "LOCAL CHORD ENGINE · READY",
+          dropTitle:
+            "Drop an MP3 or WAV file to detect chord changes over time",
+          ctaLabel: "Select Audio to Detect Chords",
+          sampleLabel: "Load C–Am–F–G Sample",
+          notice:
+            "Estimated locally in your browser (major & minor triads) · Dense multi-instrument mixes, seventh/extended chords, or heavy reverb may produce approximate chord labels.",
+        },
+      },
+    },
+    midiPlayer: {
+      statusReady: "BROWSER SYNTHESIZER · READY",
+      loadAnother: "Load Another MIDI",
+      dropTitle: "Drop any .mid or .midi file to play & inspect on Piano Roll",
+      dropSub: "Instant browser synthesizer · Visual note grid · No DAW required",
+      pianoRollBadge: "Piano Roll",
+      synthBadge: "Built-in Synth",
+      selectMidi: "Select MIDI File",
+      loadSample: "Load Sample MIDI",
+      localNotice:
+        "Played locally in your browser. Your MIDI files are never uploaded to our servers.",
+    },
+    midiToMp3: {
+      statusWorking: "SYNTHESIZING & ENCODING MP3 LOCALLY...",
+      statusReady: "LOCAL MIDI SYNTH & MP3 ENCODER · READY",
+      convertAnother: "Convert Another MIDI",
+      dropTitle: "Drop your .mid or .midi file to render playable MP3 & WAV",
+      dropSub:
+        "Synthesized & encoded 100% locally in your browser · Zero uploads",
+      wavBadge: "→ Lossless WAV",
+      selectMidi: "Select MIDI File to Convert",
+      loadSample: "Load Sample MIDI",
+      localNotice:
+        "Synthesized locally in your browser using a clean piano synth and LAME MP3 encoder. Your files are never uploaded.",
+    },
+    midiToSheet: {
+      statusReady: "LOCAL GRAND-STAFF NOTATION RENDERER · READY",
+      loadAnother: "Load Another MIDI",
+      dropTitle: "Drop your .mid or .midi file to preview grand-staff sheet music",
+      dropSub: "Treble & Bass clefs · Print to PDF · Export MusicXML for MuseScore",
+      pdfBadge: "PDF Print",
+      selectMidi: "Select MIDI File",
+      loadSample: "Load Sample Sheet Music",
+      localNotice:
+        "Rendered locally in your browser. Your MIDI files are never uploaded to our servers.",
+    },
+    tagEditor: {
+      dropTitle: "Drop an MP3 file here",
+      dropSub: "Reads ID3v2.3, ID3v2.4 & ID3v1 tags locally · Zero uploads",
+      chooseMp3: "Choose MP3 File",
+      metadataHeading: "ID3v2.3 Metadata Fields",
+      saving: "Saving...",
+      saveDownload: "Save & Download .mp3",
+    },
+  },
+
+  zh: {
+    trustStrip: ["100% 免费", "不限次数", "无需注册", "浏览器本地处理"],
+    header: {
+      moreTools: "更多工具",
+      allFreeTools: "全部免费工具",
+      languageLabel: "切换语言",
+      about: "关于我们",
+      contact: "联系与版权",
+      toggleMenuAria: "切换导航菜单",
+      selectLanguageAria: "选择语言",
+      moreToolsAria: "更多音频与 MIDI 工具",
+      languagesAria: "可选语言列表",
+    },
+    footer: {
+      tagline:
+        "MP3toMIDI.cc — 免费、隐私优先的浏览器本地 MP3 转 MIDI 与音频分析工具箱。无需注册、零文件上传。",
+      toolsHeading: "免费工具",
+      legalHeading: "法律与支持",
+      rightsPrefix: "保留所有权利。联系邮箱：",
+      trademarkNotice:
+        "文中提及的所有产品名称与商标（包括 Spotify、GarageBand、FL Studio、Logic、Ableton 等）均归各自所有者所有，提及不代表任何从属或背书关系。",
+    },
+    cookie: {
+      message:
+        "你的音频始终保留在本地浏览器中，不会上传到服务器。我们使用统计 Cookie（Google Analytics 4 与 Microsoft Clarity）来改进工具稳定性。",
+      policyLink: "Cookie 政策",
+      essentialOnly: "仅必要",
+      accept: "接受",
+    },
+    relatedTools: {
+      kicker: "05 / 免费浏览器音频工具箱",
+      heading: "一站式音频与 MIDI 免费工具",
+      subtitle: "探索更多配套工具——全部 100% 免费、隐私优先、浏览器本地运行。",
+    },
+    faq: {
+      kicker: "06 / 常见问题",
+      heading: "常见问题解答",
+      subtitle: "关于隐私安全、转换准确度、支持格式与版权使用的透明解答。",
+    },
+    finalCta: {
+      heading: "别再靠耳朵反复听音扒谱了",
+      body: "把你电脑或手机里的 MP3、WAV 直接拖进 MP3toMIDI.cc，无需上传服务器，在线预览钢琴卷帘并一键导出标准 .mid 文件。",
+      button: "免费开始 MP3 转 MIDI",
+      footnote: "浏览器本地运行 · 无需注册 · 导出标准 .mid",
+    },
+    workbench: {
+      uploadAudio: "上传音频",
+      recordMic: "麦克风录制",
+      recordPrompt: "直接录制人声哼唱或乐器演奏",
+      recordingPrefix: "正在录音",
+      stopRecording: "停止录音",
+      startRecording: "开始麦克风录音",
+      dropPrompt: "拖拽音频到这里，或点击浏览选择",
+      chooseAudioFile: "选择音频文件",
+      qualityLabel: "识别精度",
+      qualityNames: { clean: "简洁", balanced: "均衡", detailed: "精细" },
+      convertToMidi: "开始转换为 MIDI",
+      phases: {
+        idle: "就绪",
+        processing_audio: "正在解码音频...",
+        loading_model: "正在加载本地模型...",
+        converting_notes: "正在识别音符...",
+        generating_midi: "正在生成 .mid...",
+        completed: "转换完成",
+        failed: "已中止",
+      },
+      localFootnote: "100% 浏览器本地处理 · 零服务器上传",
+      rightHeaderEmpty: "MIDI 预览与最近转换记录",
+      notesWord: "个音符",
+      engineReady: "本地引擎已就绪",
+      downloadMid: "下载 .mid",
+      noConversionsTitle: "暂无转换记录",
+      noConversionsDesc:
+        "转换完成后，钢琴卷帘预览、在线试听与历史记录会显示在这里。",
+      trySampleMidi: "加载示例钢琴 MIDI",
+      recentLabel: "最近记录",
+      tabSessionOnly: "仅保存在当前标签页",
+      aiDisclaimer:
+        "开源浏览器本地 AI · 复杂多轨混音识别精度会有波动 · 请确保你对源音频拥有合法使用权。",
+    },
+    analysis: {
+      analyzingStatus: "正在浏览器本地分析音频...",
+      reAnalyze: "重新分析",
+      startNewFile: "更换文件",
+      dspSubtitle: "100% 浏览器本地 DSP 分析 · 毫秒级出结果 · 零文件上传",
+      dspBadge: "浏览器本地分析",
+      localNotice: "100% 浏览器本地处理，你的音频不会离开你的设备。",
+      copyChords: "复制和弦谱",
+      copied: "已复制!",
+      exportChordsMid: "导出和弦 .mid",
+      modes: {
+        bpm: {
+          statusReady: "本地 BPM 与调性引擎 · 已就绪",
+          dropTitle: "拖入 MP3 或 WAV 音频，获取完整速度（BPM）与调性分析报告",
+          ctaLabel: "选择音频测算 BPM",
+          sampleLabel: "加载 100 BPM 示例",
+          notice:
+            "全程在浏览器本地估算 · 自由速度（Rubato）、中途变速或无鼓点弱节奏曲目可能返回近似值或半速/倍速参考。",
+        },
+        key: {
+          statusReady: "本地调性与 BPM 引擎 · 已就绪",
+          dropTitle: "拖入 MP3 或 WAV 音频，获取大小调、Camelot 混音码与速度报告",
+          ctaLabel: "选择音频检测调性",
+          sampleLabel: "加载 C 大调示例",
+          notice:
+            "通过 12 音高能量谱（Chromagram）本地估算 · 中途转调、重失真或非标准定音歌曲可能出现多个候选调性。",
+        },
+        chord: {
+          statusReady: "本地和弦检测引擎 · 已就绪",
+          dropTitle: "拖入 MP3 或 WAV 音频，按时间轴检测和弦走向并同步钢琴键位",
+          ctaLabel: "选择音频检测和弦",
+          sampleLabel: "加载 C–Am–F–G 示例",
+          notice:
+            "浏览器本地估算（大/小三和弦）· 多乐器密集混音、七和弦/延伸和弦或重混响曲目可能返回近似和弦标记。",
+        },
+      },
+    },
+    midiPlayer: {
+      statusReady: "浏览器本地合成器 · 已就绪",
+      loadAnother: "加载其他 MIDI",
+      dropTitle: "拖入任意 .mid 或 .midi 文件，在线播放并查看钢琴卷帘",
+      dropSub: "浏览器内置合成器 · 可视化音符网格 · 无需安装 DAW",
+      pianoRollBadge: "钢琴卷帘",
+      synthBadge: "内置合成器",
+      selectMidi: "选择 MIDI 文件",
+      loadSample: "加载示例 MIDI",
+      localNotice: "100% 浏览器本地播放，你的 MIDI 文件不会上传到服务器。",
+    },
+    midiToMp3: {
+      statusWorking: "正在本地合成音频并编码 MP3...",
+      statusReady: "本地 MIDI 合成与 MP3 编码引擎 · 已就绪",
+      convertAnother: "转换其他 MIDI",
+      dropTitle: "拖入 .mid 或 .midi 文件，合成导出可播放的 MP3 与 WAV",
+      dropSub: "100% 浏览器本地合成与编码 · 零文件上传",
+      wavBadge: "→ 无损 WAV",
+      selectMidi: "选择 MIDI 文件转换",
+      loadSample: "加载示例 MIDI",
+      localNotice:
+        "内置钢琴音色与 LAME MP3 编码器全程在浏览器本地运行，文件不上传服务器。",
+    },
+    midiToSheet: {
+      statusReady: "本地大谱表渲染引擎 · 已就绪",
+      loadAnother: "切换其他 MIDI",
+      dropTitle: "拖入 .mid 或 .midi 文件，即时生成高低音大谱表五线谱",
+      dropSub: "高音 + 低音双谱表 · 打印导出 PDF · 导出 MusicXML 导入 MuseScore",
+      pdfBadge: "PDF 打印",
+      selectMidi: "选择 MIDI 文件",
+      loadSample: "加载示例五线谱",
+      localNotice: "100% 浏览器本地渲染，你的 MIDI 文件不会上传到服务器。",
+    },
+    tagEditor: {
+      dropTitle: "拖入 MP3 文件到这里",
+      dropSub: "本地读取 ID3v2.3 / ID3v2.4 / ID3v1 标签 · 零服务器上传",
+      chooseMp3: "选择 MP3 文件",
+      metadataHeading: "ID3v2.3 标签元数据",
+      saving: "正在保存...",
+      saveDownload: "无损保存并下载 .mp3",
+    },
+  },
+
+  fr: {
+    trustStrip: ["100 % gratuit", "Illimité", "Sans inscription", "Traitement local"],
+    header: {
+      moreTools: "Plus d'outils",
+      allFreeTools: "Tous les outils gratuits",
+      languageLabel: "Langue",
+      about: "À propos",
+      contact: "Contact",
+      toggleMenuAria: "Ouvrir le menu de navigation",
+      selectLanguageAria: "Choisir la langue",
+      moreToolsAria: "Autres outils audio et MIDI",
+      languagesAria: "Langues disponibles",
+    },
+    footer: {
+      tagline:
+        "MP3toMIDI.cc — Convertisseur MP3 en MIDI gratuit et privé directement dans votre navigateur. Traitement local, sans inscription.",
+      toolsHeading: "Outils gratuits",
+      legalHeading: "Mentions légales",
+      rightsPrefix: "Tous droits réservés. Contact :",
+      trademarkNotice:
+        "Tous les noms de produits et marques cités (Spotify, GarageBand, FL Studio, Logic, Ableton, etc.) appartiennent à leurs propriétaires respectifs. Leur mention n'implique aucune affiliation.",
+    },
+    cookie: {
+      message:
+        "Vos fichiers audio restent toujours en local dans votre navigateur. Nous utilisons des cookies d'analyse (Google Analytics 4 et Microsoft Clarity) pour améliorer la fiabilité des outils.",
+      policyLink: "Politique de cookies",
+      essentialOnly: "Essentiels uniquement",
+      accept: "Accepter",
+    },
+    relatedTools: {
+      kicker: "05 / Suite audio gratuite",
+      heading: "Outils gratuits pour votre flux audio et MIDI",
+      subtitle:
+        "Découvrez nos outils complémentaires — 100 % gratuits, privés et exécutés localement.",
+    },
+    faq: {
+      kicker: "06 / FAQ",
+      heading: "Questions fréquentes",
+      subtitle:
+        "Réponses claires sur la confidentialité, la précision, les formats pris en charge et les droits d'auteur.",
+    },
+    finalCta: {
+      heading: "Ne devinez plus les notes à l'oreille",
+      body: "Déposez votre fichier MP3 ou WAV dans MP3toMIDI.cc sans rien envoyer sur un serveur, vérifiez les notes sur le Piano Roll et téléchargez votre fichier .mid standard en un clic.",
+      button: "Convertir mon MP3 en MIDI — Gratuit",
+      footnote: "Traitement local dans le navigateur · Sans inscription · Export .mid standard",
+    },
+    workbench: {
+      uploadAudio: "Importer un audio",
+      recordMic: "Enregistrer au micro",
+      recordPrompt: "Enregistrez votre voix ou un instrument",
+      recordingPrefix: "Enregistrement",
+      stopRecording: "Arrêter l'enregistrement",
+      startRecording: "Démarrer le micro",
+      dropPrompt: "Déposez un fichier audio ici ou parcourez",
+      chooseAudioFile: "Choisir un fichier audio",
+      qualityLabel: "Précision",
+      qualityNames: { clean: "Épuré", balanced: "Équilibré", detailed: "Détaillé" },
+      convertToMidi: "Convertir en MIDI",
+      phases: {
+        idle: "Prêt",
+        processing_audio: "Décodage audio...",
+        loading_model: "Chargement du modèle...",
+        converting_notes: "Détection des notes...",
+        generating_midi: "Création du .mid...",
+        completed: "Terminé",
+        failed: "Interrompu",
+      },
+      localFootnote: "100 % local dans le navigateur · Zéro envoi serveur",
+      rightHeaderEmpty: "Aperçu MIDI et historique récent",
+      notesWord: "notes",
+      engineReady: "Moteur local prêt",
+      downloadMid: "Télécharger .mid",
+      noConversionsTitle: "Aucune conversion pour l'instant",
+      noConversionsDesc:
+        "L'aperçu Piano Roll, le lecteur MIDI et vos conversions récentes apparaîtront ici.",
+      trySampleMidi: "Essayer un exemple piano MIDI",
+      recentLabel: "RÉCENTS",
+      tabSessionOnly: "Session de l'onglet uniquement",
+      aiDisclaimer:
+        "IA open source dans le navigateur · La précision varie sur les mix complexes · Assurez-vous de détenir les droits sur l'audio.",
+    },
+    analysis: {
+      analyzingStatus: "ANALYSE AUDIO LOCALE EN COURS...",
+      reAnalyze: "Réanalyser",
+      startNewFile: "Nouveau fichier",
+      dspSubtitle:
+        "Analyse DSP 100 % locale dans votre navigateur · Instantané · Zéro envoi",
+      dspBadge: "DSP local",
+      localNotice:
+        "Traité localement dans votre navigateur. Votre fichier audio ne quitte jamais votre appareil.",
+      copyChords: "Copier les accords",
+      copied: "Copié !",
+      exportChordsMid: "Exporter accords .mid",
+      modes: {
+        bpm: {
+          statusReady: "MOTEUR BPM & TONALITÉ · PRÊT",
+          dropTitle:
+            "Déposez un MP3 ou WAV pour obtenir le rapport complet BPM et tonalité",
+          ctaLabel: "Choisir un audio (BPM)",
+          sampleLabel: "Charger l'exemple 100 BPM",
+          notice:
+            "Estimation locale · Les morceaux en tempo libre (rubato), avec changements de tempo ou sans percussions peuvent donner un demi-tempo ou double-tempo.",
+        },
+        key: {
+          statusReady: "MOTEUR TONALITÉ & BPM · PRÊT",
+          dropTitle:
+            "Déposez un MP3 ou WAV pour détecter la tonalité, le code Camelot et le tempo",
+          ctaLabel: "Choisir un audio (Tonalité)",
+          sampleLabel: "Charger l'exemple Do majeur",
+          notice:
+            "Estimation locale par chromagramme · Les modulations, la saturation ou un accordage atypique peuvent proposer plusieurs tonalités proches.",
+        },
+        chord: {
+          statusReady: "MOTEUR D'ACCORDS LOCAL · PRÊT",
+          dropTitle:
+            "Déposez un MP3 ou WAV pour détecter la grille d'accords et les touches au piano",
+          ctaLabel: "Choisir un audio (Accords)",
+          sampleLabel: "Charger l'exemple C–Am–F–G",
+          notice:
+            "Estimation locale (triades majeures et mineures) · Les mixages denses, accords de 7e ou fortes réverbérations peuvent produire des libellés approximatifs.",
+        },
+      },
+    },
+    midiPlayer: {
+      statusReady: "SYNTHÉTISEUR NAVIGATEUR · PRÊT",
+      loadAnother: "Charger un autre MIDI",
+      dropTitle: "Déposez un fichier .mid ou .midi pour l'écouter et voir le Piano Roll",
+      dropSub: "Synthétiseur intégré · Grille de notes visuelle · Aucun DAW requis",
+      pianoRollBadge: "Piano Roll",
+      synthBadge: "Synthé intégré",
+      selectMidi: "Choisir un fichier MIDI",
+      loadSample: "Charger un exemple MIDI",
+      localNotice:
+        "Lecture 100 % locale dans votre navigateur. Vos fichiers MIDI ne sont jamais envoyés sur nos serveurs.",
+    },
+    midiToMp3: {
+      statusWorking: "SYNTHÈSE ET ENCODAGE MP3 EN LOCAL...",
+      statusReady: "SYNTHÉ MIDI & ENCODEUR MP3 LOCAL · PRÊT",
+      convertAnother: "Convertir un autre MIDI",
+      dropTitle: "Déposez un fichier .mid ou .midi pour générer un MP3 et un WAV",
+      dropSub: "Synthèse et encodage 100 % locaux dans votre navigateur · Zéro envoi",
+      wavBadge: "→ WAV sans perte",
+      selectMidi: "Choisir un fichier MIDI",
+      loadSample: "Charger un exemple MIDI",
+      localNotice:
+        "Synthétisé localement dans votre navigateur avec un piano propre et l'encodeur MP3 LAME. Aucun fichier n'est téléversé.",
+    },
+    midiToSheet: {
+      statusReady: "MOTEUR DE PARTITION LOCAL · PRÊT",
+      loadAnother: "Charger un autre MIDI",
+      dropTitle: "Déposez un fichier .mid ou .midi pour afficher la partition piano",
+      dropSub: "Clés de sol et fa · Imprimer en PDF · Exporter MusicXML pour MuseScore",
+      pdfBadge: "Export PDF",
+      selectMidi: "Choisir un fichier MIDI",
+      loadSample: "Charger une partition exemple",
+      localNotice:
+        "Rendu 100 % local dans votre navigateur. Vos fichiers MIDI ne sont jamais envoyés sur nos serveurs.",
+    },
+    tagEditor: {
+      dropTitle: "Déposez un fichier MP3 ici",
+      dropSub: "Lit les tags ID3v2.3, ID3v2.4 et ID3v1 en local · Zéro envoi",
+      chooseMp3: "Choisir un fichier MP3",
+      metadataHeading: "Métadonnées ID3v2.3",
+      saving: "Enregistrement...",
+      saveDownload: "Enregistrer et télécharger .mp3",
+    },
+  },
+};
+
+export function getUiCopy(locale: Locale): UiCopy {
+  return UI_COPY[locale];
+}

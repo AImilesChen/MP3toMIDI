@@ -1,5 +1,11 @@
 import type { MetadataRoute } from "next";
-import { LOCALES, localePath, SITE_URL } from "@/i18n/config";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_META,
+  LOCALES,
+  localePath,
+  SITE_URL,
+} from "@/i18n/config";
 
 const ROUTES: Array<{
   path: string;
@@ -28,21 +34,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
   for (const route of ROUTES) {
-    const alternates = {
-      languages: {
-        en: `${SITE_URL}${localePath("en", route.path)}`,
-        "zh-Hans": `${SITE_URL}${localePath("zh", route.path)}`,
-        "x-default": `${SITE_URL}${localePath("en", route.path)}`,
-      },
-    };
+    const languages: Record<string, string> = {};
+    for (const loc of LOCALES) {
+      languages[LOCALE_META[loc].hreflang] = `${SITE_URL}${localePath(loc, route.path)}`;
+    }
+    languages["x-default"] = `${SITE_URL}${localePath(DEFAULT_LOCALE, route.path)}`;
 
     for (const locale of LOCALES) {
       entries.push({
         url: `${SITE_URL}${localePath(locale, route.path)}`,
         lastModified: now,
         changeFrequency: route.changeFrequency,
-        priority: locale === "en" ? route.priority : Number((route.priority * 0.95).toFixed(2)),
-        alternates,
+        priority:
+          locale === DEFAULT_LOCALE
+            ? route.priority
+            : Number((route.priority * 0.95).toFixed(2)),
+        alternates: { languages },
       });
     }
   }

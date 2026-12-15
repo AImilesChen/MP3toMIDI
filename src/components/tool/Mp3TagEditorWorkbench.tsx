@@ -11,6 +11,7 @@ import {
   type ParsedMp3File,
 } from "@/lib/mp3-tags";
 import { useLocale } from "@/i18n/LocaleContext";
+import { getUiCopy } from "@/i18n/ui";
 
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -23,7 +24,7 @@ function stripMp3Ext(name: string): string {
 }
 
 export function Mp3TagEditorWorkbench() {
-  const isZh = useLocale() === "zh";
+  const ui = getUiCopy(useLocale()).tagEditor;
   const [parsed, setParsed] = useState<ParsedMp3File | null>(null);
   const [fileName, setFileName] = useState<string>("");
   const [outputName, setOutputName] = useState<string>("");
@@ -263,15 +264,11 @@ export function Mp3TagEditorWorkbench() {
                 </svg>
               </div>
               <p className="font-display text-base font-bold text-[#F5F2EC]">
-                {isZh ? "拖入 MP3 文件到这里" : "Drop an MP3 file here"}
+                {ui.dropTitle}
               </p>
-              <p className="mt-1 text-xs text-[#A8A29E]">
-                {isZh
-                  ? "本地读取 ID3v2.3 / ID3v2.4 / ID3v1 标签 · 零服务器上传"
-                  : "Reads ID3v2.3, ID3v2.4 & ID3v1 tags locally · Zero uploads"}
-              </p>
+              <p className="mt-1 text-xs text-[#A8A29E]">{ui.dropSub}</p>
               <span className="mt-4 inline-flex min-h-10 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-white transition-colors hover:bg-accent-hover">
-                {isZh ? "选择 MP3 文件" : "Choose MP3 File"}
+                {ui.chooseMp3}
               </span>
             </div>
           ) : (
@@ -402,7 +399,7 @@ export function Mp3TagEditorWorkbench() {
                   }`}
                 />
                 <h2 className="font-display text-base font-bold text-[#F5F2EC]">
-                  {isZh ? "ID3v2.3 标签元数据" : "ID3v2.3 Metadata Fields"}
+                  {ui.metadataHeading}
                 </h2>
               </div>
 
@@ -629,15 +626,7 @@ export function Mp3TagEditorWorkbench() {
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              <span>
-                {isExporting
-                  ? isZh
-                    ? "正在保存..."
-                    : "Saving..."
-                  : isZh
-                    ? "无损保存并下载 .mp3"
-                    : "Save & Download .mp3"}
-              </span>
+              <span>{isExporting ? ui.saving : ui.saveDownload}</span>
             </button>
           </div>
         </div>

@@ -11,6 +11,7 @@ import {
   type Locale,
 } from "@/i18n/config";
 import { useLocale } from "@/i18n/LocaleContext";
+import { getUiCopy } from "@/i18n/ui";
 
 interface NavTool {
   href: string;
@@ -21,56 +22,96 @@ interface NavTool {
 const DIRECT_NAV_TOOLS: NavTool[] = [
   {
     href: "/",
-    label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI" },
-    desc: { en: "Convert MP3 to .mid locally", zh: "浏览器本地 MP3 转 .mid" },
+    label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", fr: "MP3 en MIDI" },
+    desc: {
+      en: "Convert MP3 to .mid locally",
+      zh: "浏览器本地 MP3 转 .mid",
+      fr: "Convertir MP3 en .mid en local",
+    },
   },
   {
     href: "/midi-to-mp3",
-    label: { en: "MIDI to MP3", zh: "MIDI 转 MP3" },
-    desc: { en: "Synthesize .mid to MP3/WAV", zh: "本地合成 MP3 与无损 WAV" },
+    label: { en: "MIDI to MP3", zh: "MIDI 转 MP3", fr: "MIDI en MP3" },
+    desc: {
+      en: "Synthesize .mid to MP3/WAV",
+      zh: "本地合成 MP3 与无损 WAV",
+      fr: "Synthétiser .mid en MP3/WAV",
+    },
   },
   {
     href: "/midi-to-sheet-music",
-    label: { en: "Sheet Music", zh: "五线谱" },
-    desc: { en: "Grand staff & MusicXML", zh: "大谱表预览、打印与 MusicXML" },
+    label: { en: "Sheet Music", zh: "五线谱", fr: "Partitions" },
+    desc: {
+      en: "Grand staff & MusicXML",
+      zh: "大谱表预览、打印与 MusicXML",
+      fr: "Partition piano, PDF et MusicXML",
+    },
   },
   {
     href: "/bpm-finder",
-    label: { en: "BPM Finder", zh: "BPM 测速" },
-    desc: { en: "Estimate song tempo", zh: "本地测算歌曲速度与节拍" },
+    label: { en: "BPM Finder", zh: "BPM 测速", fr: "BPM" },
+    desc: {
+      en: "Estimate song tempo",
+      zh: "本地测算歌曲速度与节拍",
+      fr: "Mesurer le tempo et métronome",
+    },
   },
   {
     href: "/chord-detector",
-    label: { en: "Chord Detector", zh: "和弦检测" },
-    desc: { en: "Detect chord timeline", zh: "实时扒和弦、钢琴键位与导出" },
+    label: { en: "Chord Detector", zh: "和弦检测", fr: "Accords" },
+    desc: {
+      en: "Detect chord timeline",
+      zh: "实时扒和弦、钢琴键位与导出",
+      fr: "Grille d'accords, piano et export .mid",
+    },
   },
 ];
 
 const MORE_TOOLS: NavTool[] = [
   {
     href: "/wav-to-midi",
-    label: { en: "WAV to MIDI", zh: "WAV 转 MIDI" },
-    desc: { en: "Uncompressed WAV to .mid", zh: "无损 WAV 录音转 MIDI 音符" },
+    label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", fr: "WAV en MIDI" },
+    desc: {
+      en: "Uncompressed WAV to .mid",
+      zh: "无损 WAV 录音转 MIDI 音符",
+      fr: "WAV sans perte vers .mid",
+    },
   },
   {
     href: "/audio-to-midi",
-    label: { en: "Audio to MIDI", zh: "音频转 MIDI" },
-    desc: { en: "Transcribe supported audio", zh: "支持多种音频格式本地转码" },
+    label: { en: "Audio to MIDI", zh: "音频转 MIDI", fr: "Audio en MIDI" },
+    desc: {
+      en: "Transcribe supported audio",
+      zh: "支持多种音频格式本地转码",
+      fr: "Transcrire MP3, WAV, M4A, FLAC",
+    },
   },
   {
     href: "/key-finder",
-    label: { en: "Key Finder", zh: "调性检测" },
-    desc: { en: "Musical key, scale & Camelot", zh: "检测大小调、音阶与 Camelot 码" },
+    label: { en: "Key Finder", zh: "调性检测", fr: "Tonalité" },
+    desc: {
+      en: "Musical key, scale & Camelot",
+      zh: "检测大小调、音阶与 Camelot 码",
+      fr: "Tonalité, gamme et roue Camelot",
+    },
   },
   {
     href: "/midi-player",
-    label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器" },
-    desc: { en: "Play .mid + Piano Roll", zh: "在线试听 .mid 与钢琴卷帘预览" },
+    label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI" },
+    desc: {
+      en: "Play .mid + Piano Roll",
+      zh: "在线试听 .mid 与钢琴卷帘预览",
+      fr: "Lire .mid et voir le Piano Roll",
+    },
   },
   {
     href: "/mp3-tag-editor",
-    label: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器" },
-    desc: { en: "Edit ID3v2 tags & cover art", zh: "无损修改歌名、歌手与专辑封面" },
+    label: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器", fr: "Tags MP3" },
+    desc: {
+      en: "Edit ID3v2 tags & cover art",
+      zh: "无损修改歌名、歌手与专辑封面",
+      fr: "Éditer tags ID3v2 et pochette",
+    },
   },
 ];
 
@@ -84,9 +125,9 @@ export function Header() {
   const langRef = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname() || "/";
   const locale = useLocale();
+  const ui = getUiCopy(locale).header;
   const basePath = stripLocalePrefix(pathname);
 
-  const isZh = locale === "zh";
   const isMoreActive = MORE_TOOLS.some((t) => t.href === basePath);
 
   useEffect(() => {
@@ -153,7 +194,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label={isZh ? "切换导航菜单" : "Toggle navigation menu"}
+            aria-label={ui.toggleMenuAria}
             aria-expanded={menuOpen}
             className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-hairline bg-surface text-ink"
           >
@@ -172,7 +213,7 @@ export function Header() {
           </button>
         </div>
 
-        {/* Desktop Navigation: 5 Core Tools + More Tools Dropdown + Language Switcher */}
+        {/* Desktop Navigation: 5 Core Tools + More Tools Dropdown + Language Dropdown */}
         <nav aria-label="Primary" className="hidden items-center gap-1.5 lg:flex">
           {DIRECT_NAV_TOOLS.map((tool) => {
             const active = basePath === tool.href;
@@ -194,7 +235,10 @@ export function Header() {
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
-              onClick={() => setMoreOpen((prev) => !prev)}
+              onClick={() => {
+                setMoreOpen((prev) => !prev);
+                setLangOpen(false);
+              }}
               aria-expanded={moreOpen}
               aria-haspopup="true"
               className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-[0.92rem] font-medium transition-colors ${
@@ -203,7 +247,7 @@ export function Header() {
                   : "text-ink-secondary hover:bg-subtle hover:text-ink"
               }`}
             >
-              <span>{isZh ? "更多工具" : "More Tools"}</span>
+              <span>{ui.moreTools}</span>
               <svg
                 width="14"
                 height="14"
@@ -225,7 +269,7 @@ export function Header() {
             {moreOpen ? (
               <div
                 role="menu"
-                aria-label={isZh ? "更多音频与 MIDI 工具" : "More Audio & MIDI Tools"}
+                aria-label={ui.moreToolsAria}
                 className="absolute right-0 top-[calc(100%+8px)] z-50 w-[290px] rounded-[14px] border border-hairline bg-surface p-2.5 shadow-[0_20px_48px_-16px_rgba(20,19,18,0.22)]"
               >
                 <ul className="space-y-1">
@@ -268,7 +312,7 @@ export function Header() {
               }}
               aria-expanded={langOpen}
               aria-haspopup="true"
-              aria-label={isZh ? "选择语言" : "Select language"}
+              aria-label={ui.selectLanguageAria}
               className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 font-mono text-xs font-semibold transition-colors ${
                 langOpen
                   ? "border-accent bg-accent-tint text-accent-hover"
@@ -300,7 +344,7 @@ export function Header() {
             {langOpen ? (
               <div
                 role="menu"
-                aria-label={isZh ? "语言列表" : "Available languages"}
+                aria-label={ui.languagesAria}
                 className="absolute right-0 top-[calc(100%+8px)] z-50 w-[168px] rounded-[12px] border border-hairline bg-surface p-1.5 shadow-[0_20px_48px_-16px_rgba(20,19,18,0.22)]"
               >
                 <ul className="space-y-0.5">
@@ -342,7 +386,7 @@ export function Header() {
           className="max-h-[calc(100vh-68px)] overflow-y-auto border-t border-hairline bg-paper px-4 py-4 lg:hidden"
         >
           <span className="mb-2 block px-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-            {isZh ? "全部免费工具" : "All Free Tools"}
+            {ui.allFreeTools}
           </span>
           <div className="mb-4 grid grid-cols-2 gap-1.5">
             {ALL_NAV_TOOLS.map((tool) => {
@@ -366,7 +410,7 @@ export function Header() {
 
           <div className="mb-3 border-t border-hairline pt-3">
             <span className="mb-2 block px-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-              {isZh ? "切换语言" : "Language"}
+              {ui.languageLabel}
             </span>
             <div className="flex flex-wrap gap-1.5">
               {LOCALES.map((loc) => {
@@ -395,14 +439,14 @@ export function Header() {
               onClick={() => setMenuOpen(false)}
               className="inline-flex min-h-11 items-center rounded-lg px-2 font-medium text-ink-secondary hover:bg-subtle hover:text-ink"
             >
-              {isZh ? "关于我们" : "About"}
+              {ui.about}
             </Link>
             <Link
               href={localePath(locale, "/contact")}
               onClick={() => setMenuOpen(false)}
               className="inline-flex min-h-11 items-center rounded-lg px-2 font-medium text-ink-secondary hover:bg-subtle hover:text-ink"
             >
-              {isZh ? "联系与版权" : "Contact"}
+              {ui.contact}
             </Link>
           </div>
         </nav>

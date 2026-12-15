@@ -11,10 +11,11 @@ import { buildMusicXml } from "@/lib/midi-to-sheet";
 import { createMidiPlaybackController, type MidiPlaybackController } from "@/lib/midi-player";
 import { trackEvent } from "@/lib/analytics";
 import { useLocale } from "@/i18n/LocaleContext";
+import { getUiCopy } from "@/i18n/ui";
 import { SheetMusicView } from "./SheetMusicView";
 
 export function MidiToSheetWorkbench() {
-  const isZh = useLocale() === "zh";
+  const ui = getUiCopy(useLocale()).midiToSheet;
   const [dragActive, setDragActive] = useState(false);
   const [midiData, setMidiData] = useState<ConversionResult | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -116,7 +117,7 @@ export function MidiToSheetWorkbench() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-studio-panel px-5 py-3.5">
         <div className="inline-flex items-center gap-2 font-mono text-xs text-studio-muted">
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
-          <span>{isZh ? "本地大谱表渲染引擎 · 已就绪" : "LOCAL GRAND-STAFF NOTATION RENDERER · READY"}</span>
+          <span>{ui.statusReady}</span>
         </div>
 
         {midiData ? (
@@ -125,7 +126,7 @@ export function MidiToSheetWorkbench() {
             onClick={handleReset}
             className="min-h-9 rounded-md border border-studio-border bg-studio px-3 font-mono text-xs text-studio-muted hover:border-studio-text hover:text-studio-text"
           >
-            {isZh ? "切换其他 MIDI" : "Load Another MIDI"}
+            {ui.loadAnother}
           </button>
         ) : null}
       </div>
@@ -163,24 +164,20 @@ export function MidiToSheetWorkbench() {
                 </svg>
               </div>
               <p className="mb-2 font-display text-xl font-bold text-studio-text sm:text-2xl">
-                {isZh
-                  ? "拖入 .mid 或 .midi 文件，即时生成高低音大谱表五线谱"
-                  : "Drop your .mid or .midi file to preview grand-staff sheet music"}
+                {ui.dropTitle}
               </p>
               <p className="mb-5 font-mono text-xs text-studio-muted">
-                {isZh
-                  ? "高音 + 低音双谱表 · 打印导出 PDF · 导出 MusicXML 导入 MuseScore"
-                  : "Treble & Bass clefs · Print to PDF · Export MusicXML for MuseScore"}
+                {ui.dropSub}
               </p>
               <div className="mb-6 flex flex-wrap items-center justify-center gap-1.5 font-mono text-[11px] text-[#D6D3D1]">
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">.MID</span>
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">.MIDI</span>
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">MusicXML</span>
-                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">{isZh ? "PDF 打印" : "PDF Print"}</span>
+                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">{ui.pdfBadge}</span>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <label className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center rounded-lg bg-accent px-7 font-display text-base font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto">
-                  {isZh ? "选择 MIDI 文件" : "Select MIDI File"}
+                  {ui.selectMidi}
                   <input
                     ref={fileInputRef}
                     type="file"
@@ -197,15 +194,13 @@ export function MidiToSheetWorkbench() {
                   onClick={() => void handleLoadSample()}
                   className="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border border-[#3F3B36] px-6 text-sm font-medium text-studio-text transition-colors hover:border-studio-text hover:bg-[#262320] sm:w-auto"
                 >
-                  {isZh ? "加载示例五线谱" : "Load Sample Sheet Music"}
+                  {ui.loadSample}
                 </button>
               </div>
             </div>
 
             <div className="rounded-lg border border-studio-border bg-[#1B1917] px-4 py-3 text-xs text-studio-muted">
-              {isZh
-                ? "100% 浏览器本地渲染，你的 MIDI 文件不会上传到服务器。"
-                : "Rendered locally in your browser. Your MIDI files are never uploaded to our servers."}
+              {ui.localNotice}
             </div>
           </>
         ) : (

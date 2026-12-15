@@ -1,33 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { localePath } from "@/i18n/config";
+import { LOCALE_META, LOCALES, localePath, type Locale } from "@/i18n/config";
 import { useLocale } from "@/i18n/LocaleContext";
+import { getUiCopy } from "@/i18n/ui";
+
+const TOOL_LINKS: Array<{ href: string; label: Record<Locale, string> }> = [
+  { href: "/", label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", fr: "MP3 en MIDI" } },
+  { href: "/wav-to-midi", label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", fr: "WAV en MIDI" } },
+  { href: "/audio-to-midi", label: { en: "Audio to MIDI", zh: "音频转 MIDI", fr: "Audio en MIDI" } },
+  { href: "/midi-player", label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI en ligne" } },
+  { href: "/bpm-finder", label: { en: "BPM Finder", zh: "BPM 测速工具", fr: "Détecteur de BPM" } },
+  { href: "/key-finder", label: { en: "Key Finder", zh: "调性检测工具", fr: "Détecteur de tonalité" } },
+  { href: "/chord-detector", label: { en: "Chord Detector", zh: "和弦检测工具", fr: "Détecteur d'accords" } },
+  { href: "/midi-to-mp3", label: { en: "MIDI to MP3", zh: "MIDI 转 MP3", fr: "MIDI en MP3" } },
+  { href: "/midi-to-sheet-music", label: { en: "MIDI to Sheet Music", zh: "MIDI 转五线谱", fr: "MIDI en partition" } },
+  { href: "/mp3-tag-editor", label: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器", fr: "Éditeur de tags MP3" } },
+];
+
+const LEGAL_LINKS: Array<{ href: string; label: Record<Locale, string> }> = [
+  { href: "/about", label: { en: "About", zh: "关于我们", fr: "À propos" } },
+  { href: "/privacy", label: { en: "Privacy Policy", zh: "隐私政策", fr: "Confidentialité" } },
+  { href: "/cookie-policy", label: { en: "Cookie Policy", zh: "Cookie 政策", fr: "Politique de cookies" } },
+  { href: "/terms", label: { en: "Terms of Service", zh: "服务条款", fr: "Conditions d'utilisation" } },
+  { href: "/contact", label: { en: "Contact & Copyright", zh: "联系与版权说明", fr: "Contact et droits d'auteur" } },
+];
 
 export function Footer() {
   const locale = useLocale();
-  const isZh = locale === "zh";
-
-  const toolLinks = [
-    { href: "/", en: "MP3 to MIDI", zh: "MP3 转 MIDI" },
-    { href: "/wav-to-midi", en: "WAV to MIDI", zh: "WAV 转 MIDI" },
-    { href: "/audio-to-midi", en: "Audio to MIDI", zh: "音频转 MIDI" },
-    { href: "/midi-player", en: "Online MIDI Player", zh: "在线 MIDI 播放器" },
-    { href: "/bpm-finder", en: "BPM Finder", zh: "BPM 测速工具" },
-    { href: "/key-finder", en: "Key Finder", zh: "调性检测工具" },
-    { href: "/chord-detector", en: "Chord Detector", zh: "和弦检测工具" },
-    { href: "/midi-to-mp3", en: "MIDI to MP3", zh: "MIDI 转 MP3" },
-    { href: "/midi-to-sheet-music", en: "MIDI to Sheet Music", zh: "MIDI 转五线谱" },
-    { href: "/mp3-tag-editor", en: "MP3 Tag Editor", zh: "MP3 标签编辑器" },
-  ];
-
-  const legalLinks = [
-    { href: "/about", en: "About", zh: "关于我们" },
-    { href: "/privacy", en: "Privacy Policy", zh: "隐私政策" },
-    { href: "/cookie-policy", en: "Cookie Policy", zh: "Cookie 政策" },
-    { href: "/terms", en: "Terms of Service", zh: "服务条款" },
-    { href: "/contact", en: "Contact & Copyright", zh: "联系与版权说明" },
-  ];
+  const ui = getUiCopy(locale).footer;
 
   return (
     <footer className="border-t border-hairline bg-subtle py-12 text-sm text-ink-secondary">
@@ -58,40 +59,38 @@ export function Footer() {
                 MP3toMIDI<span className="text-accent">.cc</span>
               </span>
             </Link>
-            <p className="mt-3 max-w-[38ch] text-ink-secondary">
-              {isZh
-                ? "MP3toMIDI.cc — 免费、隐私优先的浏览器本地 MP3 转 MIDI 与音频分析工具箱。无需注册、零文件上传。"
-                : "MP3toMIDI.cc — Free, browser-based MP3 to MIDI converter. Local processing, no signup."}
-            </p>
-            <div className="mt-4 flex items-center gap-3 font-mono text-xs">
-              <Link
-                href="/"
-                className={!isZh ? "font-semibold text-accent-hover underline" : "hover:text-ink"}
-              >
-                English
-              </Link>
-              <span className="text-ink-muted">·</span>
-              <Link
-                href="/zh"
-                className={isZh ? "font-semibold text-accent-hover underline" : "hover:text-ink"}
-              >
-                简体中文
-              </Link>
+            <p className="mt-3 max-w-[38ch] text-ink-secondary">{ui.tagline}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-2.5 font-mono text-xs">
+              {LOCALES.map((loc, idx) => (
+                <span key={loc} className="inline-flex items-center gap-2.5">
+                  {idx > 0 ? <span className="text-ink-muted">·</span> : null}
+                  <Link
+                    href={localePath(loc, "/")}
+                    className={
+                      loc === locale
+                        ? "font-semibold text-accent-hover underline"
+                        : "hover:text-ink"
+                    }
+                  >
+                    {LOCALE_META[loc].label}
+                  </Link>
+                </span>
+              ))}
             </div>
           </div>
 
           <div className="md:col-span-3">
             <h4 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-ink">
-              {isZh ? "免费工具" : "Tools"}
+              {ui.toolsHeading}
             </h4>
             <ul className="space-y-1">
-              {toolLinks.map((item) => (
+              {TOOL_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={localePath(locale, item.href)}
                     className="inline-flex min-h-9 items-center hover:text-accent-hover hover:underline"
                   >
-                    {isZh ? item.zh : item.en}
+                    {item.label[locale]}
                   </Link>
                 </li>
               ))}
@@ -100,16 +99,16 @@ export function Footer() {
 
           <div className="md:col-span-4">
             <h4 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-ink">
-              {isZh ? "法律与支持" : "Legal & Support"}
+              {ui.legalHeading}
             </h4>
             <ul className="space-y-1">
-              {legalLinks.map((item) => (
+              {LEGAL_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={localePath(locale, item.href)}
                     className="inline-flex min-h-9 items-center hover:text-accent-hover hover:underline"
                   >
-                    {isZh ? item.zh : item.en}
+                    {item.label[locale]}
                   </Link>
                 </li>
               ))}
@@ -119,16 +118,12 @@ export function Footer() {
 
         <div className="space-y-1.5 border-t border-hairline pt-6 text-xs text-ink-muted">
           <p>
-            © 2026 MP3toMIDI.cc. {isZh ? "保留所有权利。联系邮箱：" : "All rights reserved. Contact:"}{" "}
+            © 2026 MP3toMIDI.cc. {ui.rightsPrefix}{" "}
             <a href="mailto:support@mp3tomidi.cc" className="underline hover:text-ink">
               support@mp3tomidi.cc
             </a>
           </p>
-          <p>
-            {isZh
-              ? "文中提及的所有产品名称与商标（包括 Spotify、GarageBand、FL Studio、Logic、Ableton 等）均归各自所有者所有，提及不代表任何从属或背书关系。"
-              : "All product names and trademarks (including Spotify, GarageBand, FL Studio, Logic, and Ableton) are the property of their respective owners. Use does not imply affiliation or endorsement."}
-          </p>
+          <p>{ui.trademarkNotice}</p>
         </div>
       </div>
     </footer>
