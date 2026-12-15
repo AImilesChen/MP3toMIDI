@@ -748,37 +748,37 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
             {/* Detailed Spec Table */}
             <div className="divide-y divide-studio-border rounded-[12px] border border-studio-border bg-[#141312] px-4 text-sm">
               <div className="flex items-center justify-between gap-4 py-3">
-                <span className="text-studio-muted">Relative key</span>
+                <span className="text-studio-muted">{ui.specRelativeKey}</span>
                 <span className="font-display font-semibold text-studio-text">
                   {keyResult.primary.relativeLabel}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-4 py-3">
-                <span className="text-studio-muted">Camelot code</span>
+                <span className="text-studio-muted">{ui.specCamelotCode}</span>
                 <span className="font-mono font-semibold text-accent">
                   {liveKey.camelotCode}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-4 py-3">
-                <span className="text-studio-muted">Second most likely key</span>
+                <span className="text-studio-muted">{ui.specSecondKey}</span>
                 <span className="font-display font-semibold text-studio-text">
                   {keyResult.candidates[1]?.label ?? "—"}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-4 py-3">
-                <span className="text-studio-muted">Reference pitch</span>
+                <span className="text-studio-muted">{ui.specRefPitch}</span>
                 <span className="font-mono font-semibold text-studio-text">
                   440.0 Hz
                 </span>
               </div>
               <div className="flex items-center justify-between gap-4 py-3">
-                <span className="text-studio-muted">Precise tempo</span>
+                <span className="text-studio-muted">{ui.specPreciseTempo}</span>
                 <span className="font-mono font-semibold text-studio-text">
                   {livePreciseBpm.toFixed(1)} BPM
                 </span>
               </div>
               <div className="flex items-center justify-between gap-4 py-3">
-                <span className="text-studio-muted">Half-time / double-time</span>
+                <span className="text-studio-muted">{ui.specHalfDouble}</span>
                 <span className="font-mono font-semibold text-studio-text">
                   {Math.round(livePreciseBpm / 2)} / {Math.round(livePreciseBpm * 2)} BPM
                 </span>
@@ -791,7 +791,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                 <div className="rounded-[12px] border border-studio-border bg-[#141312] p-4">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <span className="font-mono text-xs uppercase tracking-wider text-studio-muted">
-                      Metronome Check ({liveRoundedBpm} BPM)
+                      {ui.metronomeCheck} ({liveRoundedBpm} BPM)
                     </span>
                     <div className="flex items-center gap-1.5" aria-hidden="true">
                       {[1, 2, 3, 4].map((b) => (
@@ -818,18 +818,18 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                     }`}
                   >
                     {metronomeOn
-                      ? "Stop Metronome Click"
-                      : `Play ${liveRoundedBpm} BPM Click`}
+                      ? ui.stopMetronome
+                      : `${ui.playClickPrefix} ${liveRoundedBpm} ${ui.playClickSuffix}`}
                   </button>
                 </div>
 
                 <div className="rounded-[12px] border border-studio-border bg-[#141312] p-4">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <span className="font-mono text-xs uppercase tracking-wider text-studio-muted">
-                      Manual Tap Tempo
+                      {ui.manualTapTempo}
                     </span>
                     <span className="font-mono text-xs font-semibold text-accent">
-                      {tapBpm ? `${tapBpm} BPM` : "Tap 3+ times"}
+                      {tapBpm ? `${tapBpm} BPM` : ui.tapThreeTimes}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -970,7 +970,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                   </span>
                   {liveKey ? (
                     <span className="rounded-md border border-studio-border bg-[#141312] px-2.5 py-1 font-mono text-xs text-studio-text">
-                      Key: <strong className="text-accent">{liveKey.label}</strong>
+                      {ui.keyShortLabel}: <strong className="text-accent">{liveKey.label}</strong>
                     </span>
                   ) : null}
                   {bpmResult ? (
@@ -1165,7 +1165,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                   }`}
                 >
                   <span>
-                    {ui.loopSegmentLabel}: {loopSegment ? "ON" : "OFF"}
+                    {ui.loopSegmentLabel}: {loopSegment ? ui.onLabel : ui.offLabel}
                   </span>
                 </button>
               </div>

@@ -103,6 +103,21 @@ export interface UiCopy {
     loopSegmentLabel: string;
     uniqueChordsLabel: string;
     clickChordHint: string;
+    keyShortLabel: string;
+    onLabel: string;
+    offLabel: string;
+    specRelativeKey: string;
+    specCamelotCode: string;
+    specSecondKey: string;
+    specRefPitch: string;
+    specPreciseTempo: string;
+    specHalfDouble: string;
+    metronomeCheck: string;
+    stopMetronome: string;
+    playClickPrefix: string;
+    playClickSuffix: string;
+    manualTapTempo: string;
+    tapThreeTimes: string;
     modes: Record<
       "bpm" | "key" | "chord",
       {
@@ -310,6 +325,21 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       loopSegmentLabel: "Loop Segment",
       uniqueChordsLabel: "Unique chords:",
       clickChordHint: "Click any chord block to jump & play along",
+      keyShortLabel: "Key",
+      onLabel: "ON",
+      offLabel: "OFF",
+      specRelativeKey: "Relative key",
+      specCamelotCode: "Camelot code",
+      specSecondKey: "Second most likely key",
+      specRefPitch: "Reference pitch",
+      specPreciseTempo: "Precise tempo",
+      specHalfDouble: "Half-time / double-time",
+      metronomeCheck: "Metronome Check",
+      stopMetronome: "Stop Metronome Click",
+      playClickPrefix: "Play",
+      playClickSuffix: "BPM Click",
+      manualTapTempo: "Manual Tap Tempo",
+      tapThreeTimes: "Tap 3+ times",
       modes: {
         bpm: {
           statusReady: "LOCAL BPM & KEY ENGINE · READY",
@@ -539,6 +569,21 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       loopSegmentLabel: "单段循环",
       uniqueChordsLabel: "本曲出现和弦：",
       clickChordHint: "点击任意和弦卡片即可跳转播放跟弹",
+      keyShortLabel: "调性",
+      onLabel: "开",
+      offLabel: "关",
+      specRelativeKey: "关系大小调",
+      specCamelotCode: "Camelot 混音码",
+      specSecondKey: "次选候选调性",
+      specRefPitch: "标准参考音高",
+      specPreciseTempo: "精准速度",
+      specHalfDouble: "半速 / 倍速参考",
+      metronomeCheck: "节拍器核对",
+      stopMetronome: "停止节拍器",
+      playClickPrefix: "播放",
+      playClickSuffix: "BPM 节拍器",
+      manualTapTempo: "手动打拍测速",
+      tapThreeTimes: "连续点击 3 次以上",
       modes: {
         bpm: {
           statusReady: "本地 BPM 与调性引擎 · 已就绪",
@@ -765,6 +810,21 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       loopSegmentLabel: "Boucle",
       uniqueChordsLabel: "Accords uniques :",
       clickChordHint: "Cliquez sur un accord pour lancer la lecture à ce moment",
+      keyShortLabel: "Tonalité",
+      onLabel: "OUI",
+      offLabel: "NON",
+      specRelativeKey: "Tonalité relative",
+      specCamelotCode: "Code Camelot",
+      specSecondKey: "2e tonalité probable",
+      specRefPitch: "Diapason de référence",
+      specPreciseTempo: "Tempo précis",
+      specHalfDouble: "Demi-tempo / double-tempo",
+      metronomeCheck: "Vérification métronome",
+      stopMetronome: "Arrêter le métronome",
+      playClickPrefix: "Lancer le clic",
+      playClickSuffix: "BPM",
+      manualTapTempo: "Tap Tempo manuel",
+      tapThreeTimes: "Tapez 3 fois ou plus",
       modes: {
         bpm: {
           statusReady: "MOTEUR BPM & TONALITÉ · PRÊT",
@@ -998,6 +1058,21 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       loopSegmentLabel: "Schleife",
       uniqueChordsLabel: "Erkannte Akkorde:",
       clickChordHint: "Klicke auf einen Akkord, um direkt dorthin zu springen",
+      keyShortLabel: "Tonart",
+      onLabel: "AN",
+      offLabel: "AUS",
+      specRelativeKey: "Paralleltonart",
+      specCamelotCode: "Camelot-Code",
+      specSecondKey: "Zweitwahrscheinlichste Tonart",
+      specRefPitch: "Kammerton-Referenz",
+      specPreciseTempo: "Genaues Tempo",
+      specHalfDouble: "Halb- / Doppeltempo",
+      metronomeCheck: "Metronom-Check",
+      stopMetronome: "Metronom stoppen",
+      playClickPrefix: "Klick abspielen:",
+      playClickSuffix: "BPM",
+      manualTapTempo: "Manuelles Tap Tempo",
+      tapThreeTimes: "Mind. 3× tippen",
       modes: {
         bpm: {
           statusReady: "LOKALE BPM- & TONART-ENGINE · BEREIT",
