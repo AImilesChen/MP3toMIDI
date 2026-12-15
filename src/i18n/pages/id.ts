@@ -100,7 +100,7 @@ export const ID_PAGES: LocalePagesDictionary = {
         heading: "WAV vs MP3 saat konversi ke MIDI",
         columns: ["Aspek", "WAV (PCM tanpa kompresi)", "MP3 (kompresi lossy)"],
         rows: [
-          ["Ketajaman serangan & harmonik", "Menjaga transien dan harmonik asli tetap utuh", "Bitrate rendah dapat meredam nada tinggi"],
+          ["Ketajaman transien & harmonik", "Menjaga transien dan harmonik asli tetap utuh", "Bitrate rendah dapat meredam nada tinggi"],
           ["Ukuran per menit", "~10 MB (44,1 kHz, 16-bit)", "~1–1,5 MB (128–192 kbps)"],
           ["Proses lokal", "100% di browser, tanpa menunggu unggah", "100% di browser, tanpa menunggu unggah"],
           ["Cocok untuk", "Stem DAW, rekaman studio, transkripsi presisi", "Potongan lagu biasa, rekaman suara HP"],
@@ -236,7 +236,7 @@ export const ID_PAGES: LocalePagesDictionary = {
         "Cari tahu BPM akurat, tempo setengah/ganda, dan kunci nada dari file MP3 atau WAV gratis di browser. Dilengkapi metronom sinkron dan Tap Tempo manual.",
       h1: "Alat Cek BPM Lagu Gratis Online",
       subtitle:
-        "Ukur tempo (BPM), referensi setengah/ganda tempo, dan kunci nada dari MP3 atau WAV secara lokal di browser, lengkap dengan metronom dan Tap Tempo.",
+        "Ukur tempo (BPM), referensi tempo setengah/ganda, dan kunci nada dari MP3 atau WAV secara lokal di browser, lengkap dengan metronom dan Tap Tempo.",
       stepsKicker: "01 / CARA MENGUKUR",
       stepsHeading: "Temukan BPM akurat sebuah lagu dalam 3 langkah",
       steps: [
@@ -378,13 +378,13 @@ export const ID_PAGES: LocalePagesDictionary = {
           body: "Kartu linimasa, diagram tuts piano, hingga file .mid yang diekspor semuanya ikut tertranspos secara real-time.",
         },
         {
-          question: "Apa isi file «Ekspor chord .mid»?",
+          question: "Apa isi file \"Ekspor chord .mid\"?",
           lead: "Track MIDI standar berisi triad chord terdeteksi yang sudah selaras dengan tempo dan BPM lagu.",
           body: "Tarik ke FL Studio, Logic, Ableton, atau GarageBand untuk langsung dijadikan iringan piano atau pad.",
         },
         {
           question: "Bisakah saya mengulang satu bagian chord yang sulit untuk berlatih?",
-          lead: "Ya, aktifkan «Ulangi bagian» lalu turunkan kecepatan ke 0,5× atau 0,75×.",
+          lead: "Ya, aktifkan \"Ulangi bagian\" lalu turunkan kecepatan ke 0,5× atau 0,75×.",
           body: "Klik kartu chord mana saja, maka pemutar akan mengulang bagian tersebut secara otomatis.",
         },
       ],
@@ -488,7 +488,7 @@ export const ID_PAGES: LocalePagesDictionary = {
         },
         {
           question: "Apakah nama not (Do, Re, Mi) bisa ditampilkan untuk pemula?",
-          lead: "Ya, pada bilah atas ubah «Nama not» menjadi «C D E» atau «Do Re».",
+          lead: "Ya, pada bilah atas ubah \"Nama not\" menjadi \"C D E\" atau \"Do Re\".",
           body: "Label nada akan muncul di dekat setiap not dan ikut tercetak saat menyimpan PDF.",
         },
       ],
@@ -584,7 +584,7 @@ export const ID_PAGES: LocalePagesDictionary = {
         },
         {
           heading: "2. Cookie analitik opsional",
-          body: "Google Analytics 4, Microsoft Clarity, dan Ahrefs Analytics hanya dimuat jika Anda mengklik «Terima» pada banner cookie. Jika memilih «Esensial saja», tidak ada skrip analitik yang dijalankan.",
+          body: "Google Analytics 4, Microsoft Clarity, dan Ahrefs Analytics hanya dimuat jika Anda mengklik \"Terima\" pada banner cookie. Jika memilih \"Esensial saja\", tidak ada skrip analitik yang dijalankan.",
         },
       ],
       contactPrompt: "Pertanyaan terkait privasi:",
@@ -602,7 +602,7 @@ export const ID_PAGES: LocalePagesDictionary = {
         },
         {
           heading: "2. Cookie statistik opsional",
-          body: "Hanya aktif jika Anda menekan «Terima» untuk membantu meningkatkan stabilitas dan performa alat.",
+          body: "Hanya aktif jika Anda menekan \"Terima\" untuk membantu meningkatkan stabilitas dan performa alat.",
         },
       ],
       contactPrompt: "Pertanyaan terkait cookie:",
@@ -619,7 +619,7 @@ export const ID_PAGES: LocalePagesDictionary = {
           body: "Anda menyatakan memiliki hak atau izin yang sah atas file audio, MIDI, atau gambar yang diproses melalui MP3toMIDI.cc. Mengubah lagu komersial menjadi MIDI tidak mengalihkan hak cipta karya aslinya.",
         },
         {
-          heading: "2. Layanan disediakan «sebagaimana adanya»",
+          heading: "2. Layanan disediakan \"sebagaimana adanya\"",
           body: "Semua alat disediakan secara gratis sebagaimana adanya. Hasil analisis otomatis (not, BPM, kunci nada, chord) dapat bervariasi pada mix kompleks dan ditujukan sebagai alat bantu kreatif serta latihan.",
         },
       ],

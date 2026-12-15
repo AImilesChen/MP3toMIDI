@@ -3028,7 +3028,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       semitonesLabel: "Transpos (semiton)",
       tapBeatHere: "Ketuk di sini sesuai irama",
       resetLabel: "Reset",
-      notesInScalePrefix: "Nada tangga nada:",
+      notesInScalePrefix: "Susunan tangga nada:",
       scaleNotesHint:
         "Nada berwarna oranye adalah nada dasar (tonika). Gunakan ke-7 nada ini untuk solo, melodi, dan bassline.",
       compatibleKeysHeading: "Kunci nada cocok untuk mixing harmonis (Camelot)",
@@ -3060,7 +3060,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       specSecondKey: "Kandidat kunci ke-2",
       specRefPitch: "Nada referensi",
       specPreciseTempo: "Tempo presisi",
-      specHalfDouble: "Setengah / Ganda tempo",
+      specHalfDouble: "Tempo setengah / ganda",
       metronomeCheck: "Cek dengan metronom",
       stopMetronome: "Hentikan metronom",
       playClickPrefix: "Putar klik",
@@ -3110,7 +3110,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         "Diputar 100% lokal di browser. File MIDI Anda tidak pernah diunggah ke server.",
     },
     midiToMp3: {
-      statusWorking: "MENSINTESIS AUDIO & ENCODING MP3 LOKAL...",
+      statusWorking: "MENYINTESIS AUDIO & ENCODING MP3 LOKAL...",
       statusReady: "SINTESIZER MIDI & ENCODER MP3 LOKAL · SIAP",
       convertAnother: "Ubah MIDI lain",
       dropTitle: "Tarik file .mid atau .midi untuk diubah ke MP3 dan WAV",
@@ -3121,7 +3121,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       localNotice:
         "Disintesis dan di-encode secara lokal dengan piano bawaan dan LAME MP3. Tidak ada file yang keluar dari perangkat.",
       renderingMsg:
-        "Mensintesis not di browser dan meng-encode MP3 128 kbps...",
+        "Menyintesis not di browser dan meng-encode MP3 128 kbps...",
       downloadMp3: "Unduh .mp3",
       downloadWav: "Unduh .wav (lossless)",
       resultFootnote:

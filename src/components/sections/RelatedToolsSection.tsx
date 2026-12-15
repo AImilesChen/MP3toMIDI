@@ -102,7 +102,7 @@ const ALL_TOOLS: ToolItem[] = [
       pt: "Descubra o andamento (BPM) com meio/dobro de tempo, metrônomo e Tap Tempo.",
       ru: "Определяйте темп (BPM), половинный/двойной ритм, проверяйте метрономом и Tap Tempo.",
       it: "Misura i BPM con metà/doppio tempo, metronomo integrato e Tap Tempo.",
-      id: "Ukur BPM dengan referensi setengah/ganda tempo, metronom, dan Tap Tempo.",
+      id: "Ukur BPM dengan referensi tempo setengah/ganda, metronom, dan Tap Tempo.",
     },
     cta: { en: "Open BPM Finder →", zh: "打开 BPM 测速 →", fr: "Ouvrir BPM →", de: "BPM Finder öffnen →", es: "Abrir BPM →", ja: "BPM 測定を開く →", ko: "BPM 측정기 열기 →", pt: "Abrir BPM →", ru: "Открыть BPM →", it: "Apri BPM →", id: "Buka Cek BPM →" },
   },
