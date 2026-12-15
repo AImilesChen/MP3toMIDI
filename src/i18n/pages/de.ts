@@ -494,6 +494,59 @@ export const DE_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "mp3-to-sheet-music": {
+      metaTitle: "Kostenloser Online MP3 zu Noten Konverter — PDF, MusicXML & MIDI",
+      metaDescription:
+        "Wandeln Sie MP3-, WAV-, M4A- oder Mikrofonaufnahmen lokal im Browser direkt in druckbare Klaviernoten um. 100 % kostenlos, ohne Anmeldung, mit PDF, MusicXML & MIDI.",
+      h1: "Kostenloser Online MP3 zu Noten Konverter",
+      subtitle:
+        "Transkribieren Sie MP3, WAV oder Mikrofonaufnahmen lokal per KI direkt in interaktive Klaviernoten — mit Live-Cursor, Notennamen, sauberem PDF-Druck, MusicXML, SVG und MIDI.",
+      stepsKicker: "01 / Audio zu Noten",
+      stepsHeading: "MP3 in 3 Schritten in druckbare Noten umwandeln",
+      steps: [
+        {
+          title: "MP3 / WAV laden oder per Mikrofon aufnehmen",
+          desc: "Öffnen Sie eine lokale Audiodatei oder summen Sie eine Melodie und schneiden Sie 15–120 Sekunden präzise zu.",
+        },
+        {
+          title: "Genauigkeit & Notensystem wählen",
+          desc: "Wählen Sie Sauber, Ausgewogen oder Detailliert sowie Klavier (Violin- & Bassschlüssel), nur Violin- oder nur Bassschlüssel.",
+        },
+        {
+          title: "Live mitlesen und als PDF / MusicXML / MIDI exportieren",
+          desc: "Hören Sie mit dem Live-Cursor mit, blenden Sie C D E / Do Re ein und laden Sie PDF, .musicxml, .svg oder .mid herunter.",
+        },
+      ],
+      table: {
+        kicker: "02 / Empfohlene Einstellungen",
+        heading: "Optimale Presets für saubere MP3-zu-Noten-Ergebnisse",
+        columns: ["Audioquelle", "Empfohlenes Preset", "Vorteil"],
+        rows: [
+          ["Solo-Klavier / E-Piano", "Ausgewogen + Beide Hände", "Trennt rechte und linke Hand automatisch am mittleren C (C4)"],
+          ["Gesang, Flöte, Violine", "Sauber + nur Violinschlüssel", "Filtert tiefe Störgeräusche für eine klare Melodielinie"],
+          ["Bass / Cello / linke Hand", "Sauber + nur Bassschlüssel", "Fokussiert auf tiefe Lagen ohne unnötige Hilfslinien"],
+          ["Vollständiger Band-Mix", "15–60 s zuscheiden + Sauber", "Ruhige Refrains oder isolierte Stems liefern die saubersten Noten"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Kann ich eine MP3 kostenlos und ohne Konto in druckbare Klaviernoten (PDF) umwandeln?",
+          lead: "Ja — 100 % kostenlos, ohne Registrierung und ohne Paywall nach 15 Sekunden.",
+          body: "Unsere lokale Browser-KI erstellt direkt interaktive Noten inklusive sauberem PDF-Druck, MusicXML, SVG und .mid-Download.",
+        },
+        {
+          question: "Warum sollte ich vorher 15–120 Sekunden zuschneiden?",
+          lead: "Kürzere, gezielte Passagen werden schneller verarbeitet und ergeben deutlich übersichtlichere Notenblätter.",
+          body: "Das Wegschneiden von Schlagzeug-Intros reduziert ungewollte Störnoten.",
+        },
+        {
+          question: "Lassen sich Notennamen (C D E / Do Re) für Anfänger einblenden?",
+          lead: "Ja, stellen Sie in der Leiste über den Noten einfach „Notennamen“ auf „C D E“ oder „Do Re“.",
+          body: "Die Beschriftungen erscheinen direkt neben den Noten und bleiben auch im PDF-Druck sichtbar.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "MP3 Tag Editor kostenlos online — Unbegrenzt, verlustfrei & ohne Anmeldung",
       metaDescription:

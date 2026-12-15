@@ -494,6 +494,59 @@ export const FR_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "mp3-to-sheet-music": {
+      metaTitle: "Convertisseur MP3 en partition gratuit en ligne — PDF, MusicXML et MIDI",
+      metaDescription:
+        "Transcrivez gratuitement vos fichiers MP3, WAV, M4A ou enregistrements micro en partition de piano interactive dans votre navigateur. PDF propre, MusicXML, SVG et MIDI.",
+      h1: "Convertisseur MP3 en partition gratuit en ligne",
+      subtitle:
+        "Transcrivez directement un MP3, WAV ou mémo vocal en partition piano interactive avec curseur en direct, noms des notes, impression PDF propre, MusicXML, SVG et .mid.",
+      stepsKicker: "01 / Audio vers partition",
+      stepsHeading: "Convertir un MP3 en partition imprimable en 3 étapes",
+      steps: [
+        {
+          title: "Déposez un MP3 / WAV ou enregistrez au micro",
+          desc: "Chargez un extrait local ou fredonnez une mélodie, puis découpez précisément les 15 à 120 secondes souhaitées.",
+        },
+        {
+          title: "Choisissez la précision et la portée",
+          desc: "Sélectionnez Simple, Équilibré ou Détaillé, puis Piano (Sol + Fa), Clé de Sol ou Clé de Fa.",
+        },
+        {
+          title: "Suivez en direct et exportez PDF / MusicXML / MIDI",
+          desc: "Écoutez avec le curseur synchronisé, affichez Do Ré Mi ou C D E et exportez en PDF, .musicxml, .svg ou .mid.",
+        },
+      ],
+      table: {
+        kicker: "02 / Réglages conseillés par instrument",
+        heading: "Quels réglages choisir pour une partition MP3 propre ?",
+        columns: ["Source audio", "Réglage recommandé", "Pourquoi c'est optimal"],
+        rows: [
+          ["Piano solo / piano électrique", "Équilibré + Piano (Sol et Fa)", "Sépare automatiquement main droite et main gauche au Do central (C4)"],
+          ["Voix, flûte, violon ou fredonnement", "Simple + Clé de Sol seule", "Élimine les parasites graves pour une mélodie lisible"],
+          ["Basse / violoncelle / main gauche", "Simple + Clé de Fa seule", "Affiche uniquement la portée grave sans lignes supplémentaires"],
+          ["Chanson complète multi-instruments", "Découpe 15–60 s + mode Simple", "Isoler un refrain calme ou un stem piano/voix donne un résultat plus net"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Puis-je convertir un MP3 en partition piano PDF gratuitement sans compte ?",
+          lead: "Oui, 100 % gratuit, sans inscription et sans blocage après 15 secondes d'aperçu.",
+          body: "Notre IA locale transcrit votre extrait directement dans le navigateur et débloque l'impression PDF propre ainsi que les exports MusicXML, SVG et .mid.",
+        },
+        {
+          question: "Pourquoi découper un extrait de 15 à 120 secondes avant de transcrire ?",
+          lead: "Les extraits ciblés sont plus rapides à analyser et produisent des partitions nettement plus lisibles.",
+          body: "Couper les intros percussives évite les fausses notes sur la portée.",
+        },
+        {
+          question: "Puis-je afficher les noms des notes (Do Ré Mi) pour les débutants ?",
+          lead: "Oui, activez « Do Re » ou « C D E » dans la barre d'outils au-dessus de la partition.",
+          body: "Les noms s'affichent à côté de chaque note et sont conservés lors de l'impression PDF.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Éditeur de tags MP3 gratuit — Illimité, sans perte et sans inscription",
       metaDescription:

@@ -487,6 +487,64 @@ export const ZH_TW_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "mp3-to-sheet-music": {
+      metaTitle: "免費線上 MP3 轉五線譜工具 — 互動鋼琴譜、PDF 列印、MusicXML 與 MIDI",
+      metaDescription:
+        "在瀏覽器本機以 AI 將 MP3、WAV、M4A 或麥克風錄音直接轉為可列印鋼琴五線譜。100% 免費、免註冊、即時播放游標、C D E / Do Re 音名、PDF、MusicXML 與 MIDI。",
+      h1: "免費線上 MP3 轉五線譜工具",
+      subtitle:
+        "開啟 MP3/WAV 或使用麥克風錄音，裁切片段後在瀏覽器本機一鍵生成互動鋼琴五線譜，支援即時跟譜游標、音名標註、乾淨 PDF 列印、MusicXML、SVG 與 .mid。",
+      stepsKicker: "01 / 音訊直出五線譜",
+      stepsHeading: "3 步驟將 MP3 音訊轉成可列印五線譜",
+      steps: [
+        {
+          title: "拖曳 MP3 / WAV 或麥克風錄音",
+          desc: "在瀏覽器本機載入音訊或直接哼唱旋律，用波形裁切器框選最清晰的 15–120 秒段落。",
+        },
+        {
+          title: "選擇辨識精細度與目標譜表",
+          desc: "挑選「簡潔 / 均衡 / 精細」模式，並指定雙手大譜表、僅高音譜或僅低音譜。",
+        },
+        {
+          title: "即時跟譜並匯出 PDF / MusicXML / MIDI",
+          desc: "跟著即時游標試聽核對，開啟 C D E 或 Do Re 音名，一鍵列印乾淨 PDF 或下載 .musicxml、.svg、.mid。",
+        },
+      ],
+      table: {
+        kicker: "02 / 各類音源建議設定",
+        heading: "不同音訊來源轉五線譜的最佳參數搭配",
+        columns: ["音訊來源", "建議設定", "為什麼效果更佳"],
+        rows: [
+          ["獨奏鋼琴 / 電鋼琴", "均衡模式 + 雙手大譜表", "依中央 C（C4）自動分派高音右手與低音左手"],
+          ["人聲清唱 / 長笛 / 小提琴", "簡潔模式 + 僅高音譜", "過濾低頻雜訊，產出乾淨的單旋律高音五線譜"],
+          ["貝斯 / 大提琴 / 左手低音", "簡潔模式 + 僅低音譜", "專注低音譜表，減少多餘的加線"],
+          ["多樂器完整流行歌曲", "裁切 15–60 秒副歌 + 簡潔模式", "避開重鼓點段落或先分離人聲/鋼琴分軌，譜面最整潔"],
+        ],
+      },
+      faqs: [
+        {
+          question: "真的可以免費把 MP3 轉成可列印的鋼琴五線譜 PDF 嗎？",
+          lead: "是的，100% 免費、免註冊、無預覽秒數截斷，轉換後可直接列印或另存乾淨 PDF。",
+          body: "不同於只開放試看 15 秒就要求付費訂閱的雲端採譜網站，我們的本機 AI 在瀏覽器內完成辨識，並同步開放 PDF、MusicXML、SVG 與 .mid 全格式匯出。",
+        },
+        {
+          question: "為什麼建議先裁切 15–120 秒再轉五線譜？",
+          lead: "聚焦主旋律或副歌段落不僅轉檔更快，生成的五線譜也更乾淨好讀。",
+          body: "跳過鼓組前奏或複雜間奏能大幅減少零碎雜音符，更適合直接列印練琴。",
+        },
+        {
+          question: "初學者可以在五線譜上顯示 Do Re Mi 音名嗎？",
+          lead: "可以，在譜面上方工具列將「音名」切換為「C D E」或「Do Re」即可。",
+          body: "音名會顯示在每個音符旁，且列印或另存 PDF 時會完整保留。",
+        },
+        {
+          question: "轉五線譜的同時也能下載 .mid 與 MusicXML 嗎？",
+          lead: "可以，底部匯出列一鍵提供 PDF、.musicxml、.svg 與標準 .mid 四種格式。",
+          body: "您可以列印 PDF 練琴、用 MuseScore 編輯 .musicxml 指法，或把 .mid 匯入 FL Studio / Logic Pro 編曲。",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "免費線上 MP3 標籤編輯器 — 無損修改 ID3v2 資訊與專輯封面",
       metaDescription:

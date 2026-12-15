@@ -487,6 +487,59 @@ export const TR_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "mp3-to-sheet-music": {
+      metaTitle: "Ücretsiz Online MP3'ten Notaya Dönüştürücü — Piyano Notası PDF, MusicXML ve MIDI",
+      metaDescription:
+        "MP3, WAV, M4A veya mikrofon kayıtlarını tarayıcıda yerel yapay zekâyla doğrudan interaktif piyano notasına çevirin. %100 ücretsiz, kayıt yok, PDF, MusicXML ve MIDI.",
+      h1: "Ücretsiz Online MP3'ten Notaya Dönüştürücü",
+      subtitle:
+        "MP3, WAV veya mikrofon kaydınızı doğrudan canlı imleçli interaktif piyano notasına (Sol ve Fa anahtarı) dönüştürün — nota adları, temiz PDF, MusicXML, SVG ve .mid.",
+      stepsKicker: "01 / Sesten Notaya",
+      stepsHeading: "MP3'ü 3 adımda yazdırılabilir notaya çevirin",
+      steps: [
+        {
+          title: "MP3 / WAV seçin veya mikrofonla kaydedin",
+          desc: "Yerel bir ses dosyası açın ya da melodi mırıldanın, ardından en net 15–120 saniyelik bölümü kırpın.",
+        },
+        {
+          title: "Hassasiyet ve porte düzenini seçin",
+          desc: "Temiz, Dengeli veya Detaylı modunu ve Çift El (Sol + Fa), sadece Sol veya sadece Fa anahtarını belirleyin.",
+        },
+        {
+          title: "Canlı takip edin ve PDF / MusicXML / MIDI indirin",
+          desc: "Do Re veya C D E nota adlarını açın; tek tıkla temiz PDF yazdırın veya .musicxml, .svg ve .mid indirin.",
+        },
+      ],
+      table: {
+        kicker: "02 / Enstrümana Göre Önerilen Ayarlar",
+        heading: "Temiz MP3'ten notaya sonuçları için en iyi ayarlar",
+        columns: ["Ses kaynağı", "Önerilen ayar", "Neden daha temiz sonuç verir?"],
+        rows: [
+          ["Solo piyano / klavye", "Dengeli + Çift El (Sol ve Fa)", "Orta Do (C4) noktasından sağ ve sol eli otomatik ayırır"],
+          ["Vokal, flüt, keman", "Temiz + sadece Sol Anahtarı", "Bas parazitlerini filtreleyip net tek melodi çıkarır"],
+          ["Bas gitar / çello", "Temiz + sadece Fa Anahtarı", "Gereksiz ek çizgiler olmadan bas bölgesine odaklanır"],
+          ["Tam grup miksi (MP3)", "15–60 sn nakarat kırp + Temiz mod", "Yoğun davul girişlerini atlamak veya piyano/vokal stem kullanmak en okunaklı notayı verir"],
+        ],
+      },
+      faqs: [
+        {
+          question: "MP3'ü kayıt olmadan ücretsiz olarak yazdırılabilir piyano notası PDF'e çevirebilir miyim?",
+          lead: "Evet — %100 ücretsiz, hesap gerektirmez ve 15 saniye sonra dışa aktarımı kilitlemez.",
+          body: "Tarayıcı içi yerel yapay zekâmız seçtiğiniz bölümü notaya çevirir ve temiz PDF yazdırma, MusicXML, SVG ve .mid indirmeyi anında açar.",
+        },
+        {
+          question: "Notaya çevirmeden önce 15–120 saniye kırpmak neden önemlidir?",
+          lead: "Odaklı kısa bölümler çok daha hızlı işlenir ve gereksiz notalar olmadan okunaklı bir sayfa oluşturur.",
+          body: "Davullu girişleri atlamak portede hayalet notaları azaltır.",
+        },
+        {
+          question: "Yeni başlayanlar için Do Re Mi nota adlarını gösterebilir miyim?",
+          lead: "Evet, notanın üzerindeki araç çubuğunda \"Nota adları\" seçeneğini \"Do Re\" veya \"C D E\" yapın.",
+          body: "Nota adları ekranda her notanın yanında görünür ve PDF çıktısında da korunur.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Ücretsiz Online MP3 Etiket Düzenleyici — Kayıpsız ID3v2 ve Albüm Kapağı",
       metaDescription:

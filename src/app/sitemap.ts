@@ -13,6 +13,7 @@ const ROUTES: Array<{
   priority: number;
 }> = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/mp3-to-sheet-music", changeFrequency: "weekly", priority: 0.95 },
   { path: "/wav-to-midi", changeFrequency: "weekly", priority: 0.9 },
   { path: "/audio-to-midi", changeFrequency: "weekly", priority: 0.9 },
   { path: "/midi-player", changeFrequency: "weekly", priority: 0.85 },

@@ -494,6 +494,59 @@ export const ID_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "mp3-to-sheet-music": {
+      metaTitle: "Konverter MP3 ke Partitur Gratis Online — PDF, MusicXML & MIDI",
+      metaDescription:
+        "Ubah MP3, WAV, M4A, atau rekaman mikrofon langsung menjadi partitur piano interaktif di browser. 100% gratis, tanpa daftar, kursor live, cetak PDF, MusicXML & MIDI.",
+      h1: "Konverter MP3 ke Partitur Gratis Online",
+      subtitle:
+        "Transkripsikan MP3, WAV, atau melodi mikrofon langsung ke partitur piano interaktif (kunci G & F) dengan kursor live, nama not, cetak PDF bersih, MusicXML, SVG, dan .mid.",
+      stepsKicker: "01 / Audio ke Partitur",
+      stepsHeading: "Ubah MP3 menjadi partitur siap cetak dalam 3 langkah",
+      steps: [
+        {
+          title: "Pilih MP3 / WAV atau rekam mikrofon",
+          desc: "Buka audio lokal atau senandungkan melodi, lalu potong bagian 15–120 detik yang ingin ditranskripsi.",
+        },
+        {
+          title: "Pilih kualitas AI & jenis paranada",
+          desc: "Tentukan Bersih, Seimbang, atau Detail, serta Piano (G & F), Kunci G saja, atau Kunci F saja.",
+        },
+        {
+          title: "Dengarkan live & ekspor PDF / MusicXML / MIDI",
+          desc: "Nyalakan nama not Do Re atau C D E, lalu cetak PDF bersih atau unduh .musicxml, .svg, dan .mid.",
+        },
+      ],
+      table: {
+        kicker: "02 / Pengaturan Terbaik per Instrumen",
+        heading: "Preset rekomendasi untuk hasil MP3 ke partitur yang rapi",
+        columns: ["Sumber audio", "Preset rekomendasi", "Mengapa lebih rapi"],
+        rows: [
+          ["Piano solo / keyboard", "Seimbang + Piano (2 tangan)", "Memisahkan tangan kanan & kiri otomatis di Do tengah (C4)"],
+          ["Vokal, seruling, biola", "Bersih + Kunci G saja", "Menyaring derau rendah agar melodi tunggal lebih bersih"],
+          ["Bas / selo / riff kiri", "Bersih + Kunci F saja", "Fokus pada nada rendah tanpa garis bantu berlebihan"],
+          ["Lagu penuh multi-instrumen", "Potong 15–60 detik + mode Bersih", "Bagian reff tenang atau stem piano/vokal menghasilkan notasi paling rapi"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Bisakah mengubah MP3 jadi partitur piano PDF gratis tanpa daftar akun?",
+          lead: "Bisa — 100% gratis, tanpa login, dan tanpa batasan pratinjau 15 detik.",
+          body: "AI lokal kami memproses audio di browser dan langsung membuka cetak PDF bersih, MusicXML, SVG, dan .mid.",
+        },
+        {
+          question: "Mengapa sebaiknya memotong 15–120 detik sebelum membuat partitur?",
+          lead: "Bagian singkat lebih cepat diproses dan menghasilkan notasi yang jauh lebih mudah dibaca.",
+          body: "Melewati intro drum mengurangi not liar di paranada.",
+        },
+        {
+          question: "Bisakah menampilkan nama not (Do Re Mi) untuk pemula?",
+          lead: "Bisa, ubah \"Nama not\" ke \"Do Re\" atau \"C D E\" di bilah atas partitur.",
+          body: "Label not tampil di samping setiap not dan tetap tercetak di PDF.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Editor Tag MP3 Gratis Online — Ubah Metadata ID3v2 & Sampul Tanpa Kompresi",
       metaDescription:

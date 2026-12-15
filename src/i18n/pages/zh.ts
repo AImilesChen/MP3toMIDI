@@ -494,6 +494,64 @@ export const ZH_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "mp3-to-sheet-music": {
+      metaTitle: "免费在线 MP3 转五线谱工具 — 互动钢琴谱、PDF 打印、MusicXML 与 MIDI",
+      metaDescription:
+        "在浏览器本地用 AI 将 MP3、WAV、M4A 或麦克风录音直接转为可打印钢琴五线谱。100% 免费、无需注册、实时跟谱光标、C D E / Do Re 音名、PDF 打印、MusicXML 与 MIDI。",
+      h1: "免费在线 MP3 转五线谱工具",
+      subtitle:
+        "上传 MP3/WAV 或麦克风录音，裁剪片段后在浏览器本地一键生成互动钢琴五线谱，支持实时播放光标、音名标注、干净 PDF 打印、MusicXML、SVG 与 .mid 下载。",
+      stepsKicker: "01 / 音频直出五线谱",
+      stepsHeading: "3 步将 MP3 音频转为可打印五线谱",
+      steps: [
+        {
+          title: "拖入 MP3 / WAV 或麦克风录制",
+          desc: "在浏览器本地打开音频或直接哼唱旋律，用波形裁剪器框选最清晰的 15–120 秒片段。",
+        },
+        {
+          title: "选择识别精度与目标谱表",
+          desc: "挑选「简洁 / 均衡 / 精细」模式，并指定双手大谱表、仅高音谱或仅低音谱。",
+        },
+        {
+          title: "跟谱试听并导出 PDF / MusicXML / MIDI",
+          desc: "跟随实时光标听音核对，开启 C D E 或 Do Re 音名，一键打印干净 PDF 或下载 .musicxml、.svg、.mid。",
+        },
+      ],
+      table: {
+        kicker: "02 / 不同音源推荐设置",
+        heading: "各类音频转五线谱的最佳参数搭配",
+        columns: ["音频来源", "推荐设置", "为什么效果更好"],
+        rows: [
+          ["独奏钢琴 / 电钢琴", "均衡模式 + 双手大谱表", "在中央 C（C4）自动分派高音右手与低音左手"],
+          ["人声清唱 / 长笛 / 小提琴", "简洁模式 + 仅高音谱", "过滤低频杂音，输出干净的单旋律高音五线谱"],
+          ["贝斯 / 大提琴 / 低音片段", "简洁模式 + 仅低音谱", "专注低音区谱表，避免多余的加线"],
+          ["多乐器完整流行歌曲", "裁剪 15–60 秒副歌 + 简洁模式", "避开重鼓点段落或先提取人声/钢琴分轨，出谱最整洁"],
+        ],
+      },
+      faqs: [
+        {
+          question: "真的可以免费把 MP3 转成可打印的钢琴五线谱 PDF 吗？",
+          lead: "是的，100% 免费、无需注册、无预览截断，转换完成即可直接打印或另存干净 PDF。",
+          body: "与只给试看 15 秒就弹窗收费的云端扒谱网站不同，我们的本地 AI 在浏览器内完成识谱，并同步开放 PDF、MusicXML、SVG 与 .mid 全部导出。",
+        },
+        {
+          question: "为什么建议先裁剪 15–120 秒再转五线谱？",
+          lead: "裁剪聚焦主旋律或副歌片段不仅速度更快，生成的五线谱也更干净易读。",
+          body: "跳过鼓点前奏或复杂间奏能有效减少零碎杂音符，更适合直接打印练琴。",
+        },
+        {
+          question: "新手可以在生成的五线谱上显示 Do Re Mi 音名吗？",
+          lead: "可以，在乐谱上方工具栏将「音名」切换为「C D E」或「Do Re」即可。",
+          body: "音名会显示在每个音符旁，并在打印/另存 PDF 时完整保留。",
+        },
+        {
+          question: "转五线谱的同时可以顺手下载 .mid 和 MusicXML 吗？",
+          lead: "可以，底部导出栏一键提供 PDF、.musicxml、.svg 和标准 .mid 四种格式。",
+          body: "你可以打印 PDF 练琴，把 .musicxml 放进 MuseScore 精修指法，或把 .mid 拖入 FL Studio / Logic Pro 编曲。",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "免费在线 MP3 标签编辑器 — 不限次数、无损改封面、无需注册",
       metaDescription:

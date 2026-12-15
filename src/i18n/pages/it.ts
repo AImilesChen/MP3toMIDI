@@ -494,6 +494,59 @@ export const IT_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "mp3-to-sheet-music": {
+      metaTitle: "Convertitore gratuito online da MP3 a spartito — PDF, MusicXML e MIDI",
+      metaDescription:
+        "Trascrivi MP3, WAV, M4A o registrazioni dal microfono direttamente in spartito piano interattivo nel browser. 100% gratis, senza account, PDF pulito, MusicXML e MIDI.",
+      h1: "Convertitore gratuito online da MP3 a spartito",
+      subtitle:
+        "Trascrivi qualsiasi MP3, WAV o melodia registrata al microfono direttamente in spartito interattivo (chiave di violino e basso) con cursore live, nomi note, PDF, MusicXML, SVG e .mid.",
+      stepsKicker: "01 / Da audio a spartito",
+      stepsHeading: "Converti un MP3 in spartito stampabile in 3 passaggi",
+      steps: [
+        {
+          title: "Carica MP3 / WAV o registra dal microfono",
+          desc: "Apri un audio locale o canticchia una melodia, poi ritaglia il segmento di 15–120 secondi.",
+        },
+        {
+          title: "Scegli precisione e tipo di rigo",
+          desc: "Seleziona Pulito, Bilanciato o Dettagliato e scegli Pianoforte (due mani), solo Violino o solo Basso.",
+        },
+        {
+          title: "Ascolta col cursore live ed esporta PDF / MusicXML / MIDI",
+          desc: "Attiva i nomi Do Re Mi o C D E e scarica PDF pulito, .musicxml, .svg o .mid in un clic.",
+        },
+      ],
+      table: {
+        kicker: "02 / Impostazioni consigliate",
+        heading: "Preset ideali per trasformare MP3 in spartito pulito",
+        columns: ["Sorgente audio", "Preset consigliato", "Perché funziona meglio"],
+        rows: [
+          ["Pianoforte solo / tastiera", "Bilanciato + Due mani", "Separa automaticamente mano destra e sinistra al Do centrale (C4)"],
+          ["Voce, flauto, violino", "Pulito + solo Violino", "Filtra i rumori gravi per una linea melodica nitida"],
+          ["Basso / violoncello", "Pulito + solo Basso", "Si concentra sul registro grave senza tagli addizionali superflui"],
+          ["Brano completo con band", "Ritaglio 15–60 s + modalità Pulito", "Isolare un ritornello o uno stem piano/voce offre risultati più leggibili"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Posso convertire un MP3 in spartito piano PDF gratis senza registrarmi?",
+          lead: "Sì, 100% gratis, senza account e senza blocchi dopo 15 secondi di anteprima.",
+          body: "La nostra IA locale trascrive nel browser e sblocca subito stampa PDF pulita, MusicXML, SVG e .mid.",
+        },
+        {
+          question: "Perché conviene ritagliare 15–120 secondi prima di generare lo spartito?",
+          lead: "I frammenti mirati si elaborano più velocemente e producono spartiti molto più chiari.",
+          body: "Tagliare le intro con batteria riduce le note spurie sul pentagramma.",
+        },
+        {
+          question: "Posso mostrare i nomi delle note (Do Re Mi) per chi sta imparando?",
+          lead: "Sì, imposta \"Nomi note\" su \"Do Re\" o \"C D E\" nella barra sopra lo spartito.",
+          body: "I nomi appaiono accanto a ogni nota e restano visibili anche nella stampa PDF.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Editor di tag MP3 gratis online — modifica metadati ID3v2 e copertina senza perdita",
       metaDescription:

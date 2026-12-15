@@ -494,6 +494,59 @@ export const VI_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "mp3-to-sheet-music": {
+      metaTitle: "Chuyển MP3 sang bản nhạc miễn phí online — PDF, MusicXML & MIDI",
+      metaDescription:
+        "Chuyển MP3, WAV, M4A hoặc thu âm micro trực tiếp thành bản nhạc piano tương tác ngay trên trình duyệt. 100% miễn phí, không cần tài khoản, in PDF, MusicXML & MIDI.",
+      h1: "Công cụ chuyển MP3 sang bản nhạc miễn phí online",
+      subtitle:
+        "Ký âm trực tiếp MP3, WAV hoặc giai điệu thu từ micro thành bản nhạc piano hai tay tương tác, có con trỏ chạy trực tiếp, tên nốt, in PDF sạch, MusicXML, SVG và .mid.",
+      stepsKicker: "01 / Từ âm thanh sang bản nhạc",
+      stepsHeading: "Chuyển MP3 thành bản nhạc in PDF trong 3 bước",
+      steps: [
+        {
+          title: "Mở MP3 / WAV hoặc thu âm micro",
+          desc: "Tải tệp âm thanh cục bộ hoặc ngân nga giai điệu, sau đó cắt đoạn 15–120 giây rõ nhất.",
+        },
+        {
+          title: "Chọn độ chi tiết và khuôn nhạc",
+          desc: "Chọn Sạch, Cân bằng hoặc Chi tiết cùng Piano (khóa Sol & Fa), chỉ khóa Sol hoặc chỉ khóa Fa.",
+        },
+        {
+          title: "Nghe theo con trỏ và xuất PDF / MusicXML / MIDI",
+          desc: "Bật tên nốt Do Re hoặc C D E rồi in PDF sạch hoặc tải .musicxml, .svg, .mid chỉ với một cú nhấp.",
+        },
+      ],
+      table: {
+        kicker: "02 / Thiết lập khuyên dùng",
+        heading: "Cấu hình tối ưu theo từng nguồn âm thanh khi chuyển MP3 sang bản nhạc",
+        columns: ["Nguồn âm thanh", "Cấu hình khuyên dùng", "Lý do hiệu quả nhất"],
+        rows: [
+          ["Piano độc tấu / keyboard", "Cân bằng + Hai tay (Sol & Fa)", "Tự động tách tay phải và tay trái tại nốt Đô giữa (C4)"],
+          ["Giọng hát, sáo, violin", "Sạch + Chỉ khóa Sol", "Lọc nhiễu trầm để ra dòng giai điệu rõ ràng"],
+          ["Bass / cello / tay trái", "Sạch + Chỉ khóa Fa", "Tập trung dải trầm, hạn chế dòng kẻ phụ rối mắt"],
+          ["Bài hát đầy đủ nhiều nhạc cụ", "Cắt 15–60 giây điệp khúc + chế độ Sạch", "Tránh đoạn trống dày hoặc dùng stem piano/vocal giúp bản nhạc sạch hơn nhiều"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Có thể chuyển MP3 sang bản nhạc piano PDF miễn phí không cần đăng ký không?",
+          lead: "Có — 100% miễn phí, không cần tài khoản và không khóa xuất sau 15 giây xem thử.",
+          body: "AI cục bộ trên trình duyệt xuất đầy đủ PDF sạch, MusicXML, SVG và .mid ngay lập tức.",
+        },
+        {
+          question: "Vì sao nên cắt đoạn 15–120 giây trước khi chuyển sang bản nhạc?",
+          lead: "Đoạn ngắn xử lý nhanh hơn và tạo ra bản nhạc gọn, dễ đọc hơn hẳn.",
+          body: "Bỏ qua phần intro trống dày giúp giảm đáng kể các nốt nhiễu.",
+        },
+        {
+          question: "Người mới học có thể hiện tên nốt (Do Re Mi) lên bản nhạc không?",
+          lead: "Có, chọn \"Do Re\" hoặc \"C D E\" tại mục \"Tên nốt\" trên thanh công cụ phía trên bản nhạc.",
+          body: "Tên nốt hiển thị ngay cạnh từng nốt nhạc và giữ nguyên khi in/lưu PDF.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Chỉnh sửa thẻ MP3 miễn phí trực tuyến — sửa ID3v2 & ảnh bìa không giảm chất lượng",
       metaDescription:

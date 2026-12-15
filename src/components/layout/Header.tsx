@@ -129,6 +129,27 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
 
 const MORE_TOOLS: NavTool[] = [
   {
+    href: "/mp3-to-sheet-music",
+    label: { en: "MP3 to Sheet Music", zh: "MP3 转五线谱", "zh-TW": "MP3 轉五線譜", fr: "MP3 en partition", de: "MP3 zu Noten", es: "MP3 a partitura", ja: "MP3→楽譜変換", ko: "MP3→악보 변환", pt: "MP3 para Partitura", ru: "MP3 в ноты", it: "MP3 in Spartito", id: "MP3 ke Partitur", vi: "MP3 sang bản nhạc", th: "MP3 เป็นโน้ตเพลง", tr: "MP3'ten Notaya" },
+    desc: {
+      en: "Transcribe MP3 to PDF & MusicXML",
+      zh: "本地 AI 将 MP3 一键转为五线谱 PDF",
+      "zh-TW": "本機 AI 將 MP3 一鍵轉為五線譜 PDF",
+      fr: "Transcrire MP3 en partition PDF et MusicXML",
+      de: "MP3 lokal als Klaviernoten, PDF & MusicXML",
+      es: "Convertir MP3 a partitura PDF y MusicXML",
+      ja: "MP3 を AI で五線譜 PDF・MusicXML 変換",
+      ko: "MP3를 로컬 AI로 피아노 악보 PDF·MusicXML 변환",
+      pt: "Transcrever MP3 em partitura PDF e MusicXML",
+      ru: "MP3 в фортепианные ноты PDF и MusicXML",
+      it: "Trascrivi MP3 in spartito PDF e MusicXML",
+      id: "Ubah MP3 ke partitur piano PDF & MusicXML",
+      vi: "Chuyển MP3 sang bản nhạc PDF & MusicXML",
+      th: "แปลง MP3 เป็นโน้ตเปียโน PDF และ MusicXML",
+      tr: "MP3'ü doğrudan piyano notası PDF ve MusicXML'e çevir",
+    },
+  },
+  {
     href: "/wav-to-midi",
     label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", "zh-TW": "WAV 轉 MIDI", fr: "WAV en MIDI", de: "WAV zu MIDI", es: "WAV a MIDI", ja: "WAV→MIDI", ko: "WAV→MIDI", pt: "WAV para MIDI", ru: "WAV в MIDI", it: "WAV in MIDI", id: "WAV ke MIDI", vi: "WAV sang MIDI", th: "WAV→MIDI", tr: "WAV→MIDI" },
     desc: {

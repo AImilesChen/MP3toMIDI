@@ -494,6 +494,59 @@ export const ES_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "mp3-to-sheet-music": {
+      metaTitle: "Convertidor gratis de MP3 a partitura online — PDF, MusicXML y MIDI",
+      metaDescription:
+        "Convierte MP3, WAV, M4A o grabaciones de micrófono directamente en partituras de piano interactivas en tu navegador. 100 % gratis, sin registro, PDF, MusicXML y MIDI.",
+      h1: "Convertidor gratis de MP3 a partitura online",
+      subtitle:
+        "Transcribe cualquier MP3, WAV o melodía grabada con micrófono directamente a partitura de piano interactiva con cursor en vivo, nombres de notas, PDF limpio, MusicXML, SVG y .mid.",
+      stepsKicker: "01 / Audio a partitura",
+      stepsHeading: "Convierte un MP3 en partitura imprimible en 3 pasos",
+      steps: [
+        {
+          title: "Sube un MP3 / WAV o graba con micrófono",
+          desc: "Abre un audio local o tararea una melodía y recorta exactamente el tramo de 15–120 segundos que quieres transcribir.",
+        },
+        {
+          title: "Elige precisión y tipo de pentagrama",
+          desc: "Selecciona Limpio, Equilibrado o Detallado y elige Piano (Sol y Fa), solo Clave de Sol o solo Clave de Fa.",
+        },
+        {
+          title: "Sigue en vivo y exporta PDF / MusicXML / MIDI",
+          desc: "Escucha con el cursor en tiempo real, activa Do Re Mi o C D E y exporta PDF limpio, .musicxml, .svg o .mid.",
+        },
+      ],
+      table: {
+        kicker: "02 / Ajustes recomendados",
+        heading: "Mejores ajustes según el instrumento para pasar MP3 a partitura",
+        columns: ["Fuente de audio", "Ajuste recomendado", "Por qué funciona mejor"],
+        rows: [
+          ["Piano solo / teclado", "Equilibrado + Piano (Sol y Fa)", "Divide automáticamente mano derecha e izquierda en Do central (C4)"],
+          ["Voz, flauta, violín o silbido", "Limpio + solo Clave de Sol", "Elimina ruido grave para una melodía clara en un solo pentagrama"],
+          ["Bajo / violonchelo", "Limpio + solo Clave de Fa", "Se enfoca en el registro grave sin líneas adicionales innecesarias"],
+          ["Canción completa con banda", "Recortar 15–60 s + modo Limpio", "Aislar un estribillo suave o un stem de piano/voz da partituras más limpias"],
+        ],
+      },
+      faqs: [
+        {
+          question: "¿Puedo convertir un MP3 en partitura de piano PDF gratis y sin registro?",
+          lead: "Sí, 100 % gratis, sin cuenta y sin bloqueo tras 15 segundos de vista previa.",
+          body: "Nuestra IA local transcribe tu fragmento en el navegador y desbloquea impresión PDF limpia, MusicXML, SVG y .mid al instante.",
+        },
+        {
+          question: "¿Por qué conviene recortar 15–120 segundos antes de generar la partitura?",
+          lead: "Los fragmentos concretos se procesan más rápido y producen partituras mucho más legibles.",
+          body: "Omitir introducciones con batería reduce notas sobrantes en el pentagrama.",
+        },
+        {
+          question: "¿Se pueden mostrar los nombres de las notas (Do Re Mi) para principiantes?",
+          lead: "Sí, cambia «Nombres» a «Do Re» o «C D E» en la barra superior de la partitura.",
+          body: "Aparecen junto a cada nota en pantalla y también al imprimir o guardar en PDF.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Editor de etiquetas MP3 gratis online — Sin límites, sin pérdida y sin registro",
       metaDescription:
