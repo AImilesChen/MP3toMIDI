@@ -18,7 +18,7 @@ export const KO_PAGES: LocalePagesDictionary = {
       },
       {
         title: "구간 자르기 및 인식 정밀도 선택",
-        desc: "파형 자르기 도구로 깔끔한 15~120초 멜로디 구간을 선택하고 깔끔하게·균형·정밀 중 원하는 감도를 고릅니다.",
+        desc: "파형 자르기 도구로 깔끔한 15~120초 멜로디 구간을 선택하고 깔끔·균형·정밀 중 원하는 감도를 고릅니다.",
       },
       {
         title: "피아노 롤 미리듣기 후 .mid 저장",
@@ -141,7 +141,7 @@ export const KO_PAGES: LocalePagesDictionary = {
         },
         {
           title: "구간 선택 및 감도 조절",
-          desc: "선명한 멜로디 구간을 자르고 깔끔하게·균형·정밀 중 곡에 맞는 감도를 고릅니다.",
+          desc: "선명한 멜로디 구간을 자르고 깔끔·균형·정밀 중 곡에 맞는 감도를 고릅니다.",
         },
         {
           title: ".mid 내보내기 후 DAW 활용",
@@ -402,7 +402,7 @@ export const KO_PAGES: LocalePagesDictionary = {
       steps: [
         {
           title: ".mid 파일 선택하기",
-          desc: "표준 MIDI 파일을 끌어다 놓으세요. 업로드 대기나 용량 결제 벽이 없습니다.",
+          desc: "표준 MIDI 파일을 끌어다 놓으세요. 업로드 대기나 용량 제한·결제 유도가 없습니다.",
         },
         {
           title: "브라우저 로컬 피아노 합성 및 인코딩",
@@ -446,7 +446,7 @@ export const KO_PAGES: LocalePagesDictionary = {
       metaTitle: "MIDI 악보 변환 무료 온라인 — 피아노 대보표 PDF·MusicXML 내보내기",
       metaDescription:
         "MIDI(.mid) 파일을 브라우저에서 높은·낮은음자리표 피아노 악보로 변환하세요. 미리듣기, PDF 인쇄, MuseScore용 MusicXML 내보내기 모두 무료.",
-      h1: "무료 온라인 MIDI→악보(오선지) 변환기",
+      h1: "무료 온라인 MIDI→피아노 악보 변환기",
       subtitle:
         "어떤 .mid 파일이든 높은·낮은음자리표 피아노 대보표로 확인하고, 들으면서 PDF 인쇄 또는 MusicXML로 내보내세요.",
       stepsKicker: "01 / 악보 생성 단계",
@@ -478,7 +478,7 @@ export const KO_PAGES: LocalePagesDictionary = {
       faqs: [
         {
           question: "내보낸 MusicXML 파일은 어떤 프로그램에서 열 수 있나요?",
-          lead: "대부분의 전문 악보 사보 프로그램을 지원합니다.",
+          lead: "대부분의 전문 사보(악보 편집) 프로그램을 지원합니다.",
           body: "무료인 MuseScore를 비롯해 Dorico, Sibelius, Finale, Guitar Pro에서 바로 열어 편집할 수 있습니다.",
         },
         {
@@ -635,7 +635,7 @@ export const KO_PAGES: LocalePagesDictionary = {
         "브라우저 호환성 문제, 번역 개선 제안, 기능 아이디어 또는 저작권·법적 문의가 있으시면 아래 이메일로 연락해 주세요.",
       sections: [
         {
-          heading: "비호스팅 선언",
+          heading: "음원 비저장·비호스팅 안내",
           body: "MP3toMIDI.cc는 브라우저 로컬 오디오·MIDI 도구만 제공하며 사용자 음원 파일이나 제3자 스트리밍 플랫폼의 저작권 콘텐츠를 호스팅·저장·배포하지 않습니다.",
         },
       ],

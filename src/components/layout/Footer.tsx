@@ -9,7 +9,7 @@ const TOOL_LINKS: Array<{ href: string; label: Record<Locale, string> }> = [
   { href: "/", label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", fr: "MP3 en MIDI", de: "MP3 zu MIDI", es: "MP3 a MIDI", ja: "MP3→MIDI 変換", ko: "MP3→MIDI 변환" } },
   { href: "/wav-to-midi", label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", fr: "WAV en MIDI", de: "WAV zu MIDI", es: "WAV a MIDI", ja: "WAV→MIDI 変換", ko: "WAV→MIDI 변환" } },
   { href: "/audio-to-midi", label: { en: "Audio to MIDI", zh: "音频转 MIDI", fr: "Audio en MIDI", de: "Audio zu MIDI", es: "Audio a MIDI", ja: "音声→MIDI 変換", ko: "오디오→MIDI 변환" } },
-  { href: "/midi-player", label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI en ligne", de: "Online MIDI Player", es: "Reproductor MIDI", ja: "オンライン MIDI 再生", ko: "온라인 MIDI 재생기" } },
+  { href: "/midi-player", label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI en ligne", de: "Online MIDI Player", es: "Reproductor MIDI", ja: "オンライン MIDI 再生", ko: "온라인 MIDI 플레이어" } },
   { href: "/bpm-finder", label: { en: "BPM Finder", zh: "BPM 测速工具", fr: "Détecteur de BPM", de: "BPM Finder", es: "Detector de BPM", ja: "BPM 測定ツール", ko: "BPM 측정기" } },
   { href: "/key-finder", label: { en: "Key Finder", zh: "调性检测工具", fr: "Détecteur de tonalité", de: "Tonart-Finder", es: "Detector de tonalidad", ja: "キー判定ツール", ko: "조성(키) 찾기" } },
   { href: "/chord-detector", label: { en: "Chord Detector", zh: "和弦检测工具", fr: "Détecteur d'accords", de: "Akkord-Finder", es: "Detector de acordes", ja: "コード検出ツール", ko: "코드 감지기" } },

@@ -59,7 +59,7 @@ const ALL_TOOLS: ToolItem[] = [
   {
     slug: "midi-player",
     href: "/midi-player",
-    title: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI", de: "Online MIDI Player", es: "Reproductor MIDI", ja: "オンライン MIDI 再生", ko: "온라인 MIDI 재생기" },
+    title: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI", de: "Online MIDI Player", es: "Reproductor MIDI", ja: "オンライン MIDI 再生", ko: "온라인 MIDI 플레이어" },
     desc: {
       en: "Play any .mid file in your browser with a built-in synthesizer and Piano Roll—no DAW required.",
       zh: "无需安装宿主软件，直接在浏览器播放任意 .mid 并查看钢琴卷帘音符。",
@@ -69,7 +69,7 @@ const ALL_TOOLS: ToolItem[] = [
       ja: "DAW 不要で任意の .mid をブラウザ再生＆ピアノロール確認。",
       ko: "DAW 없이 내장 신시사이저와 피아노 롤로 모든 .mid 파일을 브라우저에서 바로 재생합니다.",
     },
-    cta: { en: "Open MIDI Player →", zh: "打开 MIDI 播放器 →", fr: "Ouvrir le lecteur →", de: "MIDI Player öffnen →", es: "Abrir reproductor →", ja: "MIDI 再生を開く →", ko: "MIDI 재생기 열기 →" },
+    cta: { en: "Open MIDI Player →", zh: "打开 MIDI 播放器 →", fr: "Ouvrir le lecteur →", de: "MIDI Player öffnen →", es: "Abrir reproductor →", ja: "MIDI 再生を開く →", ko: "MIDI 플레이어 열기 →" },
   },
   {
     slug: "bpm-finder",

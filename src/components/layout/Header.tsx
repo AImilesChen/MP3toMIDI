@@ -129,7 +129,7 @@ const MORE_TOOLS: NavTool[] = [
   },
   {
     href: "/midi-player",
-    label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI", de: "MIDI Player", es: "Reproductor MIDI", ja: "MIDI 再生", ko: "MIDI 재생기" },
+    label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI", de: "MIDI Player", es: "Reproductor MIDI", ja: "MIDI 再生", ko: "MIDI 플레이어" },
     desc: {
       en: "Play .mid + Piano Roll",
       zh: "在线试听 .mid 与钢琴卷帘预览",

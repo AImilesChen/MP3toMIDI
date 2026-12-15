@@ -1797,7 +1797,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         "개인정보 보호, 변환 정확도, 지원 형식 및 저작권에 대한 명확한 안내입니다.",
     },
     finalCta: {
-      heading: "이제 귀카피로 음을 반복해 추측하지 마세요",
+      heading: "이제 귀카피로 음을 일일이 추측하지 마세요",
       body: "기기에 있는 MP3 또는 WAV 파일을 MP3toMIDI.cc에 올려보세요. 서버 업로드 없이 피아노 롤에서 음표를 확인하고 표준 .mid 파일을 바로 다운로드할 수 있습니다.",
       button: "무료로 MP3를 MIDI로 변환하기",
       footnote: "브라우저 로컬 실행 · 회원가입 없음 · 표준 .mid 내보내기",
@@ -1812,7 +1812,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       dropPrompt: "오디오 파일을 여기에 끌어다 놓거나 선택하세요",
       chooseAudioFile: "오디오 파일 선택",
       qualityLabel: "인식 정밀도",
-      qualityNames: { clean: "깔끔하게", balanced: "균형", detailed: "정밀" },
+      qualityNames: { clean: "깔끔", balanced: "균형", detailed: "정밀" },
       convertToMidi: "MIDI로 변환",
       phases: {
         idle: "준비됨",
@@ -1830,7 +1830,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       downloadMid: ".mid 다운로드",
       noConversionsTitle: "아직 변환 기록이 없습니다",
       noConversionsDesc:
-        "변환이 완료되면 피아노 롤 미리보기, MIDI 재생기, 최근 기록이 여기에 표시됩니다.",
+        "변환이 완료되면 피아노 롤 미리보기, MIDI 플레이어, 최근 기록이 여기에 표시됩니다.",
       trySampleMidi: "샘플 피아노 MIDI 체험",
       recentLabel: "최근 기록",
       tabSessionOnly: "현재 탭 세션에만 임시 저장",
@@ -1954,7 +1954,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         "경량 피아노 신시사이저로 로컬 렌더링됩니다. 오케스트라 음원이나 멀티트랙 믹싱은 .mid를 DAW에서 열어 작업하세요.",
     },
     midiToSheet: {
-      statusReady: "로컬 오선지 악보 엔진 · 준비됨",
+      statusReady: "로컬 대보표 악보 엔진 · 준비됨",
       loadAnother: "다른 MIDI 불러오기",
       dropTitle: ".mid / .midi 파일을 올려 피아노 대보표(악보)로 확인하세요",
       dropSub: "높은/낮은음자리표 · PDF 인쇄 · MuseScore용 MusicXML 내보내기",
