@@ -3,6 +3,17 @@
 import { useMemo, useState } from "react";
 import type { DetectedNote } from "@/lib/audio-to-midi";
 import { midiNumberToNoteName } from "@/lib/audio-to-midi";
+import { useLocale } from "@/i18n/LocaleContext";
+import type { Locale } from "@/i18n/config";
+
+const ROLL_LABELS: Record<Locale, { title: string; notes: string; fit: string }> = {
+  en: { title: "PIANO ROLL", notes: "notes", fit: "Fit" },
+  zh: { title: "钢琴卷帘", notes: "个音符", fit: "适配" },
+  fr: { title: "PIANO ROLL", notes: "notes", fit: "Ajuster" },
+  de: { title: "PIANO ROLL", notes: "Noten", fit: "Anpassen" },
+  es: { title: "PIANO ROLL", notes: "notas", fit: "Ajustar" },
+  ja: { title: "ピアノロール", notes: "音符", fit: "全体" },
+};
 
 interface PianoRollProps {
   notes: DetectedNote[];
@@ -18,6 +29,7 @@ export function PianoRoll({
   durationSec,
   currentTimeSec,
 }: PianoRollProps) {
+  const rollUi = ROLL_LABELS[useLocale()];
   const [zoom, setZoom] = useState(1);
   const [hoveredNote, setHoveredNote] = useState<DetectedNote | null>(null);
 
@@ -65,7 +77,7 @@ export function PianoRoll({
         <span>
           {hoveredNote
             ? `${hoveredNote.name} · ${hoveredNote.time.toFixed(2)}s (${hoveredNote.duration.toFixed(2)}s)`
-            : `PIANO ROLL · ${notes.length} notes · ${midiNumberToNoteName(minMidi)}–${midiNumberToNoteName(maxMidi)}`}
+            : `${rollUi.title} · ${notes.length} ${rollUi.notes} · ${midiNumberToNoteName(minMidi)}–${midiNumberToNoteName(maxMidi)}`}
         </span>
         <div className="inline-flex items-center gap-1">
           <button
@@ -78,7 +90,7 @@ export function PianoRoll({
             −
           </button>
           <span className="min-w-[40px] text-center text-[11px]">
-            {zoom === 1 ? "Fit" : `${Math.round(zoom * 100)}%`}
+            {zoom === 1 ? rollUi.fit : `${Math.round(zoom * 100)}%`}
           </span>
           <button
             type="button"

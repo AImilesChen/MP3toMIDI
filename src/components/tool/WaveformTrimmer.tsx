@@ -1,6 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLocale } from "@/i18n/LocaleContext";
+import type { Locale } from "@/i18n/config";
+
+const TRIM_LABEL: Record<Locale, string> = {
+  en: "Trim",
+  zh: "裁剪",
+  fr: "Couper",
+  de: "Trimmen",
+  es: "Recortar",
+  ja: "トリミング",
+};
 
 interface WaveformTrimmerProps {
   fileName: string;
@@ -39,6 +50,7 @@ export function WaveformTrimmer({
   onChange,
   onRemove,
 }: WaveformTrimmerProps) {
+  const locale = useLocale();
   const trackRef = useRef<HTMLDivElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -195,7 +207,7 @@ export function WaveformTrimmer({
               <line x1="14.47" y1="14.48" x2="20" y2="20" />
               <line x1="8.12" y1="8.12" x2="12" y2="12" />
             </svg>
-            <span>Trim</span>
+            <span>{TRIM_LABEL[locale]}</span>
           </button>
 
           {isTrimmed ? (
