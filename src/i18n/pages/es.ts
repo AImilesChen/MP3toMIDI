@@ -302,7 +302,7 @@ export const ES_PAGES: LocalePagesDictionary = {
           desc: "Muestra la tonalidad principal, su relativa mayor/menor y tonalidades compatibles para mezcla armónica.",
         },
         {
-          title: "Usa las 7 notas de la escala o transpone",
+          title: "Usa las 7 notas de la escala o transpón",
           desc: "Consulta las notas exactas para improvisar o configurar Auto-Tune y prueba la transposición por semitonos.",
         },
       ],
