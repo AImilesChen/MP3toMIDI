@@ -490,7 +490,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
       <div className="flex flex-col justify-between rounded-[14px] border border-studio-border bg-[#141312] p-5">
         <div className="text-center">
           <span className="block font-mono text-xs uppercase tracking-widest text-studio-muted">
-            TEMPO
+            {ui.tempoCardHeading}
           </span>
           <div className="mt-2 font-display text-4xl font-bold text-studio-text sm:text-5xl">
             {liveRoundedBpm}{" "}
@@ -527,7 +527,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
       <div className="flex flex-col justify-between rounded-[14px] border border-studio-border bg-[#141312] p-5">
         <div className="text-center">
           <span className="block font-mono text-xs uppercase tracking-widest text-studio-muted">
-            KEY
+            {ui.keyCardHeading}
           </span>
           <div className="mt-2 font-display text-4xl font-bold text-studio-text sm:text-5xl">
             {liveKey.label}
@@ -687,7 +687,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
               </span>
               {audioBuffer ? (
                 <span className="text-studio-muted">
-                  Duration {formatTime(audioBuffer.duration)}
+                  {ui.durationLabel} {formatTime(audioBuffer.duration)}
                 </span>
               ) : null}
             </div>

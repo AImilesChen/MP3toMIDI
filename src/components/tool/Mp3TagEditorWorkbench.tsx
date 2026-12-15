@@ -95,10 +95,10 @@ export function Mp3TagEditorWorkbench() {
       setAudioUrl(nextAudioUrl);
       setStatusMsg(
         result.hasId3v2
-          ? `Loaded existing ${result.id3v2Version} tags.`
+          ? `${ui.statusLoadedV2Prefix} ${result.id3v2Version}`
           : result.hasId3v1
-            ? "Loaded legacy ID3v1 tags (will upgrade to ID3v2.3 on save)."
-            : "No existing ID3 tags found — ready to add metadata."
+            ? ui.statusLoadedV1
+            : ui.statusNoTags
       );
     } catch {
       setErrorMsg("Could not read this MP3 file. Please check that the file is not corrupted.");
@@ -119,7 +119,7 @@ export function Mp3TagEditorWorkbench() {
     try {
       const normalized = await normalizeCoverImageFile(file);
       setTags((prev) => ({ ...prev, cover: normalized }));
-      setStatusMsg("Album cover updated — click Save & Download .mp3 to export.");
+      setStatusMsg(ui.statusCoverUpdated);
     } catch (err) {
       setErrorMsg(
         err instanceof Error ? err.message : "Could not process the selected cover image."
@@ -152,7 +152,7 @@ export function Mp3TagEditorWorkbench() {
       setTimeout(() => URL.revokeObjectURL(url), 1000);
 
       setStatusMsg(
-        `Saved ${downloadName} (${formatFileSize(updatedBlob.size)}) — 100% lossless audio preserved.`
+        `${ui.statusSavedPrefix} ${downloadName} (${formatFileSize(updatedBlob.size)}) ${ui.statusSavedSuffix}`
       );
     } catch {
       setErrorMsg("Failed to write ID3v2 tags. Please try again.");
@@ -163,13 +163,13 @@ export function Mp3TagEditorWorkbench() {
 
   function handleClearAll() {
     setTags(createEmptyTags());
-    setStatusMsg("All tag fields cleared — click Save & Download .mp3 to export.");
+    setStatusMsg(ui.statusCleared);
   }
 
   function handleReset() {
     setTags({ ...initialTags });
     setOutputName(stripMp3Ext(fileName));
-    setStatusMsg("Restored original tags from the loaded MP3.");
+    setStatusMsg(ui.statusRestored);
   }
 
   function handleRemoveFile() {

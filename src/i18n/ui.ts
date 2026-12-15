@@ -118,6 +118,9 @@ export interface UiCopy {
     playClickSuffix: string;
     manualTapTempo: string;
     tapThreeTimes: string;
+    durationLabel: string;
+    tempoCardHeading: string;
+    keyCardHeading: string;
     modes: Record<
       "bpm" | "key" | "chord",
       {
@@ -198,6 +201,14 @@ export interface UiCopy {
     losslessFooter: string;
     saving: string;
     saveDownload: string;
+    statusLoadedV2Prefix: string;
+    statusLoadedV1: string;
+    statusNoTags: string;
+    statusCoverUpdated: string;
+    statusSavedPrefix: string;
+    statusSavedSuffix: string;
+    statusCleared: string;
+    statusRestored: string;
   };
 }
 
@@ -340,6 +351,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       playClickSuffix: "BPM Click",
       manualTapTempo: "Manual Tap Tempo",
       tapThreeTimes: "Tap 3+ times",
+      durationLabel: "Duration",
+      tempoCardHeading: "TEMPO",
+      keyCardHeading: "KEY",
       modes: {
         bpm: {
           statusReady: "LOCAL BPM & KEY ENGINE · READY",
@@ -447,6 +461,14 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       losslessFooter: "Lossless ID3v2.3 · No audio re-encoding · 100% local",
       saving: "Saving...",
       saveDownload: "Save & Download .mp3",
+      statusLoadedV2Prefix: "Loaded existing tags:",
+      statusLoadedV1: "Loaded legacy ID3v1 tags (will upgrade to ID3v2.3 on save).",
+      statusNoTags: "No existing ID3 tags found — ready to add metadata.",
+      statusCoverUpdated: "Album cover updated — click Save & Download .mp3 to export.",
+      statusSavedPrefix: "Saved",
+      statusSavedSuffix: "— 100% lossless audio preserved.",
+      statusCleared: "All tag fields cleared — click Save & Download .mp3 to export.",
+      statusRestored: "Restored original tags from the loaded MP3.",
     },
   },
 
@@ -584,6 +606,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       playClickSuffix: "BPM 节拍器",
       manualTapTempo: "手动打拍测速",
       tapThreeTimes: "连续点击 3 次以上",
+      durationLabel: "时长",
+      tempoCardHeading: "速度 (BPM)",
+      keyCardHeading: "调性",
       modes: {
         bpm: {
           statusReady: "本地 BPM 与调性引擎 · 已就绪",
@@ -683,6 +708,14 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       losslessFooter: "无损 ID3v2.3 · 不重新编码音频 · 100% 本地处理",
       saving: "正在保存...",
       saveDownload: "无损保存并下载 .mp3",
+      statusLoadedV2Prefix: "已载入现有标签：",
+      statusLoadedV1: "已载入旧版 ID3v1 标签（保存时将自动升级为 ID3v2.3）。",
+      statusNoTags: "未检测到现有 ID3 标签 — 可直接填写新元数据。",
+      statusCoverUpdated: "专辑封面已更新 — 点击“无损保存并下载 .mp3”导出。",
+      statusSavedPrefix: "已保存",
+      statusSavedSuffix: "— 100% 无损保留原音质。",
+      statusCleared: "已清空全部标签字段 — 点击保存即可导出无标签 MP3。",
+      statusRestored: "已还原当前 MP3 的原始标签信息。",
     },
   },
 
@@ -825,6 +858,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       playClickSuffix: "BPM",
       manualTapTempo: "Tap Tempo manuel",
       tapThreeTimes: "Tapez 3 fois ou plus",
+      durationLabel: "Durée",
+      tempoCardHeading: "TEMPO",
+      keyCardHeading: "TONALITÉ",
       modes: {
         bpm: {
           statusReady: "MOTEUR BPM & TONALITÉ · PRÊT",
@@ -931,6 +967,14 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       losslessFooter: "ID3v2.3 sans perte · Sans réencodage · 100 % local",
       saving: "Enregistrement...",
       saveDownload: "Enregistrer et télécharger .mp3",
+      statusLoadedV2Prefix: "Tags existants chargés :",
+      statusLoadedV1: "Anciens tags ID3v1 chargés (convertis en ID3v2.3 à l'enregistrement).",
+      statusNoTags: "Aucun tag ID3 détecté — prêt à ajouter vos métadonnées.",
+      statusCoverUpdated: "Pochette mise à jour — cliquez sur Enregistrer et télécharger .mp3.",
+      statusSavedPrefix: "Enregistré :",
+      statusSavedSuffix: "— audio 100 % sans perte préservé.",
+      statusCleared: "Tous les champs ont été effacés — cliquez sur Enregistrer pour exporter.",
+      statusRestored: "Tags d'origine restaurés depuis le MP3 chargé.",
     },
   },
 
@@ -1073,6 +1117,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       playClickSuffix: "BPM",
       manualTapTempo: "Manuelles Tap Tempo",
       tapThreeTimes: "Mind. 3× tippen",
+      durationLabel: "Dauer",
+      tempoCardHeading: "TEMPO",
+      keyCardHeading: "TONART",
       modes: {
         bpm: {
           statusReady: "LOKALE BPM- & TONART-ENGINE · BEREIT",
@@ -1179,6 +1226,14 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       losslessFooter: "Verlustfreies ID3v2.3 · Keine Neukodierung · 100 % lokal",
       saving: "Speichert...",
       saveDownload: "Speichern & .mp3 laden",
+      statusLoadedV2Prefix: "Vorhandene Tags geladen:",
+      statusLoadedV1: "Alte ID3v1-Tags geladen (werden beim Speichern auf ID3v2.3 aktualisiert).",
+      statusNoTags: "Keine vorhandenen ID3-Tags gefunden — bereit für neue Metadaten.",
+      statusCoverUpdated: "Albumcover aktualisiert — klicke auf Speichern & .mp3 laden.",
+      statusSavedPrefix: "Gespeichert:",
+      statusSavedSuffix: "— 100 % verlustfreies Audio erhalten.",
+      statusCleared: "Alle Felder geleert — klicke auf Speichern zum Exportieren.",
+      statusRestored: "Ursprüngliche Tags der geladenen MP3 wiederhergestellt.",
     },
   },
 
@@ -1321,6 +1376,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       playClickSuffix: "BPM",
       manualTapTempo: "Tap Tempo manual",
       tapThreeTimes: "Pulsa 3+ veces",
+      durationLabel: "Duración",
+      tempoCardHeading: "TEMPO",
+      keyCardHeading: "TONALIDAD",
       modes: {
         bpm: {
           statusReady: "MOTOR LOCAL DE BPM Y TONALIDAD · LISTO",
@@ -1427,6 +1485,14 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       losslessFooter: "ID3v2.3 sin pérdida · Sin recodificar audio · 100 % local",
       saving: "Guardando...",
       saveDownload: "Guardar y descargar .mp3",
+      statusLoadedV2Prefix: "Etiquetas existentes cargadas:",
+      statusLoadedV1: "Etiquetas ID3v1 antiguas cargadas (se actualizarán a ID3v2.3 al guardar).",
+      statusNoTags: "No se encontraron etiquetas ID3 — listo para añadir metadatos.",
+      statusCoverUpdated: "Portada actualizada — haz clic en Guardar y descargar .mp3.",
+      statusSavedPrefix: "Guardado:",
+      statusSavedSuffix: "— audio 100 % sin pérdida preservado.",
+      statusCleared: "Todos los campos limpiados — haz clic en Guardar para exportar.",
+      statusRestored: "Etiquetas originales restauradas desde el MP3 cargado.",
     },
   },
 };
