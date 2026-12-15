@@ -6,24 +6,24 @@ import { useLocale } from "@/i18n/LocaleContext";
 import { getUiCopy } from "@/i18n/ui";
 
 const TOOL_LINKS: Array<{ href: string; label: Record<Locale, string> }> = [
-  { href: "/", label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", fr: "MP3 en MIDI" } },
-  { href: "/wav-to-midi", label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", fr: "WAV en MIDI" } },
-  { href: "/audio-to-midi", label: { en: "Audio to MIDI", zh: "音频转 MIDI", fr: "Audio en MIDI" } },
-  { href: "/midi-player", label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI en ligne" } },
-  { href: "/bpm-finder", label: { en: "BPM Finder", zh: "BPM 测速工具", fr: "Détecteur de BPM" } },
-  { href: "/key-finder", label: { en: "Key Finder", zh: "调性检测工具", fr: "Détecteur de tonalité" } },
-  { href: "/chord-detector", label: { en: "Chord Detector", zh: "和弦检测工具", fr: "Détecteur d'accords" } },
-  { href: "/midi-to-mp3", label: { en: "MIDI to MP3", zh: "MIDI 转 MP3", fr: "MIDI en MP3" } },
-  { href: "/midi-to-sheet-music", label: { en: "MIDI to Sheet Music", zh: "MIDI 转五线谱", fr: "MIDI en partition" } },
-  { href: "/mp3-tag-editor", label: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器", fr: "Éditeur de tags MP3" } },
+  { href: "/", label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", fr: "MP3 en MIDI", de: "MP3 zu MIDI" } },
+  { href: "/wav-to-midi", label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", fr: "WAV en MIDI", de: "WAV zu MIDI" } },
+  { href: "/audio-to-midi", label: { en: "Audio to MIDI", zh: "音频转 MIDI", fr: "Audio en MIDI", de: "Audio zu MIDI" } },
+  { href: "/midi-player", label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI en ligne", de: "Online MIDI Player" } },
+  { href: "/bpm-finder", label: { en: "BPM Finder", zh: "BPM 测速工具", fr: "Détecteur de BPM", de: "BPM Finder" } },
+  { href: "/key-finder", label: { en: "Key Finder", zh: "调性检测工具", fr: "Détecteur de tonalité", de: "Tonart-Finder" } },
+  { href: "/chord-detector", label: { en: "Chord Detector", zh: "和弦检测工具", fr: "Détecteur d'accords", de: "Akkord-Finder" } },
+  { href: "/midi-to-mp3", label: { en: "MIDI to MP3", zh: "MIDI 转 MP3", fr: "MIDI en MP3", de: "MIDI zu MP3" } },
+  { href: "/midi-to-sheet-music", label: { en: "MIDI to Sheet Music", zh: "MIDI 转五线谱", fr: "MIDI en partition", de: "MIDI zu Noten" } },
+  { href: "/mp3-tag-editor", label: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器", fr: "Éditeur de tags MP3", de: "MP3 Tag Editor" } },
 ];
 
 const LEGAL_LINKS: Array<{ href: string; label: Record<Locale, string> }> = [
-  { href: "/about", label: { en: "About", zh: "关于我们", fr: "À propos" } },
-  { href: "/privacy", label: { en: "Privacy Policy", zh: "隐私政策", fr: "Confidentialité" } },
-  { href: "/cookie-policy", label: { en: "Cookie Policy", zh: "Cookie 政策", fr: "Politique de cookies" } },
-  { href: "/terms", label: { en: "Terms of Service", zh: "服务条款", fr: "Conditions d'utilisation" } },
-  { href: "/contact", label: { en: "Contact & Copyright", zh: "联系与版权说明", fr: "Contact et droits d'auteur" } },
+  { href: "/about", label: { en: "About", zh: "关于我们", fr: "À propos", de: "Über uns" } },
+  { href: "/privacy", label: { en: "Privacy Policy", zh: "隐私政策", fr: "Confidentialité", de: "Datenschutz" } },
+  { href: "/cookie-policy", label: { en: "Cookie Policy", zh: "Cookie 政策", fr: "Politique de cookies", de: "Cookie-Richtlinie" } },
+  { href: "/terms", label: { en: "Terms of Service", zh: "服务条款", fr: "Conditions d'utilisation", de: "Nutzungsbedingungen" } },
+  { href: "/contact", label: { en: "Contact & Copyright", zh: "联系与版权说明", fr: "Contact et droits d'auteur", de: "Kontakt & Urheberrecht" } },
 ];
 
 export function Footer() {

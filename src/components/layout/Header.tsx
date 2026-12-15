@@ -22,47 +22,52 @@ interface NavTool {
 const DIRECT_NAV_TOOLS: NavTool[] = [
   {
     href: "/",
-    label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", fr: "MP3 en MIDI" },
+    label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", fr: "MP3 en MIDI", de: "MP3 zu MIDI" },
     desc: {
       en: "Convert MP3 to .mid locally",
       zh: "浏览器本地 MP3 转 .mid",
       fr: "Convertir MP3 en .mid en local",
+      de: "MP3 lokal in .mid umwandeln",
     },
   },
   {
     href: "/midi-to-mp3",
-    label: { en: "MIDI to MP3", zh: "MIDI 转 MP3", fr: "MIDI en MP3" },
+    label: { en: "MIDI to MP3", zh: "MIDI 转 MP3", fr: "MIDI en MP3", de: "MIDI zu MP3" },
     desc: {
       en: "Synthesize .mid to MP3/WAV",
       zh: "本地合成 MP3 与无损 WAV",
       fr: "Synthétiser .mid en MP3/WAV",
+      de: ".mid lokal in MP3/WAV rendern",
     },
   },
   {
     href: "/midi-to-sheet-music",
-    label: { en: "Sheet Music", zh: "五线谱", fr: "Partitions" },
+    label: { en: "Sheet Music", zh: "五线谱", fr: "Partitions", de: "Noten" },
     desc: {
       en: "Grand staff & MusicXML",
       zh: "大谱表预览、打印与 MusicXML",
       fr: "Partition piano, PDF et MusicXML",
+      de: "Klaviernoten, PDF & MusicXML",
     },
   },
   {
     href: "/bpm-finder",
-    label: { en: "BPM Finder", zh: "BPM 测速", fr: "BPM" },
+    label: { en: "BPM Finder", zh: "BPM 测速", fr: "BPM", de: "BPM" },
     desc: {
       en: "Estimate song tempo",
       zh: "本地测算歌曲速度与节拍",
       fr: "Mesurer le tempo et métronome",
+      de: "Song-Tempo & Metronom messen",
     },
   },
   {
     href: "/chord-detector",
-    label: { en: "Chord Detector", zh: "和弦检测", fr: "Accords" },
+    label: { en: "Chord Detector", zh: "和弦检测", fr: "Accords", de: "Akkorde" },
     desc: {
       en: "Detect chord timeline",
       zh: "实时扒和弦、钢琴键位与导出",
       fr: "Grille d'accords, piano et export .mid",
+      de: "Akkorde erkennen, Klavier & .mid",
     },
   },
 ];
@@ -70,47 +75,52 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
 const MORE_TOOLS: NavTool[] = [
   {
     href: "/wav-to-midi",
-    label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", fr: "WAV en MIDI" },
+    label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", fr: "WAV en MIDI", de: "WAV zu MIDI" },
     desc: {
       en: "Uncompressed WAV to .mid",
       zh: "无损 WAV 录音转 MIDI 音符",
       fr: "WAV sans perte vers .mid",
+      de: "Verlustfreies WAV in .mid",
     },
   },
   {
     href: "/audio-to-midi",
-    label: { en: "Audio to MIDI", zh: "音频转 MIDI", fr: "Audio en MIDI" },
+    label: { en: "Audio to MIDI", zh: "音频转 MIDI", fr: "Audio en MIDI", de: "Audio zu MIDI" },
     desc: {
       en: "Transcribe supported audio",
       zh: "支持多种音频格式本地转码",
       fr: "Transcrire MP3, WAV, M4A, FLAC",
+      de: "MP3, WAV, M4A & FLAC zu MIDI",
     },
   },
   {
     href: "/key-finder",
-    label: { en: "Key Finder", zh: "调性检测", fr: "Tonalité" },
+    label: { en: "Key Finder", zh: "调性检测", fr: "Tonalité", de: "Tonart-Finder" },
     desc: {
       en: "Musical key, scale & Camelot",
       zh: "检测大小调、音阶与 Camelot 码",
       fr: "Tonalité, gamme et roue Camelot",
+      de: "Tonart, Tonleiter & Camelot",
     },
   },
   {
     href: "/midi-player",
-    label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI" },
+    label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI", de: "MIDI Player" },
     desc: {
       en: "Play .mid + Piano Roll",
       zh: "在线试听 .mid 与钢琴卷帘预览",
       fr: "Lire .mid et voir le Piano Roll",
+      de: ".mid abspielen & Piano Roll",
     },
   },
   {
     href: "/mp3-tag-editor",
-    label: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器", fr: "Tags MP3" },
+    label: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器", fr: "Tags MP3", de: "MP3 Tag Editor" },
     desc: {
       en: "Edit ID3v2 tags & cover art",
       zh: "无损修改歌名、歌手与专辑封面",
       fr: "Éditer tags ID3v2 et pochette",
+      de: "ID3v2-Tags & Cover bearbeiten",
     },
   },
 ];
