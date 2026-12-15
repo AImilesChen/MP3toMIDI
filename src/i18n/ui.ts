@@ -2043,7 +2043,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       kicker: "05 / FERRAMENTAS DE ÁUDIO GRÁTIS",
       heading: "Ferramentas grátis de áudio e MIDI no navegador",
       subtitle:
-        "Todas as ferramentas são 100% grátis, sem cadastro e executam localmente no seu dispositivo.",
+        "Todas as ferramentas são 100% grátis, sem cadastro e funcionam localmente no seu dispositivo.",
     },
     faq: {
       kicker: "06 / PERGUNTAS FREQUENTES",
@@ -2058,7 +2058,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       footnote: "100% local no navegador · Sem cadastro · Arquivo .mid padrão",
     },
     workbench: {
-      uploadAudio: "Enviar áudio",
+      uploadAudio: "Carregar áudio",
       recordMic: "Gravar microfone",
       recordPrompt: "Cantarole uma melodia ou toque um instrumento",
       recordingPrefix: "Gravando",
@@ -2209,7 +2209,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         "Renderizado localmente com sintetizador de piano leve. Para timbres orquestrais ou mixagem multipista, abra o .mid na sua DAW.",
     },
     midiToSheet: {
-      statusReady: "MOTOR LOCAL DE PARTITURA (CLAVES SOL E FÁ) · PRONTO",
+      statusReady: "MOTOR LOCAL DE PARTITURA (CLAVES DE SOL E FÁ) · PRONTO",
       loadAnother: "Carregar outro MIDI",
       dropTitle: "Solte seu arquivo .mid / .midi para visualizar a partitura de piano",
       dropSub: "Claves de Sol e Fá · Impressão em PDF · Exportação MusicXML para MuseScore",
@@ -2232,9 +2232,9 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       coverHeading: "Capa do álbum (APIC)",
       noCover: "Sem capa",
       coverHint:
-        "Insira uma capa quadrada JPG ou PNG (500×500 a 1000×1000 recomendado) no cabeçalho MP3 sem perda de áudio.",
+        "Insira uma capa quadrada JPG ou PNG (recomendado: 500×500 a 1000×1000 px) no cabeçalho MP3 sem perda de áudio.",
       changeCover: "Trocar capa",
-      uploadCover: "Enviar capa",
+      uploadCover: "Carregar capa",
       removeCover: "Remover",
       metadataHeading: "Editar metadados ID3v2.3",
       resetBtn: "Restaurar",

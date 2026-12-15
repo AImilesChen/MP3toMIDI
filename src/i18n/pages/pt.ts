@@ -8,17 +8,17 @@ export const PT_PAGES: LocalePagesDictionary = {
       "Converta áudios MP3 e WAV em arquivos MIDI (.mid) padrão grátis direto no navegador. Com corte de trecho, gravação por microfone, Piano Roll e zero envios ao servidor.",
     h1: "Conversor Grátis de MP3 para MIDI Online",
     subtitle:
-      "Envie um MP3 ou WAV, grave pelo microfone, corte o trecho desejado, visualize as notas no Piano Roll e baixe um arquivo .mid padrão.",
+      "Carregue um MP3 ou WAV, grave pelo microfone, corte o trecho desejado, visualize as notas no Piano Roll e baixe um arquivo .mid padrão.",
     howKicker: "01 / COMO FUNCIONA",
     howHeading: "Converta MP3 para MIDI no navegador em 3 passos",
     steps: [
       {
-        title: "Envie um áudio ou grave pelo microfone",
+        title: "Carregue um áudio ou grave pelo microfone",
         desc: "Arraste arquivos MP3, WAV, M4A, FLAC ou OGG, ou cantarole diretamente no microfone. Nada é enviado para servidores.",
       },
       {
         title: "Corte o trecho e escolha a precisão",
-        desc: "Use o cortador de onda para isolar de 15 a 120 segundos de melodia limpa e escolha entre Limpo, Equilibrado ou Detalhado.",
+        desc: "Use o recorte de áudio para isolar de 15 a 120 segundos de melodia limpa e escolha entre Limpo, Equilibrado ou Detalhado.",
       },
       {
         title: "Ouça no Piano Roll e baixe o .mid",
@@ -88,7 +88,7 @@ export const PT_PAGES: LocalePagesDictionary = {
         },
         {
           title: "Selecione o trecho melódico ideal",
-          desc: "Isole de 15 a 120 segundos limpos com o cortador de onda para acelerar a detecção e evitar notas indesejadas.",
+          desc: "Isole de 15 a 120 segundos limpos com o recorte de áudio para acelerar a detecção e evitar notas indesejadas.",
         },
         {
           title: "Confira no Piano Roll e baixe o .mid",
@@ -101,7 +101,7 @@ export const PT_PAGES: LocalePagesDictionary = {
         columns: ["Critério", "WAV (PCM sem compressão)", "MP3 (compressão com perda)"],
         rows: [
           ["Ataque e harmônicos", "Preserva transientes e harmônicos originais intactos", "Bitrates baixos suavizam agudos e ataques"],
-          ["Tamanho por minuto", "~10 MB (44,1 kHz 16-bit)", "~1 a 1,5 MB (128–192 kbps)"],
+          ["Tamanho por minuto", "~10 MB (44,1 kHz, 16 bits)", "~1 a 1,5 MB (128–192 kbps)"],
           ["Processamento local", "100% no navegador, sem espera de upload", "100% no navegador, sem espera de upload"],
           ["Melhor uso", "Stems de DAW, gravações de estúdio, transcrição precisa", "Trechos de músicas comuns, gravações de celular"],
         ],
@@ -136,12 +136,12 @@ export const PT_PAGES: LocalePagesDictionary = {
       stepsHeading: "Transcreva qualquer áudio compatível para MIDI em 3 passos",
       steps: [
         {
-          title: "Envie o áudio ou grave no microfone",
+          title: "Carregue o áudio ou grave no microfone",
           desc: "Use gravações de voz do celular (M4A), arquivos FLAC/WAV sem perda, MP3 ou capture sua ideia ao vivo.",
         },
         {
           title: "Recorte o trecho e ajuste a precisão",
-          desc: "Escolha o melhor trecho no cortador de onda e selecione Limpo, Equilibrado ou Detalhado.",
+          desc: "Escolha o melhor trecho no recorte de áudio e selecione Limpo, Equilibrado ou Detalhado.",
         },
         {
           title: "Exporte o .mid para sua DAW",
@@ -156,7 +156,7 @@ export const PT_PAGES: LocalePagesDictionary = {
           ["MP3 (.mp3)", "Músicas, bases, podcasts", "Suporte nativo em todos os navegadores"],
           ["WAV (.wav)", "Exportações de DAW, gravadores digitais", "Decodificação sem perda em todos os navegadores"],
           ["M4A / AAC", "Gravador do iPhone, notas de voz no celular", "Compatível com Chrome, Edge e Safari"],
-          ["FLAC / OGG", "Bibliotecas lossless, áudios open-source", "Suporte direto nos navegadores modernos"],
+          ["FLAC / OGG", "Bibliotecas sem perda, áudios open-source", "Suporte direto nos navegadores modernos"],
         ],
       },
       faqs: [
@@ -294,7 +294,7 @@ export const PT_PAGES: LocalePagesDictionary = {
       stepsHeading: "Descubra o tom e a escala de uma música em 3 passos",
       steps: [
         {
-          title: "Envie um arquivo MP3 ou WAV",
+          title: "Carregue um arquivo MP3 ou WAV",
           desc: "O navegador extrai localmente a energia das 12 classes de altura (cromagrama) da faixa.",
         },
         {
@@ -419,8 +419,8 @@ export const PT_PAGES: LocalePagesDictionary = {
         columns: ["Formato", "Tamanho aproximado", "Uso recomendado"],
         rows: [
           ["MIDI (.mid)", "~1 a 50 KB", "Edição em DAW, prática no Synthesia, partitura no MuseScore"],
-          ["MP3 (128 kbps)", "~1 MB / min", "Enviar no WhatsApp ou e-mail, ouvir no celular, demos rápidos"],
-          ["WAV (PCM 16-bit)", "~5 MB / min", "Importar sem perda em editores de vídeo ou mixagens"],
+          ["MP3 (128 kbps)", "~1 MB / min", "Enviar no WhatsApp ou e-mail, ouvir no celular, demos rápidas"],
+          ["WAV (PCM 16 bits)", "~5 MB / min", "Importar sem perda em editores de vídeo ou mixagens"],
         ],
       },
       faqs: [
