@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  LOCALE_META,
+  LOCALES,
   localePath,
   stripLocalePrefix,
   type Locale,
@@ -77,30 +79,38 @@ const ALL_NAV_TOOLS = [...DIRECT_NAV_TOOLS, ...MORE_TOOLS];
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const langRef = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname() || "/";
   const locale = useLocale();
   const basePath = stripLocalePrefix(pathname);
 
   const isZh = locale === "zh";
-  const otherLocale: Locale = isZh ? "en" : "zh";
-  const switchHref = localePath(otherLocale, basePath);
   const isMoreActive = MORE_TOOLS.some((t) => t.href === basePath);
 
   useEffect(() => {
     setMoreOpen(false);
+    setLangOpen(false);
     setMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!moreOpen) return;
+    if (!moreOpen && !langOpen) return;
     const onPointerDown = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (moreOpen && dropdownRef.current && !dropdownRef.current.contains(target)) {
         setMoreOpen(false);
+      }
+      if (langOpen && langRef.current && !langRef.current.contains(target)) {
+        setLangOpen(false);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMoreOpen(false);
+      if (e.key === "Escape") {
+        setMoreOpen(false);
+        setLangOpen(false);
+      }
     };
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -108,7 +118,7 @@ export function Header() {
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [moreOpen]);
+  }, [moreOpen, langOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-hairline bg-paper/92 backdrop-blur-md">
@@ -140,13 +150,6 @@ export function Header() {
         </Link>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <Link
-            href={switchHref}
-            className="inline-flex h-10 items-center rounded-lg border border-hairline bg-surface px-2.5 font-mono text-xs font-semibold text-ink hover:border-ink"
-            aria-label={isZh ? "Switch to English" : "切换到简体中文"}
-          >
-            {isZh ? "EN" : "中文"}
-          </Link>
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
@@ -255,18 +258,80 @@ export function Header() {
             ) : null}
           </div>
 
-          <Link
-            href={switchHref}
-            title={isZh ? "Switch to English" : "切换到简体中文"}
-            className="ml-1 inline-flex min-h-9 items-center gap-1 rounded-lg border border-hairline bg-surface px-2.5 font-mono text-xs font-semibold text-ink-secondary transition-colors hover:border-ink hover:text-ink"
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="2" y1="12" x2="22" y2="12" />
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-            <span>{isZh ? "EN" : "中文"}</span>
-          </Link>
+          {/* Language Dropdown Selector */}
+          <div className="relative ml-1" ref={langRef}>
+            <button
+              type="button"
+              onClick={() => {
+                setLangOpen((prev) => !prev);
+                setMoreOpen(false);
+              }}
+              aria-expanded={langOpen}
+              aria-haspopup="true"
+              aria-label={isZh ? "选择语言" : "Select language"}
+              className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 font-mono text-xs font-semibold transition-colors ${
+                langOpen
+                  ? "border-accent bg-accent-tint text-accent-hover"
+                  : "border-hairline bg-surface text-ink-secondary hover:border-ink hover:text-ink"
+              }`}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span>{LOCALE_META[locale].shortLabel}</span>
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className={`transition-transform duration-150 ${langOpen ? "rotate-180" : ""}`}
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            {langOpen ? (
+              <div
+                role="menu"
+                aria-label={isZh ? "语言列表" : "Available languages"}
+                className="absolute right-0 top-[calc(100%+8px)] z-50 w-[168px] rounded-[12px] border border-hairline bg-surface p-1.5 shadow-[0_20px_48px_-16px_rgba(20,19,18,0.22)]"
+              >
+                <ul className="space-y-0.5">
+                  {LOCALES.map((loc) => {
+                    const active = loc === locale;
+                    return (
+                      <li key={loc}>
+                        <Link
+                          href={localePath(loc, basePath)}
+                          role="menuitem"
+                          onClick={() => setLangOpen(false)}
+                          className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors ${
+                            active
+                              ? "bg-accent-tint font-semibold text-accent-hover"
+                              : "text-ink hover:bg-subtle"
+                          }`}
+                        >
+                          <span>{LOCALE_META[loc].label}</span>
+                          {active ? (
+                            <span className="font-mono text-xs" aria-hidden="true">
+                              ✓
+                            </span>
+                          ) : null}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ) : null}
+          </div>
         </nav>
       </div>
 
@@ -297,6 +362,31 @@ export function Header() {
                 </Link>
               );
             })}
+          </div>
+
+          <div className="mb-3 border-t border-hairline pt-3">
+            <span className="mb-2 block px-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              {isZh ? "切换语言" : "Language"}
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {LOCALES.map((loc) => {
+                const active = loc === locale;
+                return (
+                  <Link
+                    key={loc}
+                    href={localePath(loc, basePath)}
+                    onClick={() => setMenuOpen(false)}
+                    className={`inline-flex min-h-9 items-center rounded-lg border px-3 text-xs font-semibold ${
+                      active
+                        ? "border-accent-border bg-accent-tint text-accent-hover"
+                        : "border-hairline bg-surface text-ink hover:bg-subtle"
+                    }`}
+                  >
+                    {LOCALE_META[loc].label}
+                  </Link>
+                );
+              })}
+            </div>
           </div>
 
           <div className="flex flex-col gap-1 border-t border-hairline pt-3">
