@@ -3301,7 +3301,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       scaleNotesHint:
         "Nốt màu cam là chủ âm. Dùng 7 nốt này để chạy solo, viết giai điệu hoặc đi bass.",
       compatibleKeysHeading: "Các tông hòa hợp để mix nhạc (Camelot)",
-      chromagramHeading: "Phân bố năng lượng 12 nốt (Biểu đồ sắc độ)",
+      chromagramHeading: "Phân bố năng lượng 12 cao độ (Chromagram)",
       confidence: {
         high: "Ước tính cục bộ · Tín hiệu rõ",
         medium: "Ước tính cục bộ · Tín hiệu vừa",
@@ -3330,7 +3330,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       specRefPitch: "Cao độ chuẩn",
       specPreciseTempo: "Nhịp chính xác",
       specHalfDouble: "Nhịp nửa / gấp đôi",
-      metronomeCheck: "Kiểm tra máy đếm nhịp",
+      metronomeCheck: "Bật máy đếm nhịp",
       stopMetronome: "Dừng máy đếm nhịp",
       playClickPrefix: "Phát nhịp",
       playClickSuffix: "BPM",

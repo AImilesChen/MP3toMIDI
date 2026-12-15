@@ -286,7 +286,7 @@ export const VI_PAGES: LocalePagesDictionary = {
     "key-finder": {
       metaTitle: "Tìm tông nhạc miễn phí trực tuyến — giọng trưởng/thứ, âm giai & mã Camelot",
       metaDescription:
-        "Xác định tông nhạc (trưởng/thứ), giọng song song, mã Camelot cho DJ, 7 nốt âm giai và biểu đồ sắc độ 12 nốt từ MP3 hoặc WAV miễn phí trên trình duyệt.",
+        "Xác định tông nhạc (trưởng/thứ), giọng song song, mã Camelot cho DJ, 7 nốt âm giai và biểu đồ 12 cao độ (Chromagram) từ MP3 hoặc WAV miễn phí trên trình duyệt.",
       h1: "Công cụ tìm tông nhạc (Key) miễn phí trực tuyến",
       subtitle:
         "Phát hiện tông nhạc, giọng song song trưởng/thứ, mã Camelot cho DJ, 7 nốt âm giai và biểu đồ 12 nốt cục bộ trên trình duyệt.",
@@ -295,7 +295,7 @@ export const VI_PAGES: LocalePagesDictionary = {
       steps: [
         {
           title: "Chọn tệp MP3 hoặc WAV",
-          desc: "Trình duyệt trích xuất cục bộ phân bố năng lượng của 12 bán cung (biểu đồ sắc độ).",
+          desc: "Trình duyệt trích xuất cục bộ phân bố năng lượng của 12 bán cung (Chromagram).",
         },
         {
           title: "Xem tông chính, giọng song song và mã Camelot",
@@ -636,7 +636,7 @@ export const VI_PAGES: LocalePagesDictionary = {
       sections: [
         {
           heading: "Thông báo không lưu trữ tệp",
-          body: "MP3toMIDI.cc chỉ cung cấp công cụ âm thanh và MIDI chạy cục bộ trên trình duyệt, không lưu trữ, lưu ký hay phân phối tệp của người dùng hoặc nội dung bản quyền từ các nền tảng phát nhạc trực tuyến.",
+          body: "MP3toMIDI.cc chỉ cung cấp công cụ âm thanh và MIDI chạy cục bộ trên trình duyệt, không lưu trữ, sao lưu hay phân phối tệp của người dùng hoặc nội dung bản quyền từ các nền tảng phát nhạc trực tuyến.",
         },
       ],
       contactPrompt: "Email liên hệ chính thức:",

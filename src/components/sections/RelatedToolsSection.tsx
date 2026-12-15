@@ -127,7 +127,7 @@ const ALL_TOOLS: ToolItem[] = [
       ru: "Определяйте тональность, гамму, код Camelot и 12-нотную хромаграмму локально.",
       it: "Rileva tonalità, scala, codice Camelot e cromagramma a 12 note localmente.",
       id: "Deteksi kunci nada, tangga nada, kode Camelot, dan kromagram 12 nada lokal.",
-      vi: "Tìm tông nhạc, âm giai, mã Camelot và biểu đồ sắc độ 12 nốt cục bộ.",
+      vi: "Tìm tông nhạc, âm giai, mã Camelot và biểu đồ 12 cao độ cục bộ.",
     },
     cta: { en: "Open Key Finder →", zh: "打开调性检测 →", fr: "Ouvrir Tonalité →", de: "Tonart-Finder öffnen →", es: "Abrir Tonalidad →", ja: "キー判定を開く →", ko: "키 찾기 열기 →", pt: "Abrir Detector de Tom →", ru: "Открыть Тональность →", it: "Apri Tonalità →", id: "Buka Kunci Nada →", vi: "Mở Tìm tông nhạc →" },
   },
