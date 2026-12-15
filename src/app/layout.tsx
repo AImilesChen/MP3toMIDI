@@ -9,8 +9,9 @@ import { Footer } from "@/components/layout/Footer";
 import { Analytics } from "@/components/Analytics";
 import { CookieConsent } from "@/components/CookieConsent";
 import { StructuredData } from "@/components/StructuredData";
-import { HtmlLangSync } from "@/i18n/LocaleContext";
+import { HtmlLangSync, UiCopyProvider } from "@/i18n/LocaleContext";
 import { getAlternates } from "@/i18n/config";
+import { getUiCopy } from "@/i18n/ui";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -82,7 +83,9 @@ export default function RootLayout({
         <HtmlLangSync />
         <StructuredData />
         <Header />
-        <main className="flex-1">{children}</main>
+        <UiCopyProvider ui={getUiCopy("en")}>
+          <main className="flex-1">{children}</main>
+        </UiCopyProvider>
         <Footer />
         <CookieConsent />
         <Analytics />

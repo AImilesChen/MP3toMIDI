@@ -20,9 +20,8 @@ import {
 } from "@/lib/midi-to-sheet";
 import { createMidiPlaybackController, type MidiPlaybackController } from "@/lib/midi-player";
 import { trackEvent } from "@/lib/analytics";
-import { useLocale } from "@/i18n/LocaleContext";
+import { useLocale, useUiCopy } from "@/i18n/LocaleContext";
 import type { Locale } from "@/i18n/config";
-import { getUiCopy } from "@/i18n/ui";
 import { SheetMusicView } from "./SheetMusicView";
 import { WaveformTrimmer } from "./WaveformTrimmer";
 
@@ -150,7 +149,7 @@ const EXTRA_LABELS: Record<
 
 export function Mp3ToSheetWorkbench() {
   const locale = useLocale();
-  const fullUi = getUiCopy(locale);
+  const fullUi = useUiCopy();
   const wbUi = fullUi.workbench;
   const sheetUi = fullUi.midiToSheet;
   const extra = EXTRA_LABELS[locale];

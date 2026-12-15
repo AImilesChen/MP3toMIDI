@@ -58,7 +58,7 @@ export function Analytics() {
           id="ahrefs-analytics"
           src="https://analytics.ahrefs.com/analytics.js"
           data-key={AHREFS_KEY}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
       ) : null}
 
@@ -67,7 +67,7 @@ export function Analytics() {
           id="cf-web-analytics"
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
       ) : null}
 
@@ -77,7 +77,7 @@ export function Analytics() {
           defer
           data-domain={PLAUSIBLE_DOMAIN}
           src={PLAUSIBLE_SCRIPT_URL}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
       ) : null}
 
@@ -87,7 +87,7 @@ export function Analytics() {
           <Script
             id="ga4-loader"
             src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-            strategy="afterInteractive"
+            strategy="lazyOnload"
           />
           <Script id="ga4-init" strategy="afterInteractive">
             {`window.dataLayer = window.dataLayer || [];

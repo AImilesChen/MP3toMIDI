@@ -11,7 +11,7 @@ import {
   type Locale,
 } from "@/i18n/config";
 import { useLocale } from "@/i18n/LocaleContext";
-import { getUiCopy } from "@/i18n/ui";
+import { getChromeUiCopy } from "@/i18n/chrome-ui";
 
 interface NavTool {
   href: string;
@@ -329,7 +329,7 @@ export function Header() {
   const langRef = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname() || "/";
   const locale = useLocale();
-  const ui = getUiCopy(locale).header;
+  const ui = getChromeUiCopy(locale).header;
   const basePath = stripLocalePrefix(pathname);
 
   const isMoreActive = MORE_TOOLS.some((t) => t.href === basePath);

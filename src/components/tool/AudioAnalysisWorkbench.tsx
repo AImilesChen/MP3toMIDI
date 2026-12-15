@@ -22,8 +22,7 @@ import {
   type KeyResult,
 } from "@/lib/audio-analysis";
 import { trackEvent } from "@/lib/analytics";
-import { useLocale } from "@/i18n/LocaleContext";
-import { getUiCopy } from "@/i18n/ui";
+import { useLocale, useUiCopy } from "@/i18n/LocaleContext";
 import { ChordKeyboardDiagram } from "./ChordKeyboardDiagram";
 
 export type AnalysisMode = "bpm" | "key" | "chord";
@@ -91,7 +90,7 @@ function ConfidenceBadge({
 
 export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
   const locale = useLocale();
-  const ui = getUiCopy(locale).analysis;
+  const ui = useUiCopy().analysis;
   const cfg = ui.modes[mode];
   const [dragActive, setDragActive] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);

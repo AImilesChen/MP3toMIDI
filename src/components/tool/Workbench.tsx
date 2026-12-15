@@ -14,8 +14,7 @@ import {
 } from "@/lib/audio-to-midi";
 import { createMidiPlaybackController, type MidiPlaybackController } from "@/lib/midi-player";
 import { trackEvent } from "@/lib/analytics";
-import { useLocale } from "@/i18n/LocaleContext";
-import { getUiCopy } from "@/i18n/ui";
+import { useUiCopy } from "@/i18n/LocaleContext";
 import { PianoRoll } from "./PianoRoll";
 import { WaveformTrimmer } from "./WaveformTrimmer";
 
@@ -36,8 +35,7 @@ export function Workbench({
   acceptAttr = ".mp3,.wav,.m4a,.ogg,.flac,.webm,audio/*",
   ctaLabel,
 }: WorkbenchProps) {
-  const locale = useLocale();
-  const ui = getUiCopy(locale).workbench;
+  const ui = useUiCopy().workbench;
   const resolvedCtaLabel = ctaLabel ?? ui.chooseAudioFile;
   const [inputMode, setInputMode] = useState<"upload" | "record">("upload");
   const [dragActive, setDragActive] = useState(false);

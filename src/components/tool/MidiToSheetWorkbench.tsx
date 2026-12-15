@@ -15,14 +15,13 @@ import {
 } from "@/lib/midi-to-sheet";
 import { createMidiPlaybackController, type MidiPlaybackController } from "@/lib/midi-player";
 import { trackEvent } from "@/lib/analytics";
-import { useLocale } from "@/i18n/LocaleContext";
-import { getUiCopy } from "@/i18n/ui";
+import { useUiCopy } from "@/i18n/LocaleContext";
 import { SheetMusicView } from "./SheetMusicView";
 
 const SPEED_OPTIONS = [0.5, 0.75, 1, 1.25] as const;
 
 export function MidiToSheetWorkbench() {
-  const ui = getUiCopy(useLocale()).midiToSheet;
+  const ui = useUiCopy().midiToSheet;
   const [dragActive, setDragActive] = useState(false);
   const [midiData, setMidiData] = useState<ConversionResult | null>(null);
   const [scoreTitle, setScoreTitle] = useState("");

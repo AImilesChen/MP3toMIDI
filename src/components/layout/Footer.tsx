@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { LOCALE_META, LOCALES, localePath, type Locale } from "@/i18n/config";
 import { useLocale } from "@/i18n/LocaleContext";
-import { getUiCopy } from "@/i18n/ui";
+import { getChromeUiCopy } from "@/i18n/chrome-ui";
 
 const TOOL_LINKS: Array<{ href: string; label: Record<Locale, string> }> = [
   { href: "/", label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", "zh-TW": "MP3 轉 MIDI", fr: "MP3 en MIDI", de: "MP3 zu MIDI", es: "MP3 a MIDI", ja: "MP3→MIDI 変換", ko: "MP3→MIDI 변환", pt: "MP3 para MIDI", ru: "MP3 в MIDI", it: "MP3 in MIDI", id: "MP3 ke MIDI", vi: "MP3 sang MIDI", th: "MP3 เป็น MIDI", tr: "MP3'ten MIDI'ye" } },
@@ -32,7 +32,7 @@ const LEGAL_LINKS: Array<{ href: string; label: Record<Locale, string> }> = [
 
 export function Footer() {
   const locale = useLocale();
-  const ui = getUiCopy(locale).footer;
+  const ui = getChromeUiCopy(locale).footer;
 
   return (
     <footer className="border-t border-hairline bg-subtle py-12 text-sm text-ink-secondary">

@@ -15,9 +15,8 @@ import {
 } from "@/lib/audio-to-midi";
 import { createMidiPlaybackController, type MidiPlaybackController } from "@/lib/midi-player";
 import { trackEvent } from "@/lib/analytics";
-import { useLocale } from "@/i18n/LocaleContext";
+import { useLocale, useUiCopy } from "@/i18n/LocaleContext";
 import type { Locale } from "@/i18n/config";
-import { getUiCopy } from "@/i18n/ui";
 import { PianoRoll } from "./PianoRoll";
 import { WaveformTrimmer } from "./WaveformTrimmer";
 
@@ -232,7 +231,7 @@ const PIANO_LABELS: Record<
 
 export function PianoToMidiWorkbench() {
   const locale = useLocale();
-  const ui = getUiCopy(locale);
+  const ui = useUiCopy();
   const wbUi = ui.workbench;
   const pianoUi = PIANO_LABELS[locale];
 

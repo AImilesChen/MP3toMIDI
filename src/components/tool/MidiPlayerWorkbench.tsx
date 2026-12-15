@@ -9,12 +9,11 @@ import {
 } from "@/lib/audio-to-midi";
 import { createMidiPlaybackController, type MidiPlaybackController } from "@/lib/midi-player";
 import { trackEvent } from "@/lib/analytics";
-import { useLocale } from "@/i18n/LocaleContext";
-import { getUiCopy } from "@/i18n/ui";
+import { useUiCopy } from "@/i18n/LocaleContext";
 import { PianoRoll } from "./PianoRoll";
 
 export function MidiPlayerWorkbench() {
-  const ui = getUiCopy(useLocale()).midiPlayer;
+  const ui = useUiCopy().midiPlayer;
   const [dragActive, setDragActive] = useState(false);
   const [result, setResult] = useState<ConversionResult | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);

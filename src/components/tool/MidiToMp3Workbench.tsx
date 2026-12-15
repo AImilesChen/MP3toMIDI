@@ -9,12 +9,11 @@ import {
 } from "@/lib/audio-to-midi";
 import { renderMidiToAudio, type RenderedAudioResult } from "@/lib/midi-to-audio";
 import { trackEvent } from "@/lib/analytics";
-import { useLocale } from "@/i18n/LocaleContext";
-import { getUiCopy } from "@/i18n/ui";
+import { useUiCopy } from "@/i18n/LocaleContext";
 import { PianoRoll } from "./PianoRoll";
 
 export function MidiToMp3Workbench() {
-  const ui = getUiCopy(useLocale()).midiToMp3;
+  const ui = useUiCopy().midiToMp3;
   const [dragActive, setDragActive] = useState(false);
   const [midiData, setMidiData] = useState<ConversionResult | null>(null);
   const [rendered, setRendered] = useState<RenderedAudioResult | null>(null);

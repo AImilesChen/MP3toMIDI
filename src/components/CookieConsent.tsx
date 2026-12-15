@@ -5,11 +5,11 @@ import Link from "next/link";
 import { CONSENT_STORAGE_KEY } from "./Analytics";
 import { localePath } from "@/i18n/config";
 import { useLocale } from "@/i18n/LocaleContext";
-import { getUiCopy } from "@/i18n/ui";
+import { getChromeUiCopy } from "@/i18n/chrome-ui";
 
 export function CookieConsent() {
   const locale = useLocale();
-  const ui = getUiCopy(locale).cookie;
+  const ui = getChromeUiCopy(locale).cookie;
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {

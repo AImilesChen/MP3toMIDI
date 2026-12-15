@@ -9,8 +9,7 @@ import {
   type SheetClefMode,
   type SheetNoteLabelMode,
 } from "@/lib/midi-to-sheet";
-import { useLocale } from "@/i18n/LocaleContext";
-import { getUiCopy } from "@/i18n/ui";
+import { useUiCopy } from "@/i18n/LocaleContext";
 
 interface SheetMusicViewProps {
   notes: DetectedNote[];
@@ -72,7 +71,7 @@ export function SheetMusicView({
   onSeekToSec,
   svgRef,
 }: SheetMusicViewProps) {
-  const ui = getUiCopy(useLocale()).midiToSheet;
+  const ui = useUiCopy().midiToSheet;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const lastAutoScrolledSysRef = useRef<number>(-1);
 

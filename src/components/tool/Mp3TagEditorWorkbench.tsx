@@ -10,8 +10,7 @@ import {
   type Mp3Tags,
   type ParsedMp3File,
 } from "@/lib/mp3-tags";
-import { useLocale } from "@/i18n/LocaleContext";
-import { getUiCopy } from "@/i18n/ui";
+import { useUiCopy } from "@/i18n/LocaleContext";
 
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -24,7 +23,7 @@ function stripMp3Ext(name: string): string {
 }
 
 export function Mp3TagEditorWorkbench() {
-  const ui = getUiCopy(useLocale()).tagEditor;
+  const ui = useUiCopy().tagEditor;
   const [parsed, setParsed] = useState<ParsedMp3File | null>(null);
   const [fileName, setFileName] = useState<string>("");
   const [outputName, setOutputName] = useState<string>("");
