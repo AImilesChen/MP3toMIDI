@@ -18,6 +18,8 @@ const TRIM_LABEL: Record<Locale, string> = {
   id: "Potong",
   vi: "Cắt đoạn",
   th: "ตัดช่วง",
+  tr: "Kırp",
+  "zh-TW": "裁切",
 };
 
 interface WaveformTrimmerProps {

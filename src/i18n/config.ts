@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-export const LOCALES = ["en", "zh", "fr", "de", "es", "ja", "ko", "pt", "ru", "it", "id", "vi", "th"] as const;
-export const NON_DEFAULT_LOCALES = ["zh", "fr", "de", "es", "ja", "ko", "pt", "ru", "it", "id", "vi", "th"] as const;
+export const LOCALES = ["en", "zh", "zh-TW", "fr", "de", "es", "ja", "ko", "pt", "ru", "it", "id", "vi", "th", "tr"] as const;
+export const NON_DEFAULT_LOCALES = ["zh", "zh-TW", "fr", "de", "es", "ja", "ko", "pt", "ru", "it", "id", "vi", "th", "tr"] as const;
 
 export type Locale = (typeof LOCALES)[number];
 export type NonDefaultLocale = (typeof NON_DEFAULT_LOCALES)[number];
@@ -21,9 +21,15 @@ export const LOCALE_META: Record<
   },
   zh: {
     label: "简体中文",
-    shortLabel: "中文",
+    shortLabel: "简中",
     htmlLang: "zh-CN",
     hreflang: "zh-Hans",
+  },
+  "zh-TW": {
+    label: "繁體中文",
+    shortLabel: "繁體",
+    htmlLang: "zh-TW",
+    hreflang: "zh-Hant",
   },
   fr: {
     label: "Français",
@@ -90,6 +96,12 @@ export const LOCALE_META: Record<
     shortLabel: "ไทย",
     htmlLang: "th",
     hreflang: "th",
+  },
+  tr: {
+    label: "Türkçe",
+    shortLabel: "TR",
+    htmlLang: "tr",
+    hreflang: "tr",
   },
 };
 
