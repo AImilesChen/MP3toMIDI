@@ -4,12 +4,14 @@ import { ZH_PAGES } from "./zh";
 import { FR_PAGES } from "./fr";
 import { DE_PAGES } from "./de";
 import { ES_PAGES } from "./es";
+import { JA_PAGES } from "./ja";
 
 const LOCALE_PAGES: Record<NonDefaultLocale, LocalePagesDictionary> = {
   zh: ZH_PAGES,
   fr: FR_PAGES,
   de: DE_PAGES,
   es: ES_PAGES,
+  ja: JA_PAGES,
 };
 
 export function getLocalePages(locale: NonDefaultLocale): LocalePagesDictionary {
