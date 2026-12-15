@@ -29,7 +29,7 @@ const SUPPORTED_EXTS = new Set(["mp3", "wav", "m4a", "ogg", "flac", "webm", "aac
 const FORMAT_BADGES = ["MP3", "WAV", "M4A", "FLAC", "OGG"];
 const SPEED_OPTIONS = [0.5, 0.75, 1] as const;
 const BREATH_OPTIONS = [
-  { sec: 0, label: "Off" },
+  { sec: 0, label: "" },
   { sec: 0.08, label: "80ms" },
   { sec: 0.14, label: "140ms" },
 ] as const;
@@ -834,7 +834,7 @@ export function VocalToMidiWorkbench() {
                           : "text-studio-muted hover:text-studio-text"
                       }`}
                     >
-                      {opt.label}
+                      {opt.sec === 0 ? ui.analysis.offLabel : opt.label}
                     </button>
                   ))}
                 </div>

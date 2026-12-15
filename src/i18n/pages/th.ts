@@ -666,7 +666,7 @@ export const TH_PAGES: LocalePagesDictionary = {
       steps: [
         {
           title: "เปิดไฟล์ M4A หรือบันทึกเสียงจาก iPhone",
-          desc: "ในแอป Voice Memos กดแชร์ → บันทึกไปยังไฟล์ (หรือ AirDrop) แล้ววางไฟล์ .m4a ที่นี่ได้เลย",
+          desc: "ในแอปเสียงบันทึก (Voice Memos) กดแชร์ → บันทึกไปยังไฟล์ (หรือ AirDrop) แล้ววางไฟล์ .m4a ที่นี่ได้เลย",
         },
         {
           title: "ตัดเสียงรบกวนหัว-ท้ายและเลือกความละเอียด",

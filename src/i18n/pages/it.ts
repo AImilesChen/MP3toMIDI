@@ -603,7 +603,7 @@ export const IT_PAGES: LocalePagesDictionary = {
     "vocal-to-midi": {
       metaTitle: "Convertitore gratuito Voce e Canticchio in MIDI — Monofonico",
       metaDescription:
-        "Trasforma canto, melodie canticchiate, acapella o memo vocali M4A in MIDI monofonico pulito nel browser. Filtro respiri, estensione vocale e trasposizione ±12.",
+        "Trasforma canto, melodie canticchiate, a cappella o memo vocali M4A in MIDI monofonico pulito nel browser. Filtro respiri, estensione vocale e trasposizione ±12.",
       h1: "Convertitore gratuito Voce e Canticchio in MIDI",
       subtitle:
         "Canta o canticchia al microfono — oppure carica un memo vocale M4A — per ottenere una melodia .mid monofonica pulita con filtro respiri, estensione vocale e trasposizione ±12.",

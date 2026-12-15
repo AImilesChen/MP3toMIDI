@@ -525,7 +525,7 @@ export const DE_PAGES: LocalePagesDictionary = {
           ["Solo-Klavier / E-Piano", "Ausgewogen + Beide Hände", "Trennt rechte und linke Hand automatisch am mittleren C (C4)"],
           ["Gesang, Flöte, Violine", "Sauber + nur Violinschlüssel", "Filtert tiefe Störgeräusche für eine klare Melodielinie"],
           ["Bass / Cello / linke Hand", "Sauber + nur Bassschlüssel", "Fokussiert auf tiefe Lagen ohne unnötige Hilfslinien"],
-          ["Vollständiger Band-Mix", "15–60 s zuscheiden + Sauber", "Ruhige Refrains oder isolierte Stems liefern die saubersten Noten"],
+          ["Vollständiger Band-Mix", "15–60 s zuschneiden + Sauber", "Ruhige Refrains oder isolierte Stems liefern die saubersten Noten"],
         ],
       },
       faqs: [
