@@ -651,6 +651,59 @@ export const ZH_TW_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "m4a-to-midi": {
+      metaTitle: "免費線上 M4A 轉 MIDI 轉檔工具 — iPhone 語音備忘錄直轉 .mid",
+      metaDescription:
+        "免先轉 MP3，直接在瀏覽器本機將 M4A (AAC) 與 iPhone 語音備忘錄轉為標準 MIDI (.mid) 音符。100% 免費、免註冊、內建波形裁切與鋼琴捲簾試聽。",
+      h1: "免費線上 M4A 轉 MIDI 轉檔工具",
+      subtitle:
+        "直接將 iPhone 語音備忘錄與 M4A (AAC) 錄音在瀏覽器本機轉為可編輯的 .mid 音符，支援裁切雜音、鋼琴捲簾試聽，零伺服器上傳。",
+      ctaLabel: "選擇 M4A / 語音備忘錄",
+      stepsKicker: "01 / 語音備忘錄轉 MIDI",
+      stepsHeading: "3 步驟將 M4A 與 iPhone 語音備忘錄轉為 MIDI",
+      steps: [
+        {
+          title: "拖曳 M4A 檔案或 iPhone 語音備忘錄",
+          desc: "在 iPhone「語音備忘錄」點分享 → 儲存到「檔案」或 AirDrop 後直接開啟，無需先轉 MP3。",
+        },
+        {
+          title: "裁切前後雜音並選擇精細度",
+          desc: "用波形條裁掉開頭拿手機的聲響與空白，挑選簡潔、均衡或精細模式。",
+        },
+        {
+          title: "鋼琴捲簾試聽並下載標準 .mid",
+          desc: "聽音核對後一鍵下載 .mid，直接匯入 GarageBand、Logic Pro 或 FL Studio。",
+        },
+      ],
+      table: {
+        kicker: "02 / M4A vs MP3 vs WAV",
+        heading: "為什麼直接 M4A 轉 MIDI 比先轉成 MP3 更乾淨？",
+        columns: ["音訊格式", "常見來源", "轉 MIDI 說明"],
+        rows: [
+          ["M4A / AAC (.m4a)", "iPhone 語音備忘錄、手機錄音、Apple 音訊", "瀏覽器原生直解，避免二次有損壓縮，音符更乾淨"],
+          ["MP3 (.mp3)", "流行歌曲、伴奏、Demo", "相容性廣，但同位元率下壓縮效率略低於 AAC"],
+          ["WAV (.wav)", "錄音室無損分軌（Stem）", "無壓縮 PCM，複雜鋼琴複音辨識準度最高"],
+        ],
+      },
+      faqs: [
+        {
+          question: "如何把 iPhone「語音備忘錄」的 .m4a 檔案轉成 MIDI？",
+          lead: "在語音備忘錄點「分享 → 儲存到檔案」或 AirDrop 到電腦，再直接拖進本頁即可。",
+          body: "裁切前後雜音後就能在瀏覽器本機一鍵產出標準 .mid 檔。",
+        },
+        {
+          question: "需要先將 M4A 轉成 MP3 或 WAV 再轉 MIDI 嗎？",
+          lead: "完全不需要，瀏覽器會原生直接解碼 M4A (AAC) 音訊。",
+          body: "省去中間轉 MP3 的步驟不只更快，也能避免二次壓縮造成音質劣化。",
+        },
+        {
+          question: "匯出的 .mid 可以直接匯入 Mac / iPad 的 GarageBand 或 Logic Pro 嗎？",
+          lead: "可以，匯出的是標準 SMF (.mid) 檔案，所有主流 DAW 皆完整支援。",
+          body: "拖進 GarageBand、Logic Pro、FL Studio 或 Ableton Live 即可自由替換樂器音色。",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "免費線上 MP3 標籤編輯器 — 無損修改 ID3v2 資訊與專輯封面",
       metaDescription:

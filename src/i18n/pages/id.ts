@@ -653,6 +653,59 @@ export const ID_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "m4a-to-midi": {
+      metaTitle: "Konverter M4A ke MIDI Gratis Online — Memo Suara iPhone ke .mid",
+      metaDescription:
+        "Ubah file M4A (AAC) dan memo suara iPhone langsung menjadi not MIDI (.mid) di browser. 100% gratis, tanpa daftar, tanpa perlu ubah ke MP3 dulu.",
+      h1: "Konverter M4A ke MIDI Gratis Online",
+      subtitle:
+        "Ubah memo suara iPhone dan rekaman M4A (AAC) langsung jadi not .mid yang bisa diedit di browser — dengan pemotong gelombang dan Piano Roll.",
+      ctaLabel: "Pilih M4A / Memo Suara",
+      stepsKicker: "01 / Memo Suara ke MIDI",
+      stepsHeading: "Ubah M4A & memo suara iPhone ke MIDI dalam 3 langkah",
+      steps: [
+        {
+          title: "Buka file M4A atau memo suara iPhone",
+          desc: "Di Memo Suara iPhone ketuk Bagikan → Simpan ke File (atau AirDrop), lalu jatuhkan .m4a langsung di sini.",
+        },
+        {
+          title: "Potong suara bising awal & pilih kualitas",
+          desc: "Buang bunyi sentuhan ponsel di awal/akhir dengan pemotong gelombang, lalu pilih Bersih, Seimbang, atau Detail.",
+        },
+        {
+          title: "Pratinjau di Piano Roll & unduh .mid",
+          desc: "Impor file .mid standar langsung ke GarageBand, Logic Pro, Ableton Live, atau FL Studio.",
+        },
+      ],
+      table: {
+        kicker: "02 / M4A vs MP3 vs WAV",
+        heading: "Mengapa ubah M4A langsung ke MIDI lebih baik daripada lewat MP3?",
+        columns: ["Format", "Sumber umum", "Catatan transkripsi MIDI"],
+        rows: [
+          ["M4A / AAC (.m4a)", "Memo suara iPhone, Android, ekspor Apple", "Didekode langsung di browser tanpa kompresi ulang yang menurunkan kualitas"],
+          ["MP3 (.mp3)", "Lagu, musik pengiring, demo", "Sangat umum, sedikit kurang efisien dibanding AAC pada bitrate sama"],
+          ["WAV (.wav)", "Stem studio & PCM tanpa kompresi", "Ketajaman tertinggi untuk piano polifonik kompleks"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Bagaimana cara mengubah Memo Suara iPhone (.m4a) menjadi MIDI?",
+          lead: "Ketuk Bagikan → Simpan ke File (atau AirDrop) di iPhone lalu letakkan file .m4a di halaman ini.",
+          body: "Potong bagian yang bersih dan unduh .mid standar dalam hitungan detik.",
+        },
+        {
+          question: "Perlukah mengubah M4A ke MP3 atau WAV terlebih dahulu?",
+          lead: "Tidak perlu — browser langsung mendekode M4A (AAC) secara lokal.",
+          body: "Melewati konversi MP3 mencegah kompresi ganda dan menjaga akurasi not.",
+        },
+        {
+          question: "Apakah file .mid bisa dibuka di GarageBand dan Logic Pro?",
+          lead: "Bisa, formatnya adalah SMF (.mid) standar untuk semua DAW di Mac, iPad, dan Windows.",
+          body: "Cukup seret ke track instrumen virtual untuk mengganti suara.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Editor Tag MP3 Gratis Online — Ubah Metadata ID3v2 & Sampul Tanpa Kompresi",
       metaDescription:

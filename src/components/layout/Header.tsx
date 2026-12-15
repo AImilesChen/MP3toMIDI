@@ -213,6 +213,27 @@ const MORE_TOOLS: NavTool[] = [
     },
   },
   {
+    href: "/m4a-to-midi",
+    label: { en: "M4A to MIDI", zh: "M4A 转 MIDI", "zh-TW": "M4A 轉 MIDI", fr: "M4A en MIDI", de: "M4A zu MIDI", es: "M4A a MIDI", ja: "M4A→MIDI", ko: "M4A→MIDI", pt: "M4A para MIDI", ru: "M4A в MIDI", it: "M4A in MIDI", id: "M4A ke MIDI", vi: "M4A sang MIDI", th: "M4A→MIDI", tr: "M4A→MIDI" },
+    desc: {
+      en: "iPhone Voice Memos & AAC to .mid",
+      zh: "iPhone 语音备忘录 / AAC 直转 .mid",
+      "zh-TW": "iPhone 語音備忘錄 / AAC 直轉 .mid",
+      fr: "Mémos vocaux iPhone et AAC en .mid",
+      de: "iPhone-Sprachmemos & AAC zu .mid",
+      es: "Notas de voz iPhone y AAC a .mid",
+      ja: "iPhone ボイスメモ・AAC を直接 .mid 化",
+      ko: "아이폰 음성 메모·AAC를 바로 .mid 변환",
+      pt: "Áudios do iPhone e AAC para .mid",
+      ru: "Диктофон iPhone и AAC сразу в .mid",
+      it: "Memo vocali iPhone e AAC in .mid",
+      id: "Memo suara iPhone & AAC ke .mid",
+      vi: "Ghi âm iPhone & AAC sang .mid",
+      th: "แปลงไฟล์บันทึกเสียง iPhone / AAC เป็น .mid",
+      tr: "iPhone Sesli Notlar ve AAC'yi .mid'e çevir",
+    },
+  },
+  {
     href: "/audio-to-midi",
     label: { en: "Audio to MIDI", zh: "音频转 MIDI", "zh-TW": "音訊轉 MIDI", fr: "Audio en MIDI", de: "Audio zu MIDI", es: "Audio a MIDI", ja: "音声→MIDI", ko: "오디오→MIDI", pt: "Áudio para MIDI", ru: "Аудио в MIDI", it: "Audio in MIDI", id: "Audio ke MIDI", vi: "Âm thanh sang MIDI", th: "เสียง→MIDI", tr: "Ses→MIDI" },
     desc: {

@@ -20,7 +20,7 @@ import { PianoRoll } from "./PianoRoll";
 import { WaveformTrimmer } from "./WaveformTrimmer";
 
 interface WorkbenchProps {
-  pageId: "home" | "wav-to-midi" | "audio-to-midi";
+  pageId: "home" | "wav-to-midi" | "audio-to-midi" | "m4a-to-midi";
   acceptAttr?: string;
   formatLabel?: string;
   ctaLabel?: string;

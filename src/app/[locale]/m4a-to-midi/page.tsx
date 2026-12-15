@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import {
+  buildLocalizedToolMetadata,
+  getLocaleStaticParams,
+  LocalizedToolView,
+} from "@/components/i18n/LocalizedPages";
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return getLocaleStaticParams();
+}
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return buildLocalizedToolMetadata(locale, "m4a-to-midi");
+}
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return <LocalizedToolView rawLocale={locale} slug="m4a-to-midi" />;
+}

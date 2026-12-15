@@ -653,6 +653,59 @@ export const KO_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "m4a-to-midi": {
+      metaTitle: "무료 온라인 M4A→MIDI 변환기 — 아이폰 음성 메모를 바로 .mid로",
+      metaDescription:
+        "MP3로 먼저 바꿀 필요 없이 브라우저에서 M4A(AAC)와 아이폰 음성 메모를 표준 MIDI(.mid)로 바로 변환하세요. 100% 무료, 가입 없음, 파형 자르기 지원.",
+      h1: "무료 온라인 M4A→MIDI 변환기",
+      subtitle:
+        "아이폰 음성 메모와 M4A(AAC) 녹음을 MP3 변환 없이 브라우저 로컬에서 바로 .mid 음표로 변환하세요. 파형 자르기 및 피아노 롤 미리듣기 지원.",
+      ctaLabel: "M4A / 음성 메모 선택",
+      stepsKicker: "01 / 음성 메모에서 MIDI로",
+      stepsHeading: "3단계로 M4A 및 아이폰 음성 메모를 MIDI로 변환",
+      steps: [
+        {
+          title: "M4A 파일 또는 아이폰 음성 메모 열기",
+          desc: "아이폰 음성 메모에서 공유 → 파일에 저장(또는 AirDrop)한 .m4a 파일을 바로 올려주세요.",
+        },
+        {
+          title: "앞뒤 잡음 자르기 및 정밀도 선택",
+          desc: "휴대폰 만지는 소리를 파형 트리머로 잘라내고 깔끔 / 균형 / 정밀 중 선택하세요.",
+        },
+        {
+          title: "피아노 롤 확인 후 .mid 다운로드",
+          desc: "내장 신스로 확인한 뒤 GarageBand, Logic Pro, FL Studio에서 바로 쓸 수 있는 .mid를 저장하세요.",
+        },
+      ],
+      table: {
+        kicker: "02 / M4A vs MP3 vs WAV",
+        heading: "M4A를 MP3로 바꾸지 않고 바로 MIDI로 변환하는 게 좋은 이유",
+        columns: ["오디오 형식", "주요 출처", "MIDI 채보 특징"],
+        rows: [
+          ["M4A / AAC (.m4a)", "아이폰 음성 메모, 모바일 녹음, Apple 내보내기", "브라우저 네이티브 디코딩으로 이중 손실 압축을 방지"],
+          ["MP3 (.mp3)", "일반 음원, 반주, 데모", "호환성이 넓지만 동일 비트레이트에서 AAC보다 효율이 다소 낮음"],
+          ["WAV (.wav)", "스튜디오 스템 및 비압축 PCM", "복잡한 다성부 피아노 채보에서 가장 높은 정확도"],
+        ],
+      },
+      faqs: [
+        {
+          question: "아이폰 '음성 메모'(.m4a) 파일을 어떻게 MIDI로 바꾸나요?",
+          lead: "음성 메모에서 공유 → 파일에 저장(또는 AirDrop) 후 이 페이지에 바로 드롭하면 됩니다.",
+          body: "앞뒤 잡음을 자른 뒤 몇 초 만에 표준 .mid 파일을 내려받을 수 있습니다.",
+        },
+        {
+          question: "M4A를 먼저 MP3나 WAV로 변환해야 하나요?",
+          lead: "아니요, 브라우저에서 M4A(AAC)를 직접 디코딩하므로 중간 변환이 필요 없습니다.",
+          body: "불필요한 재압축을 피할 수 있어 더 깔끔한 MIDI가 생성됩니다.",
+        },
+        {
+          question: "내보낸 .mid를 Mac/iPad GarageBand나 Logic Pro에서 열 수 있나요?",
+          lead: "네, 표준 SMF(.mid) 파일이라 모든 주요 DAW에서 바로 편집할 수 있습니다.",
+          body: "소프트웨어 악기 트랙에 끌어다 놓으면 원하는 악기로 즉시 연주됩니다.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "MP3 태그 편집기 무료 온라인 — 무손실 곡정보·앨범커버 변경·가입 불필요",
       metaDescription:

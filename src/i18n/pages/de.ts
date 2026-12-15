@@ -653,6 +653,59 @@ export const DE_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "m4a-to-midi": {
+      metaTitle: "Kostenloser Online M4A zu MIDI Konverter — iPhone-Sprachmemos in .mid",
+      metaDescription:
+        "Wandeln Sie M4A-(AAC-)Dateien und iPhone-Sprachmemos direkt lokal im Browser in MIDI (.mid) um. 100 % kostenlos, ohne Anmeldung, ohne Umweg über MP3.",
+      h1: "Kostenloser Online M4A zu MIDI Konverter",
+      subtitle:
+        "Verwandeln Sie iPhone-Sprachmemos und M4A-(AAC-)Aufnahmen direkt lokal im Browser in editierbare .mid-Noten — mit Wellenform-Trimmer und Piano Roll.",
+      ctaLabel: "M4A / Sprachmemo wählen",
+      stepsKicker: "01 / Sprachmemo zu MIDI",
+      stepsHeading: "M4A und iPhone-Sprachmemos in 3 Schritten in MIDI umwandeln",
+      steps: [
+        {
+          title: "M4A-Datei oder Sprachmemo öffnen",
+          desc: "Teilen Sie Ihr iPhone-Sprachmemo über Dateien oder AirDrop und legen Sie die .m4a-Datei direkt hier ab.",
+        },
+        {
+          title: "Nebengeräusche wegschneiden & Qualität wählen",
+          desc: "Entfernen Sie Griffgeräusche am Anfang/Ende per Trimmer und wählen Sie Sauber, Ausgewogen oder Detailliert.",
+        },
+        {
+          title: "In der Piano Roll prüfen und .mid laden",
+          desc: "Ziehen Sie die Standard-.mid-Datei direkt in GarageBand, Logic Pro, Ableton Live oder FL Studio.",
+        },
+      ],
+      table: {
+        kicker: "02 / M4A vs. MP3 vs. WAV",
+        heading: "Warum direktes M4A-zu-MIDI besser ist als der Umweg über MP3",
+        columns: ["Format", "Typische Quellen", "Hinweis zur MIDI-Erkennung"],
+        rows: [
+          ["M4A / AAC (.m4a)", "iPhone-Sprachmemos, Android-Rekorder, Apple-Exporte", "Nativ im Browser dekodiert — keine doppelte verlustbehaftete Kompression"],
+          ["MP3 (.mp3)", "Songs, Playbacks, Demos", "Weit verbreitet, bei gleicher Bitrate etwas weniger effizient als AAC"],
+          ["WAV (.wav)", "Studio-Stems & unkomprimierte DAW-Exporte", "Höchste Klarheit bei komplexen Klavierakkorden"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Wie wandle ich ein iPhone-Sprachmemo (.m4a) in eine MIDI-Datei um?",
+          lead: "Tippen Sie in Sprachmemos auf Teilen → In Dateien sichern (oder AirDrop) und ziehen Sie die .m4a-Datei hier hinein.",
+          body: "Nach dem Zuschneiden erhalten Sie in Sekunden eine fertige .mid-Datei.",
+        },
+        {
+          question: "Muss ich M4A erst in MP3 oder WAV konvertieren?",
+          lead: "Nein — moderne Browser dekodieren M4A (AAC) direkt lokal ohne Qualitätsverlust.",
+          body: "Das spart Zeit und verhindert zusätzliche Kompressionsartefakte.",
+        },
+        {
+          question: "Funktioniert die .mid-Datei in GarageBand und Logic Pro?",
+          lead: "Ja, es wird eine Standard-SMF-.mid-Datei erzeugt, die jede DAW auf Mac, iPad und Windows öffnet.",
+          body: "Einfach auf eine Software-Instrument-Spur ziehen und beliebigen Klang wählen.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "MP3 Tag Editor kostenlos online — Unbegrenzt, verlustfrei & ohne Anmeldung",
       metaDescription:

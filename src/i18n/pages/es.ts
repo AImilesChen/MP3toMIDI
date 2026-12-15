@@ -653,6 +653,59 @@ export const ES_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "m4a-to-midi": {
+      metaTitle: "Convertidor gratis de M4A a MIDI online — Notas de voz iPhone a .mid",
+      metaDescription:
+        "Convierte archivos M4A (AAC) y notas de voz del iPhone directamente a MIDI (.mid) en tu navegador. 100 % gratis, sin registro, sin pasar por MP3.",
+      h1: "Convertidor gratis de M4A a MIDI online",
+      subtitle:
+        "Convierte notas de voz del iPhone y grabaciones M4A (AAC) directamente en notas .mid editables en tu navegador, con recorte de onda y Piano Roll.",
+      ctaLabel: "Elegir M4A / Nota de voz",
+      stepsKicker: "01 / Nota de voz a MIDI",
+      stepsHeading: "Convierte M4A y notas de voz de iPhone a MIDI en 3 pasos",
+      steps: [
+        {
+          title: "Abre tu archivo M4A o nota de voz",
+          desc: "Comparte tu nota de voz del iPhone a Archivos o por AirDrop y suéltala directamente aquí sin pasar por MP3.",
+        },
+        {
+          title: "Recorta ruidos iniciales y elige precisión",
+          desc: "Elimina ruidos al manipular el teléfono con el recortador y elige Limpio, Equilibrado o Detallado.",
+        },
+        {
+          title: "Escucha en el Piano Roll y descarga .mid",
+          desc: "Importa el archivo .mid estándar directamente en GarageBand, Logic Pro, Ableton Live o FL Studio.",
+        },
+      ],
+      table: {
+        kicker: "02 / M4A vs MP3 vs WAV",
+        heading: "Por qué convertir M4A a MIDI directamente es mejor que pasarlo a MP3",
+        columns: ["Formato", "Fuentes habituales", "Nota sobre transcripción MIDI"],
+        rows: [
+          ["M4A / AAC (.m4a)", "Notas de voz iPhone, Android, exportaciones Apple", "Decodificación nativa en navegador sin doble compresión con pérdida"],
+          ["MP3 (.mp3)", "Canciones, pistas, demos", "Muy compatible, algo menos eficiente que AAC al mismo bitrate"],
+          ["WAV (.wav)", "Stems de estudio y audio PCM sin comprimir", "Máxima nitidez en piano polifónico complejo"],
+        ],
+      },
+      faqs: [
+        {
+          question: "¿Cómo paso una nota de voz del iPhone (.m4a) a archivo MIDI?",
+          lead: "En Notas de Voz toca Compartir → Guardar en Archivos (o AirDrop) y arrastra el .m4a aquí.",
+          body: "Recorta el tramo limpio y descarga tu .mid estándar al instante.",
+        },
+        {
+          question: "¿Tengo que convertir M4A a MP3 o WAV antes de pasarlo a MIDI?",
+          lead: "No — tu navegador decodifica M4A (AAC) directamente de forma local.",
+          body: "Evitar la conversión intermedia a MP3 mantiene la señal más limpia.",
+        },
+        {
+          question: "¿Sirve el .mid generado para GarageBand y Logic Pro?",
+          lead: "Sí, es un archivo SMF (.mid) estándar compatible con todos los DAW en Mac, iPad y Windows.",
+          body: "Solo arrástralo a una pista de instrumento virtual.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Editor de etiquetas MP3 gratis online — Sin límites, sin pérdida y sin registro",
       metaDescription:

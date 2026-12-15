@@ -646,6 +646,59 @@ export const TR_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "m4a-to-midi": {
+      metaTitle: "Ücretsiz Online M4A'dan MIDI'ye Dönüştürücü — iPhone Sesli Notlar .mid'e",
+      metaDescription:
+        "M4A (AAC) dosyalarını ve iPhone Sesli Notlar kayıtlarını MP3'e çevirmeden doğrudan tarayıcınızda MIDI (.mid) notalarına dönüştürün. %100 ücretsiz.",
+      h1: "Ücretsiz Online M4A'dan MIDI'ye Dönüştürücü",
+      subtitle:
+        "iPhone Sesli Notlar ve M4A (AAC) kayıtlarınızı MP3'e çevirmeden doğrudan tarayıcınızda .mid notalarına dönüştürün — dalga formu kırpıcı ve Piano Roll ile.",
+      ctaLabel: "M4A / Sesli Not Seç",
+      stepsKicker: "01 / Sesli Nottan MIDI'ye",
+      stepsHeading: "M4A ve iPhone Sesli Notlarını 3 adımda MIDI'ye çevirin",
+      steps: [
+        {
+          title: "M4A veya iPhone Sesli Notunuzu açın",
+          desc: "iPhone Sesli Notlar'da Paylaş → Dosyalara Kaydet (veya AirDrop) ile .m4a dosyasını doğrudan buraya bırakın.",
+        },
+        {
+          title: "Başlangıç gürültüsünü kırpın ve hassasiyeti seçin",
+          desc: "Telefon tutma seslerini dalga formundan kırpın; Temiz, Dengeli veya Detaylı modunu seçin.",
+        },
+        {
+          title: "Piano Roll'da dinleyin ve .mid indirin",
+          desc: "Standart .mid dosyasını doğrudan GarageBand, Logic Pro, Ableton Live veya FL Studio'ya aktarın.",
+        },
+      ],
+      table: {
+        kicker: "02 / M4A vs MP3 vs WAV",
+        heading: "M4A'yı doğrudan MIDI'ye çevirmek neden önce MP3 yapmaktan daha iyidir?",
+        columns: ["Format", "Tipik kaynaklar", "MIDI çıkarımı notu"],
+        rows: [
+          ["M4A / AAC (.m4a)", "iPhone Sesli Notlar, Android kayıtları, Apple dışa aktarımları", "Tarayıcıda yerel çözülür; ikinci kez kayıplı sıkıştırma oluşmaz"],
+          ["MP3 (.mp3)", "Şarkılar, altyapılar, demolar", "Yaygın destekli, aynı bit hızında AAC'den biraz daha az verimli"],
+          ["WAV (.wav)", "Stüdyo stem'leri ve sıkıştırılmamış PCM", "Karmaşık çok sesli piyano için en yüksek nota netliği"],
+        ],
+      },
+      faqs: [
+        {
+          question: "iPhone Sesli Notlar (.m4a) kaydımı nasıl MIDI yapabilirim?",
+          lead: "iPhone'da Paylaş → Dosyalara Kaydet (veya AirDrop) yapıp .m4a dosyasını bu sayfaya bırakın.",
+          body: "İstediğiniz bölümü kırpıp saniyeler içinde standart .mid dosyanızı indirin.",
+        },
+        {
+          question: "M4A dosyasını önce MP3 veya WAV'a çevirmem gerekir mi?",
+          lead: "Hayır — tarayıcınız M4A (AAC) sesini doğrudan cihazınızda yerel olarak çözer.",
+          body: "Ara MP3 dönüşümünü atlamak hem hız kazandırır hem de nota kalitesini korur.",
+        },
+        {
+          question: "İndirdiğim .mid dosyası GarageBand ve Logic Pro'da açılır mı?",
+          lead: "Evet, Mac, iPad ve Windows'taki tüm DAW'larla uyumlu standart SMF (.mid) dosyası üretilir.",
+          body: "Herhangi bir sanal enstrüman kanalına sürükleyip düzenleyebilirsiniz.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Ücretsiz Online MP3 Etiket Düzenleyici — Kayıpsız ID3v2 ve Albüm Kapağı",
       metaDescription:

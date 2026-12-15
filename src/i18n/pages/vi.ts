@@ -653,6 +653,59 @@ export const VI_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "m4a-to-midi": {
+      metaTitle: "Chuyển M4A sang MIDI miễn phí online — Ghi âm iPhone sang .mid",
+      metaDescription:
+        "Chuyển trực tiếp tệp M4A (AAC) và bản ghi âm iPhone sang nốt MIDI (.mid) ngay trên trình duyệt. 100% miễn phí, không cần chuyển qua MP3 trước.",
+      h1: "Chuyển M4A sang MIDI miễn phí online",
+      subtitle:
+        "Chuyển trực tiếp bản ghi âm iPhone và tệp M4A (AAC) thành nốt .mid chỉnh sửa được ngay trên trình duyệt, kèm cắt đoạn và Piano Roll.",
+      ctaLabel: "Chọn M4A / Bản ghi âm",
+      stepsKicker: "01 / Ghi âm sang MIDI",
+      stepsHeading: "Chuyển M4A & ghi âm iPhone sang MIDI trong 3 bước",
+      steps: [
+        {
+          title: "Mở tệp M4A hoặc bản ghi âm iPhone",
+          desc: "Trong Ghi âm iPhone chọn Chia sẻ → Lưu vào Tệp (hoặc AirDrop) rồi thả thẳng tệp .m4a vào đây.",
+        },
+        {
+          title: "Cắt tiếng ồn đầu/cuối và chọn độ chi tiết",
+          desc: "Dùng thanh cắt sóng loại bỏ tiếng chạm điện thoại, sau đó chọn Sạch, Cân bằng hoặc Chi tiết.",
+        },
+        {
+          title: "Xem trước Piano Roll và tải .mid",
+          desc: "Nhập tệp .mid chuẩn trực tiếp vào GarageBand, Logic Pro, Ableton Live hoặc FL Studio.",
+        },
+      ],
+      table: {
+        kicker: "02 / M4A vs MP3 vs WAV",
+        heading: "Vì sao chuyển M4A trực tiếp sang MIDI tốt hơn đổi sang MP3 trước?",
+        columns: ["Định dạng", "Nguồn phổ biến", "Ghi chú ký âm MIDI"],
+        rows: [
+          ["M4A / AAC (.m4a)", "Ghi âm iPhone, Android, xuất âm thanh Apple", "Giải mã trực tiếp tại trình duyệt, tránh nén lại hai lần"],
+          ["MP3 (.mp3)", "Bài hát, nhạc nền, bản demo", "Phổ biến rộng rãi, kém hiệu quả hơn AAC một chút ở cùng bitrate"],
+          ["WAV (.wav)", "Stem phòng thu & PCM không nén", "Độ chính xác cao nhất với piano đa âm phức tạp"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Làm sao chuyển bản ghi âm iPhone (.m4a) thành tệp MIDI?",
+          lead: "Mở Ghi âm trên iPhone → Chia sẻ → Lưu vào Tệp (hoặc AirDrop) rồi thả tệp .m4a vào trang này.",
+          body: "Cắt đoạn nhạc sạch và tải tệp .mid chuẩn chỉ trong vài giây.",
+        },
+        {
+          question: "Có cần chuyển M4A sang MP3 hoặc WAV trước không?",
+          lead: "Không cần — trình duyệt giải mã trực tiếp M4A (AAC) cục bộ trên máy bạn.",
+          body: "Tránh bước chuyển trung gian giúp giữ âm thanh sạch và ra nốt chính xác hơn.",
+        },
+        {
+          question: "Tệp .mid xuất ra có mở được trên GarageBand và Logic Pro không?",
+          lead: "Có, đây là định dạng SMF (.mid) chuẩn tương thích mọi DAW trên Mac, iPad và Windows.",
+          body: "Chỉ cần kéo vào track nhạc cụ ảo để đổi tiếng tùy ý.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Chỉnh sửa thẻ MP3 miễn phí trực tuyến — sửa ID3v2 & ảnh bìa không giảm chất lượng",
       metaDescription:

@@ -16,6 +16,7 @@ const ROUTES: Array<{
   { path: "/mp3-to-sheet-music", changeFrequency: "weekly", priority: 0.95 },
   { path: "/piano-to-midi", changeFrequency: "weekly", priority: 0.9 },
   { path: "/vocal-to-midi", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/m4a-to-midi", changeFrequency: "weekly", priority: 0.9 },
   { path: "/wav-to-midi", changeFrequency: "weekly", priority: 0.9 },
   { path: "/audio-to-midi", changeFrequency: "weekly", priority: 0.9 },
   { path: "/midi-player", changeFrequency: "weekly", priority: 0.85 },

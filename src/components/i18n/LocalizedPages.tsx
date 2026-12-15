@@ -194,6 +194,14 @@ function renderWorkbenchForSlug(slug: ToolSlug, ctaLabel?: string) {
   switch (slug) {
     case "wav-to-midi":
       return <Workbench pageId="wav-to-midi" ctaLabel={ctaLabel} />;
+    case "m4a-to-midi":
+      return (
+        <Workbench
+          pageId="m4a-to-midi"
+          acceptAttr=".m4a,.aac,.mp4,.mp3,.wav,audio/*"
+          ctaLabel={ctaLabel}
+        />
+      );
     case "audio-to-midi":
       return <Workbench pageId="audio-to-midi" ctaLabel={ctaLabel} />;
     case "midi-player":

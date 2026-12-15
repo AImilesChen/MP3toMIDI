@@ -658,6 +658,59 @@ export const ZH_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "m4a-to-midi": {
+      metaTitle: "免费在线 M4A 转 MIDI 转换器 — iPhone 语音备忘录直转 .mid",
+      metaDescription:
+        "免先转 MP3，直接在浏览器本地将 M4A (AAC) 与 iPhone 语音备忘录转为标准 MIDI (.mid) 音符。100% 免费、无需注册、支持波形裁剪与钢琴卷帘试听。",
+      h1: "免费在线 M4A 转 MIDI 转换器",
+      subtitle:
+        "直接将 iPhone 语音备忘录和 M4A (AAC) 录音在浏览器本地转为可编辑的 .mid 音符，支持裁剪杂音、钢琴卷帘试听，零服务器上传。",
+      ctaLabel: "选择 M4A / 语音备忘录",
+      stepsKicker: "01 / 语音备忘录转 MIDI",
+      stepsHeading: "3 步将 M4A 与 iPhone 语音备忘录转为 MIDI",
+      steps: [
+        {
+          title: "拖入 M4A 文件或 iPhone 语音备忘录",
+          desc: "从 iPhone「语音备忘录」点分享 → 存储到「文件」或隔空投送后直接打开，无需先转 MP3。",
+        },
+        {
+          title: "裁剪前后杂音并选择识别精度",
+          desc: "用波形条裁掉拿手机的碰撞声与停顿，选择简洁、均衡或精细模式。",
+        },
+        {
+          title: "钢琴卷帘试听并下载标准 .mid",
+          desc: "核对音符后一键下载 .mid，直接导入 GarageBand、Logic Pro 或 FL Studio。",
+        },
+      ],
+      table: {
+        kicker: "02 / M4A vs MP3 vs WAV",
+        heading: "为什么直接 M4A 转 MIDI 比先转 MP3 更好？",
+        columns: ["音频格式", "常见来源", "转 MIDI 说明"],
+        rows: [
+          ["M4A / AAC (.m4a)", "iPhone 语音备忘录、安卓录音机、Apple Music", "浏览器原生直解，避免二次有损压缩，音符更干净"],
+          ["MP3 (.mp3)", "流行歌曲、伴奏、Demo", "通用性广，但同等码率下压缩效率略低于 AAC"],
+          ["WAV (.wav)", "录音室无损分轨（Stem）", "无压缩 PCM，复杂钢琴复音识别精度最高"],
+        ],
+      },
+      faqs: [
+        {
+          question: "如何把 iPhone「语音备忘录」里的 .m4a 录音转成 MIDI？",
+          lead: "在语音备忘录中点「共享 → 存储到文件」或隔空投送到电脑，再直接拖入本页面即可。",
+          body: "裁剪掉首尾杂音后即可在浏览器本地一键生成标准 .mid 文件。",
+        },
+        {
+          question: "需要先用格式工厂把 M4A 转成 MP3 或 WAV 再转 MIDI 吗？",
+          lead: "完全不需要，浏览器会直接原生解码 M4A (AAC) 音频。",
+          body: "跳过中间转 MP3 步骤不仅更快，还能避免二次压缩带来的音质损失。",
+        },
+        {
+          question: "导出的 .mid 可以直接导入 Mac / iPad 的 GarageBand 或 Logic Pro 吗？",
+          lead: "可以，导出的是国际标准 SMF (.mid) 文件，全平台 DAW 通用。",
+          body: "拖进 GarageBand、Logic Pro、FL Studio 或 Ableton Live 即可自由更换音色。",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "免费在线 MP3 标签编辑器 — 不限次数、无损改封面、无需注册",
       metaDescription:

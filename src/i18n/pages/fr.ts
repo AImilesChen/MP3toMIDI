@@ -653,6 +653,59 @@ export const FR_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "m4a-to-midi": {
+      metaTitle: "Convertisseur M4A en MIDI gratuit en ligne — Mémos vocaux iPhone en .mid",
+      metaDescription:
+        "Convertissez directement vos fichiers M4A (AAC) et mémos vocaux iPhone en notes MIDI (.mid) dans votre navigateur. 100 % gratuit, sans conversion MP3 préalable.",
+      h1: "Convertisseur M4A en MIDI gratuit",
+      subtitle:
+        "Transformez vos mémos vocaux iPhone et enregistrements M4A (AAC) directement en notes .mid dans votre navigateur, avec découpe de forme d'onde et Piano Roll.",
+      ctaLabel: "Choisir un M4A / Mémo vocal",
+      stepsKicker: "01 / Mémo vocal vers MIDI",
+      stepsHeading: "Convertir un M4A ou mémo vocal iPhone en MIDI en 3 étapes",
+      steps: [
+        {
+          title: "Déposez votre M4A ou mémo vocal iPhone",
+          desc: "Exportez votre mémo via Partager → Enregistrer dans Fichiers ou AirDrop, sans passer par le MP3.",
+        },
+        {
+          title: "Coupez les bruits parasites et choisissez la précision",
+          desc: "Retirez les bruits de manipulation au début ou à la fin grâce au curseur de découpe.",
+        },
+        {
+          title: "Écoutez sur le Piano Roll et téléchargez le .mid",
+          desc: "Importez directement votre .mid dans GarageBand, Logic Pro, Ableton Live ou FL Studio.",
+        },
+      ],
+      table: {
+        kicker: "02 / M4A vs MP3 vs WAV",
+        heading: "Pourquoi convertir M4A en MIDI directement sans passer par le MP3 ?",
+        columns: ["Format", "Sources courantes", "Remarque de transcription MIDI"],
+        rows: [
+          ["M4A / AAC (.m4a)", "Mémos vocaux iPhone, Android, exports Apple", "Décodage natif dans le navigateur sans double compression destructive"],
+          ["MP3 (.mp3)", "Chansons, playbacks, démos", "Très répandu mais légèrement moins efficace que l'AAC à débit égal"],
+          ["WAV (.wav)", "Stems studio et exports DAW non compressés", "Précision maximale pour le piano polyphonique complexe"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Comment convertir un Mémo vocal iPhone (.m4a) en fichier MIDI ?",
+          lead: "Dans Dictaphone iPhone, touchez Partager → Enregistrer dans Fichiers (ou AirDrop), puis déposez le .m4a ici.",
+          body: "Découpez le passage utile, écoutez sur le Piano Roll et téléchargez le .mid en un clic.",
+        },
+        {
+          question: "Faut-il d'abord convertir le M4A en MP3 ou WAV ?",
+          lead: "Non — votre navigateur décode directement le M4A (AAC) en local.",
+          body: "Cela évite une seconde compression et donne des notes MIDI plus propres.",
+        },
+        {
+          question: "Le fichier .mid fonctionne-t-il dans GarageBand et Logic Pro ?",
+          lead: "Oui, c'est un fichier SMF (.mid) standard compatible avec tous les DAW sur Mac, iPad et Windows.",
+          body: "Glissez-le simplement sur une piste d'instrument logiciel.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Éditeur de tags MP3 gratuit — Illimité, sans perte et sans inscription",
       metaDescription:

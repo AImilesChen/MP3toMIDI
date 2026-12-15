@@ -60,6 +60,7 @@ export interface LocalizedLegalCopy {
 
 export type ToolSlug =
   | "wav-to-midi"
+  | "m4a-to-midi"
   | "audio-to-midi"
   | "midi-player"
   | "bpm-finder"

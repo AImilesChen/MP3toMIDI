@@ -653,6 +653,59 @@ export const JA_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "m4a-to-midi": {
+      metaTitle: "無料オンライン M4A→MIDI 変換 — iPhone ボイスメモを直接 .mid 化",
+      metaDescription:
+        "MP3 変換なしで M4A (AAC) や iPhone ボイスメモをブラウザ内から直接標準 MIDI (.mid) に変換。完全無料・登録不要・トリミング＆ピアノロール対応。",
+      h1: "無料オンライン M4A→MIDI 変換ツール",
+      subtitle:
+        "iPhone のボイスメモや M4A (AAC) 録音を MP3 へ変換せずにブラウザ内ローカルで直接 .mid 音符へ変換。波形トリミング＆ピアノロール試聴付き。",
+      ctaLabel: "M4A / ボイスメモを選択",
+      stepsKicker: "01 / ボイスメモから MIDI へ",
+      stepsHeading: "3 ステップで M4A・iPhone ボイスメモを MIDI に変換",
+      steps: [
+        {
+          title: "M4A または iPhone ボイスメモを開く",
+          desc: "iPhone「ボイスメモ」の共有 → ファイルに保存（または AirDrop）した .m4a をそのままドロップ。",
+        },
+        {
+          title: "前後の雑音をトリミングして精度を選択",
+          desc: "スマホを置く音などの不要部分を波形スライダーでカットし、シンプル / バランス / 詳細を選びます。",
+        },
+        {
+          title: "ピアノロールで試聴し .mid を保存",
+          desc: "確認後ワンクリックで標準 .mid をダウンロード。GarageBand・Logic Pro・FL Studio に即読込できます。",
+        },
+      ],
+      table: {
+        kicker: "02 / M4A vs MP3 vs WAV",
+        heading: "M4A を MP3 に変換せず直接 MIDI 化した方がよい理由",
+        columns: ["音声形式", "主な用途・録音元", "MIDI 変換の特徴"],
+        rows: [
+          ["M4A / AAC (.m4a)", "iPhone ボイスメモ・スマホ録音・Apple 系音声", "ブラウザがネイティブ読込し二重圧縮を防ぐため音符がきれい"],
+          ["MP3 (.mp3)", "楽曲・カラオケ・デモ音源", "汎用性は高いが同ビットレートでは AAC より効率がやや低い"],
+          ["WAV (.wav)", "スタジオ録音・非圧縮ステム", "無劣化 PCM のため複雑な和音ピアノで最高精度"],
+        ],
+      },
+      faqs: [
+        {
+          question: "iPhone「ボイスメモ」の .m4a ファイルを MIDI に変換する手順は？",
+          lead: "ボイスメモで共有 →「ファイルに保存」または AirDrop で PC に送り、そのままここにドロップするだけです。",
+          body: "不要な前後をトリミングして数秒で標準 .mid を書き出せます。",
+        },
+        {
+          question: "M4A を一度 MP3 や WAV に変換してから MIDI にする必要がありますか？",
+          lead: "いいえ、ブラウザが M4A (AAC) を直接デコードするため中間変換は不要です。",
+          body: "二重の非可逆圧縮を避けられるため、そのまま変換する方が高精度です。",
+        },
+        {
+          question: "書き出した .mid は Mac / iPad の GarageBand や Logic Pro で開けますか？",
+          lead: "はい、標準 SMF (.mid) 形式なので GarageBand・Logic Pro・Ableton・FL Studio すべてに対応しています。",
+          body: "ソフトウェア音源トラックへドラッグするだけで好きな音色に変更できます。",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "MP3 タグ編集 無料オンライン — 無劣化で曲名・ジャケット変更・登録不要",
       metaDescription:

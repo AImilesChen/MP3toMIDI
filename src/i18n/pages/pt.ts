@@ -653,6 +653,59 @@ export const PT_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "m4a-to-midi": {
+      metaTitle: "Conversor Grátis de M4A para MIDI Online — Áudios do iPhone em .mid",
+      metaDescription:
+        "Converta arquivos M4A (AAC) e gravações de voz do iPhone direto em notas MIDI (.mid) no navegador. 100% grátis, sem cadastro e sem converter para MP3 antes.",
+      h1: "Conversor Grátis de M4A para MIDI Online",
+      subtitle:
+        "Transforme gravações de voz do iPhone e arquivos M4A (AAC) direto em notas .mid editáveis no navegador, com recorte de trecho e prévia no Piano Roll.",
+      ctaLabel: "Escolher M4A / Áudio de Voz",
+      stepsKicker: "01 / Áudio de Voz para MIDI",
+      stepsHeading: "Converta M4A e gravações do iPhone para MIDI em 3 passos",
+      steps: [
+        {
+          title: "Carregue seu M4A ou gravação do iPhone",
+          desc: "No app Gravador do iPhone, toque em Compartilhar → Salvar em Arquivos (ou AirDrop) e solte o .m4a aqui.",
+        },
+        {
+          title: "Recorte ruídos iniciais e escolha a precisão",
+          desc: "Remova barulhos de manuseio no início/fim e selecione Limpo, Equilibrado ou Detalhado.",
+        },
+        {
+          title: "Ouça no Piano Roll e baixe o .mid",
+          desc: "Importe o arquivo .mid padrão diretamente no GarageBand, Logic Pro, Ableton Live ou FL Studio.",
+        },
+      ],
+      table: {
+        kicker: "02 / M4A vs MP3 vs WAV",
+        heading: "Por que converter M4A direto para MIDI é melhor que passar por MP3?",
+        columns: ["Formato", "Origens comuns", "Nota para transcrição MIDI"],
+        rows: [
+          ["M4A / AAC (.m4a)", "Gravador do iPhone, Android, exportações Apple", "Decodificação nativa no navegador sem dupla compressão com perda"],
+          ["MP3 (.mp3)", "Músicas, playbacks, demos", "Ampla compatibilidade, ligeiramente menos eficiente que AAC"],
+          ["WAV (.wav)", "Stems de estúdio e PCM sem compressão", "Máxima nitidez para piano polifônico complexo"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Como converter uma gravação do Gravador do iPhone (.m4a) em MIDI?",
+          lead: "Toque em Compartilhar → Salvar em Arquivos (ou AirDrop) no iPhone e solte o .m4a nesta página.",
+          body: "Recorte o trecho limpo e baixe seu .mid padrão em segundos.",
+        },
+        {
+          question: "Preciso converter M4A para MP3 ou WAV antes de gerar o MIDI?",
+          lead: "Não — o navegador decodifica M4A (AAC) nativamente no seu dispositivo.",
+          body: "Evitar a conversão intermediária para MP3 mantém o áudio mais limpo.",
+        },
+        {
+          question: "O .mid funciona no GarageBand e no Logic Pro?",
+          lead: "Sim, é um arquivo SMF (.mid) padrão compatível com todas as DAWs no Mac, iPad e Windows.",
+          body: "Basta arrastar para uma faixa de instrumento virtual.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Editor de Tags MP3 Grátis Online — Alterar Metadados e Capa Sem Perda",
       metaDescription:
