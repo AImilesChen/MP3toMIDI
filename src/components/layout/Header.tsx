@@ -10,48 +10,48 @@ interface NavTool {
   desc: string;
 }
 
-// Shown ONLY inside the Converters dropdown (zero duplication with top bar)
-const CONVERTER_TOOLS: NavTool[] = [
+// Shown directly on the top navigation bar (5 core tools — zero duplication with dropdown)
+const DIRECT_NAV_TOOLS: NavTool[] = [
   { href: "/", label: "MP3 to MIDI", desc: "Convert MP3 to .mid locally" },
+  { href: "/midi-to-mp3", label: "MIDI to MP3", desc: "Synthesize .mid to MP3/WAV" },
+  { href: "/midi-to-sheet-music", label: "Sheet Music", desc: "Grand staff & MusicXML" },
+  { href: "/bpm-finder", label: "BPM Finder", desc: "Estimate song tempo" },
+  { href: "/chord-detector", label: "Chord Detector", desc: "Detect chord timeline" },
+];
+
+// Shown ONLY inside the More Tools dropdown (zero duplication with top bar)
+const MORE_TOOLS: NavTool[] = [
   { href: "/wav-to-midi", label: "WAV to MIDI", desc: "Uncompressed WAV to .mid" },
   { href: "/audio-to-midi", label: "Audio to MIDI", desc: "Transcribe supported audio" },
-  { href: "/midi-to-mp3", label: "MIDI to MP3", desc: "Synthesize .mid to MP3/WAV" },
+  { href: "/key-finder", label: "Key Finder", desc: "Musical key, scale & Camelot" },
+  { href: "/midi-player", label: "Online MIDI Player", desc: "Play .mid + Piano Roll" },
+  { href: "/mp3-tag-editor", label: "MP3 Tag Editor", desc: "Edit ID3v2 tags & cover art" },
 ];
 
-// Shown directly on the top navigation bar (zero duplication with dropdown)
-const DIRECT_NAV_TOOLS: NavTool[] = [
-  { href: "/bpm-finder", label: "BPM Finder", desc: "Estimate song tempo" },
-  { href: "/key-finder", label: "Key Finder", desc: "Estimate musical key & scale" },
-  { href: "/chord-detector", label: "Chord Detector", desc: "Detect chord timeline" },
-  { href: "/midi-player", label: "MIDI Player", desc: "Play .mid + Piano Roll" },
-  { href: "/midi-to-sheet-music", label: "Sheet Music", desc: "Grand staff & MusicXML" },
-  { href: "/mp3-tag-editor", label: "Tag Editor", desc: "Edit MP3 ID3v2 & cover art" },
-];
-
-const ALL_NAV_TOOLS = [...CONVERTER_TOOLS, ...DIRECT_NAV_TOOLS];
+const ALL_NAV_TOOLS = [...DIRECT_NAV_TOOLS, ...MORE_TOOLS];
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [convertersOpen, setConvertersOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname();
 
-  const isConverterActive = CONVERTER_TOOLS.some((t) => t.href === pathname);
+  const isMoreActive = MORE_TOOLS.some((t) => t.href === pathname);
 
   useEffect(() => {
-    setConvertersOpen(false);
+    setMoreOpen(false);
     setMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!convertersOpen) return;
+    if (!moreOpen) return;
     const onPointerDown = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setConvertersOpen(false);
+        setMoreOpen(false);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setConvertersOpen(false);
+      if (e.key === "Escape") setMoreOpen(false);
     };
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -59,7 +59,7 @@ export function Header() {
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [convertersOpen]);
+  }, [moreOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-hairline bg-paper/92 backdrop-blur-md">
@@ -111,21 +111,38 @@ export function Header() {
           )}
         </button>
 
-        {/* Desktop Navigation: Converters Dropdown + Direct Tool Links (Zero Duplication) */}
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+        {/* Desktop Navigation: 5 Core Tools + More Tools Dropdown (Zero Duplication) */}
+        <nav aria-label="Primary" className="hidden items-center gap-1.5 lg:flex">
+          {DIRECT_NAV_TOOLS.map((tool) => {
+            const active = pathname === tool.href;
+            return (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-[0.92rem] font-medium transition-colors ${
+                  active
+                    ? "bg-accent-tint text-accent-hover"
+                    : "text-ink-secondary hover:bg-subtle hover:text-ink"
+                }`}
+              >
+                {tool.label}
+              </Link>
+            );
+          })}
+
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
-              onClick={() => setConvertersOpen((prev) => !prev)}
-              aria-expanded={convertersOpen}
+              onClick={() => setMoreOpen((prev) => !prev)}
+              aria-expanded={moreOpen}
               aria-haspopup="true"
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-[0.92rem] font-medium transition-colors ${
-                convertersOpen || isConverterActive
+              className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-[0.92rem] font-medium transition-colors ${
+                moreOpen || isMoreActive
                   ? "bg-accent-tint text-accent-hover"
                   : "text-ink-secondary hover:bg-subtle hover:text-ink"
               }`}
             >
-              <span>Converters</span>
+              <span>More Tools</span>
               <svg
                 width="14"
                 height="14"
@@ -137,28 +154,28 @@ export function Header() {
                 strokeLinejoin="round"
                 aria-hidden="true"
                 className={`transition-transform duration-150 ${
-                  convertersOpen ? "rotate-180" : ""
+                  moreOpen ? "rotate-180" : ""
                 }`}
               >
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </button>
 
-            {convertersOpen ? (
+            {moreOpen ? (
               <div
                 role="menu"
-                aria-label="Audio & MIDI Converters"
-                className="absolute left-0 top-[calc(100%+8px)] z-50 w-[290px] rounded-[14px] border border-hairline bg-surface p-2.5 shadow-[0_20px_48px_-16px_rgba(20,19,18,0.22)]"
+                aria-label="More Audio & MIDI Tools"
+                className="absolute right-0 top-[calc(100%+8px)] z-50 w-[290px] rounded-[14px] border border-hairline bg-surface p-2.5 shadow-[0_20px_48px_-16px_rgba(20,19,18,0.22)]"
               >
                 <ul className="space-y-1">
-                  {CONVERTER_TOOLS.map((tool) => {
+                  {MORE_TOOLS.map((tool) => {
                     const active = pathname === tool.href;
                     return (
                       <li key={tool.href}>
                         <Link
                           href={tool.href}
                           role="menuitem"
-                          onClick={() => setConvertersOpen(false)}
+                          onClick={() => setMoreOpen(false)}
                           className={`block rounded-lg px-3 py-2 transition-colors ${
                             active
                               ? "bg-accent-tint text-accent-hover"
@@ -179,34 +196,6 @@ export function Header() {
               </div>
             ) : null}
           </div>
-
-          {DIRECT_NAV_TOOLS.map((tool) => {
-            const active = pathname === tool.href;
-            return (
-              <Link
-                key={tool.href}
-                href={tool.href}
-                className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2.5 text-[0.9rem] font-medium transition-colors ${
-                  active
-                    ? "bg-accent-tint text-accent-hover"
-                    : "text-ink-secondary hover:bg-subtle hover:text-ink"
-                }`}
-              >
-                {tool.label}
-              </Link>
-            );
-          })}
-
-          <Link
-            href="/about"
-            className={`inline-flex min-h-11 items-center rounded-lg px-3 text-[0.92rem] font-medium transition-colors ${
-              pathname === "/about"
-                ? "bg-accent-tint text-accent-hover"
-                : "text-ink-secondary hover:bg-subtle hover:text-ink"
-            }`}
-          >
-            About
-          </Link>
         </nav>
       </div>
 
