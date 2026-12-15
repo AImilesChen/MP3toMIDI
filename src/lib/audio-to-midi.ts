@@ -55,6 +55,7 @@ export interface ConversionResult {
   durationSec: number;
   midiBytes: Uint8Array;
   fileName: string;
+  bpm?: number;
   quality?: TranscriptionQuality;
   createdAt?: string;
 }
@@ -306,11 +307,18 @@ export async function parseMidiFile(file: File): Promise<ConversionResult> {
     midi.duration || 1
   );
 
+  const rawBpm = midi.header.tempos[0]?.bpm;
+  const detectedBpm =
+    typeof rawBpm === "number" && Number.isFinite(rawBpm)
+      ? Math.max(40, Math.min(240, Math.round(rawBpm)))
+      : 120;
+
   return {
     notes,
     durationSec,
     midiBytes: bytes,
     fileName: sanitizeMidiFileName(file.name),
+    bpm: detectedBpm,
   };
 }
 
@@ -363,6 +371,7 @@ export async function createSamplePianoResult(): Promise<ConversionResult> {
   return {
     notes,
     durationSec: 8.4,
+    bpm: 120,
     midiBytes: midi.toArray(),
     fileName: "sample-piano-arpeggio.mid",
   };

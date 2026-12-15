@@ -1,29 +1,45 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   createSamplePianoResult,
   formatTime,
   parseMidiFile,
   type ConversionResult,
 } from "@/lib/audio-to-midi";
-import { buildMusicXml } from "@/lib/midi-to-sheet";
+import {
+  buildMusicXml,
+  transposeAndFilterNotes,
+  type SheetClefMode,
+  type SheetNoteLabelMode,
+} from "@/lib/midi-to-sheet";
 import { createMidiPlaybackController, type MidiPlaybackController } from "@/lib/midi-player";
 import { trackEvent } from "@/lib/analytics";
 import { useLocale } from "@/i18n/LocaleContext";
 import { getUiCopy } from "@/i18n/ui";
 import { SheetMusicView } from "./SheetMusicView";
 
+const SPEED_OPTIONS = [0.5, 0.75, 1, 1.25] as const;
+
 export function MidiToSheetWorkbench() {
   const ui = getUiCopy(useLocale()).midiToSheet;
   const [dragActive, setDragActive] = useState(false);
   const [midiData, setMidiData] = useState<ConversionResult | null>(null);
+  const [scoreTitle, setScoreTitle] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playhead, setPlayhead] = useState(0);
 
+  // Interactive practice & engraving controls
+  const [clefMode, setClefMode] = useState<SheetClefMode>("grand");
+  const [noteLabelMode, setNoteLabelMode] = useState<SheetNoteLabelMode>("off");
+  const [transposeSemitones, setTransposeSemitones] = useState(0);
+  const [playbackRate, setPlaybackRate] = useState<number>(1);
+  const [zoom, setZoom] = useState(1);
+
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const playerRef = useRef<MidiPlaybackController | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
 
   useEffect(() => {
     playerRef.current = createMidiPlaybackController();
@@ -32,15 +48,46 @@ export function MidiToSheetWorkbench() {
     };
   }, []);
 
-  const stopPlayback = useCallback(() => {
+  const stopPlayback = useCallback((resetHead = false) => {
     playerRef.current?.stop();
     setIsPlaying(false);
-    setPlayhead(0);
+    if (resetHead) setPlayhead(0);
   }, []);
+
+  const playableNotes = useMemo(() => {
+    if (!midiData) return [];
+    const filtered = transposeAndFilterNotes(midiData.notes, transposeSemitones, clefMode);
+    return filtered.length > 0
+      ? filtered
+      : transposeAndFilterNotes(midiData.notes, transposeSemitones, "grand");
+  }, [midiData, transposeSemitones, clefMode]);
+
+  const startPlaybackFrom = useCallback(
+    async (offsetSec: number, rateOverride?: number) => {
+      if (!midiData || !playerRef.current) return;
+      const clampedOffset = Math.max(0, Math.min(midiData.durationSec - 0.1, offsetSec));
+      const rate = rateOverride ?? playbackRate;
+      setPlayhead(clampedOffset);
+      setIsPlaying(true);
+      trackEvent("midi_preview_play", { page: "midi-to-sheet-music" });
+      await playerRef.current.play(
+        playableNotes,
+        midiData.durationSec,
+        0.8,
+        (sec) => setPlayhead(sec),
+        () => {
+          setIsPlaying(false);
+          setPlayhead(0);
+        },
+        { startOffsetSec: clampedOffset, playbackRate: rate }
+      );
+    },
+    [midiData, playableNotes, playbackRate]
+  );
 
   const handleFile = useCallback(
     async (file: File) => {
-      stopPlayback();
+      stopPlayback(true);
       setErrorMsg(null);
       const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
       if (ext !== "mid" && ext !== "midi") {
@@ -50,6 +97,9 @@ export function MidiToSheetWorkbench() {
       try {
         const parsed = await parseMidiFile(file);
         setMidiData(parsed);
+        setScoreTitle(parsed.fileName.replace(/\.[^/.]+$/, ""));
+        setTransposeSemitones(0);
+        setClefMode("grand");
         trackEvent("upload_success", { page: "midi-to-sheet-music", format: "midi" });
       } catch {
         setErrorMsg("Unable to read this MIDI file. Please verify it contains note events.");
@@ -59,40 +109,58 @@ export function MidiToSheetWorkbench() {
   );
 
   const handleLoadSample = async () => {
-    stopPlayback();
+    stopPlayback(true);
     setErrorMsg(null);
     trackEvent("example_click", { page: "midi-to-sheet-music", location: "workbench" });
     const sample = await createSamplePianoResult();
     setMidiData(sample);
+    setScoreTitle(sample.fileName.replace(/\.[^/.]+$/, ""));
+    setTransposeSemitones(0);
+    setClefMode("grand");
   };
 
   const handleTogglePlay = async () => {
-    if (!midiData || !playerRef.current) return;
+    if (!midiData) return;
     if (isPlaying) {
-      stopPlayback();
+      stopPlayback(false);
       return;
     }
-    setIsPlaying(true);
-    trackEvent("midi_preview_play", { page: "midi-to-sheet-music" });
-    await playerRef.current.play(
-      midiData.notes,
-      midiData.durationSec,
-      0.8,
-      (sec) => setPlayhead(sec),
-      () => {
-        setIsPlaying(false);
-        setPlayhead(0);
-      }
-    );
+    const startAt = playhead >= midiData.durationSec - 0.15 ? 0 : playhead;
+    await startPlaybackFrom(startAt);
+  };
+
+  const handleSeek = (sec: number) => {
+    if (!midiData) return;
+    const clamped = Math.max(0, Math.min(midiData.durationSec, sec));
+    setPlayhead(clamped);
+    if (isPlaying) {
+      void startPlaybackFrom(clamped);
+    } else {
+      void startPlaybackFrom(clamped);
+    }
+  };
+
+  const handleSpeedChange = (nextRate: number) => {
+    setPlaybackRate(nextRate);
+    if (isPlaying) {
+      void startPlaybackFrom(playhead, nextRate);
+    }
   };
 
   const handleDownloadMusicXml = () => {
     if (!midiData) return;
-    const xml = buildMusicXml(midiData.notes, midiData.fileName, 120);
+    const effectiveTitle = scoreTitle.trim() || midiData.fileName;
+    const xml = buildMusicXml(
+      midiData.notes,
+      effectiveTitle,
+      midiData.bpm ?? 120,
+      transposeSemitones,
+      clefMode
+    );
     const blob = new Blob([xml], { type: "application/vnd.recordare.musicxml+xml" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    const base = midiData.fileName.replace(/\.[^/.]+$/, "") || "sheet-music";
+    const base = effectiveTitle.replace(/\.[^/.]+$/, "") || "sheet-music";
     a.href = url;
     a.download = `${base}.musicxml`;
     document.body.appendChild(a);
@@ -102,10 +170,51 @@ export function MidiToSheetWorkbench() {
     trackEvent("midi_download", { page: "midi-to-sheet-music" });
   };
 
+  const handleDownloadSvg = () => {
+    if (!midiData || !svgRef.current) return;
+    const clone = svgRef.current.cloneNode(true) as SVGSVGElement;
+    clone.querySelectorAll(".sheet-no-print").forEach((el) => el.remove());
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    bg.setAttribute("width", "100%");
+    bg.setAttribute("height", "100%");
+    bg.setAttribute("fill", "#FFFFFF");
+    clone.insertBefore(bg, clone.firstChild);
+
+    const svgText = `<?xml version="1.0" encoding="UTF-8"?>\n${new XMLSerializer().serializeToString(clone)}`;
+    const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const base = (scoreTitle.trim() || midiData.fileName).replace(/\.[^/.]+$/, "") || "sheet-music";
+    a.href = url;
+    a.download = `${base}.svg`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const handlePrintSheet = () => {
+    document.body.classList.add("printing-sheet");
+    const cleanup = () => {
+      document.body.classList.remove("printing-sheet");
+      window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup);
+    window.print();
+    setTimeout(cleanup, 1500);
+  };
+
   const handleReset = () => {
-    stopPlayback();
+    stopPlayback(true);
     setMidiData(null);
+    setScoreTitle("");
     setErrorMsg(null);
+    setTransposeSemitones(0);
+    setClefMode("grand");
+    setNoteLabelMode("off");
+    setPlaybackRate(1);
+    setZoom(1);
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
@@ -173,6 +282,7 @@ export function MidiToSheetWorkbench() {
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">.MID</span>
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">.MIDI</span>
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">MusicXML</span>
+                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">.SVG</span>
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">{ui.pdfBadge}</span>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3">
@@ -205,47 +315,224 @@ export function MidiToSheetWorkbench() {
           </>
         ) : (
           <div className="space-y-4 rounded-[14px] border border-studio-border bg-[#1A1816] p-4 sm:p-5">
+            {/* Interactive Score Toolbar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-studio-border bg-studio-panel px-3.5 py-3">
+              {/* Editable Score Title */}
+              <input
+                type="text"
+                value={scoreTitle}
+                onChange={(e) => setScoreTitle(e.target.value)}
+                placeholder={ui.titlePlaceholder}
+                aria-label={ui.titlePlaceholder}
+                className="min-h-9 w-full rounded-md border border-studio-border bg-studio px-3 font-display text-sm font-semibold text-studio-text placeholder:text-studio-muted/60 focus:border-accent focus:outline-none sm:w-52"
+              />
+
+              <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                {/* Staff Mode */}
+                <div className="inline-flex items-center gap-1 rounded-lg border border-studio-border bg-studio p-0.5 font-mono">
+                  <span className="px-1.5 text-[11px] text-studio-muted">{ui.staffLabel}</span>
+                  {(
+                    [
+                      ["grand", ui.staffGrand],
+                      ["treble", ui.staffTreble],
+                      ["bass", ui.staffBass],
+                    ] as const
+                  ).map(([mode, label]) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => {
+                        stopPlayback(false);
+                        setClefMode(mode);
+                      }}
+                      className={`min-h-7 rounded px-2 text-[11px] transition-colors ${
+                        clefMode === mode
+                          ? "bg-accent font-semibold text-white"
+                          : "text-studio-muted hover:text-studio-text"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Note Labels */}
+                <div className="inline-flex items-center gap-1 rounded-lg border border-studio-border bg-studio p-0.5 font-mono">
+                  <span className="px-1.5 text-[11px] text-studio-muted">{ui.noteNamesLabel}</span>
+                  {(
+                    [
+                      ["off", ui.noteNamesOff],
+                      ["letter", "C D E"],
+                      ["solfege", "Do Re"],
+                    ] as const
+                  ).map(([mode, label]) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => setNoteLabelMode(mode)}
+                      className={`min-h-7 rounded px-2 text-[11px] transition-colors ${
+                        noteLabelMode === mode
+                          ? "bg-accent font-semibold text-white"
+                          : "text-studio-muted hover:text-studio-text"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Transpose */}
+                <div className="inline-flex items-center gap-1 rounded-lg border border-studio-border bg-studio px-1.5 py-0.5 font-mono">
+                  <span className="text-[11px] text-studio-muted">{ui.transposeLabel}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      stopPlayback(false);
+                      setTransposeSemitones((t) => Math.max(-6, t - 1));
+                    }}
+                    aria-label="Transpose down"
+                    className="h-7 w-7 rounded text-studio-text hover:bg-studio-panel"
+                  >
+                    −
+                  </button>
+                  <span className="min-w-[26px] text-center text-[11px] text-studio-text">
+                    {transposeSemitones > 0 ? `+${transposeSemitones}` : transposeSemitones}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      stopPlayback(false);
+                      setTransposeSemitones((t) => Math.min(6, t + 1));
+                    }}
+                    aria-label="Transpose up"
+                    className="h-7 w-7 rounded text-studio-text hover:bg-studio-panel"
+                  >
+                    +
+                  </button>
+                </div>
+
+                {/* Zoom */}
+                <div className="inline-flex items-center gap-1 rounded-lg border border-studio-border bg-studio px-1 py-0.5 font-mono">
+                  <button
+                    type="button"
+                    onClick={() => setZoom((z) => Math.max(0.75, Number((z - 0.15).toFixed(2))))}
+                    aria-label="Zoom out"
+                    className="h-7 w-7 rounded text-studio-text hover:bg-studio-panel"
+                  >
+                    −
+                  </button>
+                  <span className="min-w-[38px] text-center text-[11px] text-studio-muted">
+                    {Math.round(zoom * 100)}%
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setZoom((z) => Math.min(1.5, Number((z + 0.15).toFixed(2))))}
+                    aria-label="Zoom in"
+                    className="h-7 w-7 rounded text-studio-text hover:bg-studio-panel"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Live Interactive Sheet Paper */}
             <SheetMusicView
               notes={midiData.notes}
-              title={midiData.fileName}
-              bpm={120}
+              title={scoreTitle || midiData.fileName}
+              bpm={midiData.bpm ?? 120}
+              zoom={zoom}
+              playheadSec={playhead}
+              isPlaying={isPlaying}
+              clefMode={clefMode}
+              noteLabelMode={noteLabelMode}
+              transposeSemitones={transposeSemitones}
+              onSeekToSec={handleSeek}
+              svgRef={svgRef}
             />
 
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-              <div className="flex items-center gap-3">
+            {/* Synchronized Player & Export Bar */}
+            <div className="flex flex-col gap-3 rounded-xl border border-studio-border bg-studio-panel p-3.5 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => void handleTogglePlay()}
                   aria-label={isPlaying ? "Stop MIDI" : "Play MIDI"}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#3F3B36] bg-[#24211E] text-studio-text hover:border-accent hover:text-accent"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#3F3B36] bg-[#24211E] text-studio-text transition-colors hover:border-accent hover:text-accent"
                 >
                   {isPlaying ? (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <rect x="6" y="6" width="12" height="12" rx="1" />
                     </svg>
                   ) : (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <polygon points="6 4 20 12 6 20 6 4" />
                     </svg>
                   )}
                 </button>
-                <span className="font-mono text-xs text-studio-muted">
-                  {formatTime(playhead)} / {formatTime(midiData.durationSec)} · {ui.listenWhileReading}
-                </span>
+
+                <div className="flex min-w-[180px] flex-1 items-center gap-2.5 sm:min-w-[230px]">
+                  <span className="font-mono text-xs text-studio-muted">
+                    {formatTime(playhead)}
+                  </span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={Math.max(0.1, midiData.durationSec)}
+                    step={0.05}
+                    value={Math.min(playhead, midiData.durationSec)}
+                    onChange={(e) => {
+                      const next = Number(e.target.value);
+                      setPlayhead(next);
+                      if (isPlaying) void startPlaybackFrom(next);
+                    }}
+                    aria-label={ui.listenWhileReading}
+                    className="h-1.5 w-full cursor-pointer accent-[#D94E1F]"
+                  />
+                  <span className="font-mono text-xs text-studio-muted">
+                    {formatTime(midiData.durationSec)}
+                  </span>
+                </div>
+
+                {/* Playback Speed */}
+                <div className="inline-flex items-center gap-1 rounded-lg border border-studio-border bg-studio p-0.5 font-mono">
+                  <span className="px-1.5 text-[11px] text-studio-muted">{ui.speedLabel}</span>
+                  {SPEED_OPTIONS.map((spd) => (
+                    <button
+                      key={spd}
+                      type="button"
+                      onClick={() => handleSpeedChange(spd)}
+                      className={`min-h-7 rounded px-2 text-[11px] transition-colors ${
+                        playbackRate === spd
+                          ? "bg-accent font-semibold text-white"
+                          : "text-studio-muted hover:text-studio-text"
+                      }`}
+                    >
+                      {spd}×
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={handleDownloadMusicXml}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-accent px-5 font-display text-sm font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg bg-accent px-4 font-display text-sm font-semibold text-white transition-colors hover:bg-accent-hover sm:flex-none"
                 >
                   {ui.downloadMusicXml}
                 </button>
                 <button
                   type="button"
-                  onClick={() => window.print()}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg border border-[#3F3B36] px-4 text-sm font-medium text-studio-text hover:border-studio-text hover:bg-[#262320] sm:w-auto"
+                  onClick={handleDownloadSvg}
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-[#3F3B36] px-3.5 text-sm font-medium text-studio-text transition-colors hover:border-studio-text hover:bg-[#262320] sm:flex-none"
+                >
+                  {ui.downloadSvg}
+                </button>
+                <button
+                  type="button"
+                  onClick={handlePrintSheet}
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-[#3F3B36] px-4 text-sm font-medium text-studio-text transition-colors hover:border-studio-text hover:bg-[#262320] sm:flex-none"
                 >
                   {ui.printPdf}
                 </button>

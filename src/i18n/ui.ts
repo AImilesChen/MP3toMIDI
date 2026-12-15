@@ -169,8 +169,22 @@ export interface UiCopy {
     localNotice: string;
     listenWhileReading: string;
     downloadMusicXml: string;
+    downloadSvg: string;
     printPdf: string;
     resultFootnote: string;
+    sheetPreviewLabel: string;
+    measuresUnit: string;
+    notesUnit: string;
+    clickMeasureHint: string;
+    titlePlaceholder: string;
+    staffLabel: string;
+    staffGrand: string;
+    staffTreble: string;
+    staffBass: string;
+    noteNamesLabel: string;
+    noteNamesOff: string;
+    transposeLabel: string;
+    speedLabel: string;
   };
   tagEditor: {
     dropTitle: string;
@@ -427,9 +441,23 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         "Rendered locally in your browser. Your MIDI files are never uploaded to our servers.",
       listenWhileReading: "Listen While Reading",
       downloadMusicXml: "Download .musicxml",
+      downloadSvg: "Download .svg",
       printPdf: "Print / Save PDF",
       resultFootnote:
         "Automated notation splits notes at Middle C (C4) and quantizes to an eighth-note grid for learning previews. Complex polyrhythms or multi-voice scores may need cleanup in MuseScore using the exported .musicxml file.",
+      sheetPreviewLabel: "SHEET PREVIEW",
+      measuresUnit: "measures",
+      notesUnit: "notes",
+      clickMeasureHint: "Click any measure to play from there",
+      titlePlaceholder: "Edit score title",
+      staffLabel: "Staff",
+      staffGrand: "Grand",
+      staffTreble: "Treble",
+      staffBass: "Bass",
+      noteNamesLabel: "Note Names",
+      noteNamesOff: "Off",
+      transposeLabel: "Transpose",
+      speedLabel: "Speed",
     },
     tagEditor: {
       dropTitle: "Drop an MP3 file here",
@@ -675,9 +703,23 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       localNotice: "100% 浏览器本地渲染，你的 MIDI 文件不会上传到服务器。",
       listenWhileReading: "边听边看谱",
       downloadMusicXml: "下载 .musicxml",
+      downloadSvg: "下载 .svg",
       printPdf: "打印 / 另存 PDF",
       resultFootnote:
         "系统默认按中央 C（C4）自动分派高低音谱号并量化为八分音符网格。复杂复调或精细排版可导出 .musicxml 在 MuseScore 中微调。",
+      sheetPreviewLabel: "五线谱预览",
+      measuresUnit: "小节",
+      notesUnit: "个音符",
+      clickMeasureHint: "点击任意小节从该处起播",
+      titlePlaceholder: "自定义乐谱标题",
+      staffLabel: "谱表",
+      staffGrand: "双手",
+      staffTreble: "高音",
+      staffBass: "低音",
+      noteNamesLabel: "音名",
+      noteNamesOff: "关",
+      transposeLabel: "移调",
+      speedLabel: "倍速",
     },
     tagEditor: {
       dropTitle: "拖入 MP3 文件到这里",
@@ -933,9 +975,23 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         "Rendu 100 % local dans votre navigateur. Vos fichiers MIDI ne sont jamais envoyés sur nos serveurs.",
       listenWhileReading: "Écouter en lisant",
       downloadMusicXml: "Télécharger .musicxml",
+      downloadSvg: "Télécharger .svg",
       printPdf: "Imprimer / Enregistrer PDF",
       resultFootnote:
         "La notation sépare automatiquement les notes au Do central (C4) sur une grille à la croche. Pour les partitions complexes, peaufinez le .musicxml dans MuseScore.",
+      sheetPreviewLabel: "APERÇU PARTITION",
+      measuresUnit: "mesures",
+      notesUnit: "notes",
+      clickMeasureHint: "Cliquez sur une mesure pour lire dès ce point",
+      titlePlaceholder: "Titre de la partition",
+      staffLabel: "Portée",
+      staffGrand: "Piano",
+      staffTreble: "Sol",
+      staffBass: "Fa",
+      noteNamesLabel: "Noms",
+      noteNamesOff: "Non",
+      transposeLabel: "Transposer",
+      speedLabel: "Vitesse",
     },
     tagEditor: {
       dropTitle: "Déposez un fichier MP3 ici",
@@ -1192,9 +1248,23 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         "100 % lokal im Browser gerendert. Deine MIDI-Dateien werden niemals hochgeladen.",
       listenWhileReading: "Beim Lesen anhören",
       downloadMusicXml: ".musicxml herunterladen",
+      downloadSvg: ".svg herunterladen",
       printPdf: "Drucken / Als PDF speichern",
       resultFootnote:
         "Die automatische Notation teilt am mittleren C (C4) und quantisiert auf Achtelnoten. Für komplexe Partituren kannst du die .musicxml-Datei in MuseScore nachbearbeiten.",
+      sheetPreviewLabel: "NOTENVORSCHAU",
+      measuresUnit: "Takte",
+      notesUnit: "Noten",
+      clickMeasureHint: "Klicke auf einen Takt, um dort zu starten",
+      titlePlaceholder: "Partiturtitel bearbeiten",
+      staffLabel: "System",
+      staffGrand: "Klavier",
+      staffTreble: "Violin",
+      staffBass: "Bass",
+      noteNamesLabel: "Notennamen",
+      noteNamesOff: "Aus",
+      transposeLabel: "Transpon.",
+      speedLabel: "Tempo",
     },
     tagEditor: {
       dropTitle: "MP3-Datei hier ablegen",
@@ -1451,9 +1521,23 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         "Renderizado 100 % en local en tu navegador. Tus archivos MIDI nunca se suben a servidores.",
       listenWhileReading: "Escuchar mientras lees",
       downloadMusicXml: "Descargar .musicxml",
+      downloadSvg: "Descargar .svg",
       printPdf: "Imprimir / Guardar PDF",
       resultFootnote:
         "La notación divide automáticamente en Do central (C4) sobre una rejilla de corcheas. Para partituras complejas, afina el .musicxml en MuseScore.",
+      sheetPreviewLabel: "VISTA PREVIA",
+      measuresUnit: "compases",
+      notesUnit: "notas",
+      clickMeasureHint: "Haz clic en un compás para reproducir desde ahí",
+      titlePlaceholder: "Título de la partitura",
+      staffLabel: "Pentagrama",
+      staffGrand: "Piano",
+      staffTreble: "Sol",
+      staffBass: "Fa",
+      noteNamesLabel: "Notas",
+      noteNamesOff: "No",
+      transposeLabel: "Transponer",
+      speedLabel: "Velocidad",
     },
     tagEditor: {
       dropTitle: "Arrastra un archivo MP3 aquí",
@@ -1710,9 +1794,23 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         "100% ブラウザ内でローカル描画されます。MIDI ファイルがサーバーに送信されることはありません。",
       listenWhileReading: "楽譜を見ながら試聴",
       downloadMusicXml: ".musicxml をダウンロード",
+      downloadSvg: ".svg をダウンロード",
       printPdf: "印刷 / PDF 保存",
       resultFootnote:
         "中央ド（C4）で自動的に右手・左手に振り分け、8分音符グリッドで表示します。細かい浄書は .musicxml を MuseScore で編集できます。",
+      sheetPreviewLabel: "楽譜プレビュー",
+      measuresUnit: "小節",
+      notesUnit: "音符",
+      clickMeasureHint: "小節をクリックするとその位置から再生します",
+      titlePlaceholder: "楽譜タイトルを編集",
+      staffLabel: "譜表",
+      staffGrand: "両手",
+      staffTreble: "ト音",
+      staffBass: "ヘ音",
+      noteNamesLabel: "音名",
+      noteNamesOff: "オフ",
+      transposeLabel: "移調",
+      speedLabel: "速度",
     },
     tagEditor: {
       dropTitle: "MP3 ファイルをここにドロップ",
@@ -1965,9 +2063,23 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         "100% 브라우저 로컬에서 렌더링됩니다. MIDI 파일은 서버로 전송되지 않습니다.",
       listenWhileReading: "악보 보며 듣기",
       downloadMusicXml: ".musicxml 다운로드",
+      downloadSvg: ".svg 다운로드",
       printPdf: "인쇄 / PDF 저장",
       resultFootnote:
         "가온 다(C4) 기준으로 오른손·왼손을 자동 분할하여 8분음표 그리드로 표시합니다. 정교한 편집은 .musicxml을 MuseScore에서 다듬으세요.",
+      sheetPreviewLabel: "악보 미리보기",
+      measuresUnit: "마디",
+      notesUnit: "음표",
+      clickMeasureHint: "원하는 마디를 클릭하면 그 지점부터 재생됩니다",
+      titlePlaceholder: "악보 제목 편집",
+      staffLabel: "보표",
+      staffGrand: "양손",
+      staffTreble: "높은음",
+      staffBass: "낮은음",
+      noteNamesLabel: "계이름",
+      noteNamesOff: "끄기",
+      transposeLabel: "조옮김",
+      speedLabel: "속도",
     },
     tagEditor: {
       dropTitle: "MP3 파일을 여기에 끌어다 놓으세요",
@@ -2220,9 +2332,23 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         "Renderizado 100% localmente no navegador. Seus arquivos MIDI nunca são enviados ao servidor.",
       listenWhileReading: "Ouvir acompanhando a partitura",
       downloadMusicXml: "Baixar .musicxml",
+      downloadSvg: "Baixar .svg",
       printPdf: "Imprimir / Salvar PDF",
       resultFootnote:
         "Divisão automática entre mão direita e esquerda no Dó central (C4) em grade de colcheias. Para edição editorial avançada, abra o .musicxml no MuseScore.",
+      sheetPreviewLabel: "PRÉVIA DA PARTITURA",
+      measuresUnit: "compassos",
+      notesUnit: "notas",
+      clickMeasureHint: "Clique em qualquer compasso para tocar dali",
+      titlePlaceholder: "Editar título da partitura",
+      staffLabel: "Pauta",
+      staffGrand: "Piano",
+      staffTreble: "Sol",
+      staffBass: "Fá",
+      noteNamesLabel: "Nomes",
+      noteNamesOff: "Não",
+      transposeLabel: "Transpor",
+      speedLabel: "Velocidade",
     },
     tagEditor: {
       dropTitle: "Arraste seu arquivo MP3 para cá",

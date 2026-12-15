@@ -1,12 +1,18 @@
 import type { DetectedNote } from "./audio-to-midi";
 
+export interface MidiPlayOptions {
+  startOffsetSec?: number;
+  playbackRate?: number;
+}
+
 export interface MidiPlaybackController {
   play: (
     notes: DetectedNote[],
     durationSec: number,
     volume: number,
     onTick: (currentSec: number) => void,
-    onEnded: () => void
+    onEnded: () => void,
+    options?: MidiPlayOptions
   ) => Promise<void>;
   stop: () => void;
   setVolume: (volume: number) => void;
@@ -67,8 +73,13 @@ export function createMidiPlaybackController(): MidiPlaybackController {
   };
 
   return {
-    async play(notes, durationSec, volume, onTick, onEnded) {
+    async play(notes, durationSec, volume, onTick, onEnded, options) {
       stopInternal();
+      const startOffset = Math.max(0, Math.min(durationSec, options?.startOffsetSec ?? 0));
+      const rate = Math.max(0.25, Math.min(2, options?.playbackRate ?? 1));
+      const remainingSourceSec = Math.max(0.1, durationSec - startOffset);
+      const scaledDurationSec = remainingSourceSec / rate;
+
       const Tone = await import("tone");
       toneModule = Tone;
       await Tone.start();
@@ -91,12 +102,21 @@ export function createMidiPlaybackController(): MidiPlaybackController {
       transport.cancel(0);
       transport.position = 0;
 
-      const events = notes.map((note) => ({
-        time: note.time,
-        name: note.name,
-        duration: Math.max(0.06, note.duration),
-        velocity: Math.max(0.15, Math.min(1, note.velocity)),
-      }));
+      const events = notes
+        .filter((note) => note.time + note.duration > startOffset + 0.02)
+        .map((note) => {
+          const shiftedStart = Math.max(0, note.time - startOffset);
+          const trimmedDur =
+            note.time < startOffset
+              ? Math.max(0.06, note.time + note.duration - startOffset)
+              : Math.max(0.06, note.duration);
+          return {
+            time: shiftedStart / rate,
+            name: note.name,
+            duration: Math.max(0.05, trimmedDur / rate),
+            velocity: Math.max(0.15, Math.min(1, note.velocity)),
+          };
+        });
 
       part = new Tone.Part((time, value) => {
         if (!isPlaying || !synth) return;
@@ -114,14 +134,15 @@ export function createMidiPlaybackController(): MidiPlaybackController {
 
       const tick = () => {
         if (!isPlaying) return;
-        const elapsed = Math.max(0, transport.seconds);
-        if (elapsed >= durationSec) {
+        const elapsedScaled = Math.max(0, transport.seconds);
+        const currentSourceSec = Math.min(durationSec, startOffset + elapsedScaled * rate);
+        if (elapsedScaled >= scaledDurationSec) {
           onTick(durationSec);
           stopInternal();
           onEnded();
           return;
         }
-        onTick(elapsed);
+        onTick(currentSourceSec);
         rafId = requestAnimationFrame(tick);
       };
       rafId = requestAnimationFrame(tick);
@@ -132,7 +153,7 @@ export function createMidiPlaybackController(): MidiPlaybackController {
           stopInternal();
           onEnded();
         }
-      }, Math.ceil((durationSec + 0.35) * 1000));
+      }, Math.ceil((scaledDurationSec + 0.35) * 1000));
     },
 
     stop() {

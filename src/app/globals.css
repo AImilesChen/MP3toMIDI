@@ -93,3 +93,35 @@
     transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out allow-discrete;
   }
 }
+
+/* Clean A4/Letter sheet-only printing for MIDI to Sheet Music */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body.printing-sheet * {
+    visibility: hidden;
+  }
+
+  body.printing-sheet .sheet-print-area,
+  body.printing-sheet .sheet-print-area * {
+    visibility: visible;
+  }
+
+  body.printing-sheet .sheet-print-area {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  body.printing-sheet .sheet-no-print {
+    display: none !important;
+  }
+}

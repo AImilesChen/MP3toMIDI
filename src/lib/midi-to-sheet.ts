@@ -1,4 +1,7 @@
-import type { DetectedNote } from "./audio-to-midi";
+import { midiNumberToNoteName, type DetectedNote } from "./audio-to-midi";
+
+export type SheetClefMode = "grand" | "treble" | "bass";
+export type SheetNoteLabelMode = "off" | "letter" | "solfege";
 
 export interface QuantizedScoreNote {
   midi: number;
@@ -12,6 +15,8 @@ export interface QuantizedScoreNote {
   durationBeats: number;
   measureIndex: number;
   beatInMeasure: number;
+  timeSec: number;
+  endSec: number;
   noteType: "whole" | "half" | "quarter" | "eighth";
 }
 
@@ -30,6 +35,26 @@ const STEP_MAP: Array<{ step: QuantizedScoreNote["step"]; alter: 0 | 1; diatonic
   { step: "B", alter: 0, diatonicOffset: 6 },
 ];
 
+const SOLFEGE_MAP: Record<QuantizedScoreNote["step"], string> = {
+  C: "Do",
+  D: "Re",
+  E: "Mi",
+  F: "Fa",
+  G: "Sol",
+  A: "La",
+  B: "Si",
+};
+
+export function formatSheetNoteLabel(
+  note: Pick<QuantizedScoreNote, "step" | "alter">,
+  mode: SheetNoteLabelMode
+): string {
+  if (mode === "off") return "";
+  const sharp = note.alter === 1 ? "♯" : "";
+  if (mode === "solfege") return `${SOLFEGE_MAP[note.step]}${sharp}`;
+  return `${note.step}${sharp}`;
+}
+
 function durationToType(beats: number): QuantizedScoreNote["noteType"] {
   if (beats >= 3.25) return "whole";
   if (beats >= 1.5) return "half";
@@ -37,24 +62,50 @@ function durationToType(beats: number): QuantizedScoreNote["noteType"] {
   return "eighth";
 }
 
+export function transposeAndFilterNotes(
+  notes: DetectedNote[],
+  transposeSemitones = 0,
+  clefMode: SheetClefMode = "grand"
+): DetectedNote[] {
+  const result: DetectedNote[] = [];
+  for (const n of notes) {
+    const shifted = Math.max(21, Math.min(108, Math.round(n.midi + transposeSemitones)));
+    if (clefMode === "treble" && shifted < 60) continue;
+    if (clefMode === "bass" && shifted >= 60) continue;
+    result.push({
+      ...n,
+      midi: shifted,
+      name: midiNumberToNoteName(shifted),
+    });
+  }
+  return result;
+}
+
 export function quantizeNotesForSheet(
   notes: DetectedNote[],
-  bpm = 120
+  bpm = 120,
+  transposeSemitones = 0,
+  clefMode: SheetClefMode = "grand"
 ): {
   scoreNotes: QuantizedScoreNote[];
   measureCount: number;
   bpm: number;
 } {
-  const secPerBeat = 60 / Math.max(40, Math.min(240, bpm));
+  const safeBpm = Math.max(40, Math.min(240, bpm));
+  const secPerBeat = 60 / safeBpm;
   const scoreNotes: QuantizedScoreNote[] = [];
   let maxMeasure = 0;
 
   for (const n of notes) {
-    const pitch = Math.max(28, Math.min(96, Math.round(n.midi)));
+    const pitch = Math.max(28, Math.min(96, Math.round(n.midi + transposeSemitones)));
+    if (clefMode === "treble" && pitch < 60) continue;
+    if (clefMode === "bass" && pitch >= 60) continue;
+
     const info = STEP_MAP[pitch % 12];
     const octave = Math.floor(pitch / 12) - 1;
     const diatonicIndex = octave * 7 + info.diatonicOffset;
-    const clef: "treble" | "bass" = pitch >= 60 ? "treble" : "bass";
+    const clef: "treble" | "bass" =
+      clefMode === "treble" ? "treble" : clefMode === "bass" ? "bass" : pitch >= 60 ? "treble" : "bass";
 
     // Quantize start to nearest 1/2 beat (eighth note grid)
     const startBeat = Math.max(0, Math.round((n.time / secPerBeat) * 2) / 2);
@@ -66,7 +117,7 @@ export function quantizeNotesForSheet(
 
     scoreNotes.push({
       midi: pitch,
-      name: n.name,
+      name: midiNumberToNoteName(pitch),
       step: info.step,
       alter: info.alter,
       octave,
@@ -76,8 +127,17 @@ export function quantizeNotesForSheet(
       durationBeats,
       measureIndex,
       beatInMeasure,
+      timeSec: n.time,
+      endSec: n.time + Math.max(0.08, n.duration),
       noteType: durationToType(durationBeats),
     });
+  }
+
+  // Keep total measure count consistent with full song length even when filtering one hand
+  for (const n of notes) {
+    const startBeat = Math.max(0, Math.round((n.time / secPerBeat) * 2) / 2);
+    const measureIndex = Math.floor(startBeat / 4);
+    if (measureIndex > maxMeasure) maxMeasure = measureIndex;
   }
 
   scoreNotes.sort((a, b) => a.startBeat - b.startBeat || a.midi - b.midi);
@@ -85,7 +145,7 @@ export function quantizeNotesForSheet(
   return {
     scoreNotes,
     measureCount: Math.max(1, maxMeasure + 1),
-    bpm,
+    bpm: safeBpm,
   };
 }
 
@@ -95,15 +155,24 @@ export function quantizeNotesForSheet(
 export function buildMusicXml(
   notes: DetectedNote[],
   title: string,
-  bpm = 120
+  bpm = 120,
+  transposeSemitones = 0,
+  clefMode: SheetClefMode = "grand"
 ): string {
-  const { scoreNotes, measureCount } = quantizeNotesForSheet(notes, bpm);
-  const safeTitle = title
-    .replace(/[<>&"']/g, "")
-    .replace(/\.[^/.]+$/, "")
-    .trim() || "Transcribed Score";
+  const { scoreNotes, measureCount } = quantizeNotesForSheet(
+    notes,
+    bpm,
+    transposeSemitones,
+    clefMode
+  );
+  const safeTitle =
+    title
+      .replace(/[<>&"']/g, "")
+      .replace(/\.[^/.]+$/, "")
+      .trim() || "Transcribed Score";
 
   const divisions = 2; // 2 divisions per quarter note (eighth-note resolution)
+  const staves = clefMode === "grand" ? 2 : 1;
   const lines: string[] = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">',
@@ -120,9 +189,15 @@ export function buildMusicXml(
       lines.push(`        <divisions>${divisions}</divisions>`);
       lines.push("        <key><fifths>0</fifths></key>");
       lines.push("        <time><beats>4</beats><beat-type>4</beat-type></time>");
-      lines.push("        <staves>2</staves>");
-      lines.push("        <clef number=\"1\"><sign>G</sign><line>2</line></clef>");
-      lines.push("        <clef number=\"2\"><sign>F</sign><line>4</line></clef>");
+      lines.push(`        <staves>${staves}</staves>`);
+      if (clefMode === "grand") {
+        lines.push('        <clef number="1"><sign>G</sign><line>2</line></clef>');
+        lines.push('        <clef number="2"><sign>F</sign><line>4</line></clef>');
+      } else if (clefMode === "treble") {
+        lines.push('        <clef number="1"><sign>G</sign><line>2</line></clef>');
+      } else {
+        lines.push('        <clef number="1"><sign>F</sign><line>4</line></clef>');
+      }
       lines.push("      </attributes>");
       lines.push(
         `      <direction placement="above"><sound tempo="${Math.round(bpm)}"/></direction>`
@@ -139,7 +214,7 @@ export function buildMusicXml(
       for (const n of inMeasure) {
         const isChord = prevBeat === n.beatInMeasure;
         const durDivs = Math.max(1, Math.round(n.durationBeats * divisions));
-        const staff = n.clef === "treble" ? 1 : 2;
+        const staff = clefMode === "grand" ? (n.clef === "treble" ? 1 : 2) : 1;
         lines.push("      <note>");
         if (isChord) lines.push("        <chord/>");
         lines.push("        <pitch>");
