@@ -683,7 +683,9 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
               <div className="mb-6 flex flex-wrap items-center justify-center gap-1.5 font-mono text-[11px] text-[#D6D3D1]">
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">.MP3</span>
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">.WAV (PCM)</span>
-                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">Browser DSP</span>
+                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">
+                  {isZh ? "浏览器本地分析" : "Browser DSP"}
+                </span>
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-3">

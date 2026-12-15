@@ -14,7 +14,7 @@ export default function ZhKeyFinderPage() {
   return (
     <ZhToolPageTemplate
       slug="key-finder"
-      h1="免费在线调性检测工具（Key Finder）"
+      h1="免费在线调性检测工具"
       subtitle="拖入 MP3 或 WAV，在浏览器本地分析歌曲大小调、Camelot 混音码、音阶音符与 12 音高能量图。"
       workbench={<AudioAnalysisWorkbench mode="key" />}
       stepsKicker="01 / 使用步骤"

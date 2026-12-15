@@ -14,7 +14,7 @@ export default function ZhChordDetectorPage() {
   return (
     <ZhToolPageTemplate
       slug="chord-detector"
-      h1="免费在线和弦检测工具（Chord Detector）"
+      h1="免费在线和弦检测工具"
       subtitle="本地识别 MP3 / WAV 歌曲和弦走向，实时同步钢琴键位图、慢放移调跟弹，并支持一键复制和弦谱与导出 .mid 和弦轨。"
       workbench={<AudioAnalysisWorkbench mode="chord" />}
       stepsKicker="01 / 使用步骤"
