@@ -1,3 +1,5 @@
+import { Midi } from "@tonejs/midi";
+
 export type ConfidenceLevel = "high" | "medium" | "low";
 
 export interface BpmResult {
@@ -634,4 +636,69 @@ export function createSampleAnalysisAudio(): {
     wavUrl,
     fileName: "sample-c-major-100bpm.wav",
   };
+}
+
+export interface ChordTriadInfo {
+  label: string;
+  rootIndex: number;
+  quality: "major" | "minor";
+  pitchClasses: number[];
+  noteNames: string[];
+  midiNotes: number[];
+}
+
+export function getChordTriadInfo(chord: string, semitones = 0): ChordTriadInfo {
+  const trimmed = chord.trim();
+  const isMinor = trimmed.endsWith("m");
+  const rootName = isMinor ? trimmed.slice(0, -1) : trimmed;
+  const baseIdx = (PITCH_CLASS_NAMES as readonly string[]).indexOf(rootName);
+  const safeBase = baseIdx >= 0 ? baseIdx : 0;
+  const shiftedRoot = ((safeBase + semitones) % 12 + 12) % 12;
+  const intervals = isMinor ? [0, 3, 7] : [0, 4, 7];
+
+  const pitchClasses = intervals.map((iv) => (shiftedRoot + iv) % 12);
+  const noteNames = pitchClasses.map((pc) => PITCH_CLASS_NAMES[pc]);
+  // Voiced cleanly in middle register (C4=60 .. B4=71 + intervals)
+  const rootMidi = 60 + shiftedRoot;
+  const midiNotes = intervals.map((iv) => rootMidi + iv);
+
+  return {
+    label: `${PITCH_CLASS_NAMES[shiftedRoot]}${isMinor ? "m" : ""}`,
+    rootIndex: shiftedRoot,
+    quality: isMinor ? "minor" : "major",
+    pitchClasses,
+    noteNames,
+    midiNotes,
+  };
+}
+
+export function transposeChordLabel(chord: string, semitones: number): string {
+  return getChordTriadInfo(chord, semitones).label;
+}
+
+export function buildChordProgressionMidi(
+  segments: ChordSegment[],
+  semitones = 0,
+  bpm = 120
+): Uint8Array {
+  const midi = new Midi();
+  midi.header.setTempo(Math.max(40, Math.min(240, Math.round(bpm || 120))));
+  const track = midi.addTrack();
+  track.name = "Detected Chords";
+  track.instrument.number = 0; // Acoustic Grand Piano
+
+  for (const seg of segments) {
+    const triad = getChordTriadInfo(seg.chord, semitones);
+    const duration = Math.max(0.25, seg.endSec - seg.startSec);
+    for (const midiNote of triad.midiNotes) {
+      track.addNote({
+        midi: midiNote,
+        time: Math.max(0, seg.startSec),
+        duration,
+        velocity: 0.78,
+      });
+    }
+  }
+
+  return midi.toArray();
 }

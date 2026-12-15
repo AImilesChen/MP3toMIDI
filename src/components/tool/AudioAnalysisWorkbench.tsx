@@ -3,14 +3,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { decodeAudioFile, formatTime } from "@/lib/audio-to-midi";
 import {
+  buildChordProgressionMidi,
   createSampleAnalysisAudio,
   detectBpm,
   detectChords,
   detectKey,
+  getChordTriadInfo,
   getCompatibleCamelotKeys,
   getScaleNotes,
   getTempoMarking,
   PITCH_CLASS_NAMES,
+  transposeChordLabel,
   transposeKeyLabel,
   type BpmResult,
   type ChordResult,
@@ -19,6 +22,7 @@ import {
   type KeyResult,
 } from "@/lib/audio-analysis";
 import { trackEvent } from "@/lib/analytics";
+import { ChordKeyboardDiagram } from "./ChordKeyboardDiagram";
 
 export type AnalysisMode = "bpm" | "key" | "chord";
 
@@ -96,10 +100,14 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
   const [chordResult, setChordResult] = useState<ChordResult | null>(null);
   const [activeChordIdx, setActiveChordIdx] = useState<number | null>(null);
 
-  // Interactive Track Analysis sliders
+  // Interactive Track Analysis & Chord Practice controls
   const [speedMultiplier, setSpeedMultiplier] = useState(1.0);
   const [semitoneShift, setSemitoneShift] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [copiedChords, setCopiedChords] = useState(false);
+  const [loopSegment, setLoopSegment] = useState(false);
+  const [loopTargetIdx, setLoopTargetIdx] = useState<number | null>(null);
+  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
 
   // BPM Finder exclusive: Metronome & Tap Tempo
   const [metronomeOn, setMetronomeOn] = useState(false);
@@ -166,6 +174,9 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
               );
             }
             setChordResult(chords);
+            setBpmResult(detectBpm(buffer));
+            setKeyResult(detectKey(buffer));
+            setLoopTargetIdx(null);
             trackEvent("chord_analysis", { page: "chord-detector" });
           }
         } catch {
@@ -242,14 +253,106 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
     if (stopTimerRef.current) clearTimeout(stopTimerRef.current);
 
     setActiveChordIdx(idx);
+    setLoopTargetIdx(idx);
     el.currentTime = seg.startSec;
+    el.playbackRate = speedMultiplier;
     void el.play().catch(() => undefined);
+  };
 
-    const playDurationMs = Math.max(400, (seg.endSec - seg.startSec) * 1000);
-    stopTimerRef.current = setTimeout(() => {
-      el.pause();
-      setActiveChordIdx(null);
-    }, playDurationMs);
+  const handleAudioTimeUpdate = () => {
+    if (mode !== "chord" || !chordResult || chordResult.segments.length === 0) return;
+    const el = audioElRef.current;
+    if (!el) return;
+    const t = el.currentTime;
+
+    if (loopSegment && loopTargetIdx !== null) {
+      const target = chordResult.segments[loopTargetIdx];
+      if (target && t >= target.endSec) {
+        el.currentTime = target.startSec;
+        return;
+      }
+    }
+
+    const foundIdx = chordResult.segments.findIndex(
+      (seg) => t >= seg.startSec && t < seg.endSec
+    );
+    if (foundIdx !== -1 && foundIdx !== activeChordIdx) {
+      setActiveChordIdx(foundIdx);
+    }
+  };
+
+  const playTriadPreview = (midiNotes: number[]) => {
+    try {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      for (const midi of midiNotes) {
+        const freq = 440 * Math.pow(2, (midi - 69) / 12);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.9);
+      }
+      setTimeout(() => void ctx.close().catch(() => undefined), 1000);
+    } catch {
+      // Ignore Web Audio errors
+    }
+  };
+
+  const handleCopyChords = async () => {
+    if (!chordResult) return;
+    const lines = [
+      `Chord Progression — ${fileName || "Audio"}${
+        semitoneShift !== 0
+          ? ` (Transposed ${semitoneShift > 0 ? `+${semitoneShift}` : semitoneShift} st)`
+          : ""
+      }`,
+      ...(bpmResult && keyResult && liveKey
+        ? [`Key: ${liveKey.label} | Tempo: ${bpmResult.bpm} BPM`]
+        : []),
+      "",
+      ...chordResult.segments.map((seg) => {
+        const triad = getChordTriadInfo(seg.chord, semitoneShift);
+        return `${formatTime(seg.startSec)} – ${formatTime(seg.endSec)}  |  ${triad.label}  (${triad.noteNames.join("-")})`;
+      }),
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopiedChords(true);
+      setTimeout(() => setCopiedChords(false), 2000);
+    } catch {
+      // Ignore clipboard errors
+    }
+  };
+
+  const handleExportChordsMidi = () => {
+    if (!chordResult || chordResult.segments.length === 0) return;
+    const midiBytes = buildChordProgressionMidi(
+      chordResult.segments,
+      semitoneShift,
+      bpmResult?.bpm ?? 120
+    );
+    const blob = new Blob([new Uint8Array(midiBytes)], { type: "audio/midi" });
+    const url = URL.createObjectURL(blob);
+    const base = (fileName || "chord-progression").replace(/\.[^/.]+$/, "");
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${base}-chords.mid`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    trackEvent("midi_download", { page: "chord-detector" });
   };
 
   const handleReset = () => {
@@ -264,9 +367,13 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
     setChordResult(null);
     setErrorMsg(null);
     setActiveChordIdx(null);
+    setLoopTargetIdx(null);
+    setLoopSegment(false);
+    setIsAudioPlaying(false);
     setSpeedMultiplier(1.0);
     setSemitoneShift(0);
     setCopied(false);
+    setCopiedChords(false);
     setTapTimestamps([]);
     setTapBpm(null);
     if (fileInputRef.current) fileInputRef.current.value = "";
@@ -581,6 +688,10 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
               ref={audioElRef}
               controls
               src={audioUrl}
+              onTimeUpdate={handleAudioTimeUpdate}
+              onPlay={() => setIsAudioPlaying(true)}
+              onPause={() => setIsAudioPlaying(false)}
+              onEnded={() => setIsAudioPlaying(false)}
               className="h-10 w-full rounded"
             />
           </div>
@@ -828,58 +939,291 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
           </div>
         ) : null}
 
-        {/* Mode 3: Chord Timeline Result */}
-        {mode === "chord" && chordResult && chordResult.segments.length > 0 ? (
-          <div className="space-y-4 rounded-[14px] border border-studio-border bg-[#1A1816] p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <span className="block font-mono text-xs uppercase tracking-wider text-studio-muted">
-                  Detected Chords ({chordResult.segments.length} segments)
-                </span>
-                <p className="mt-1 text-sm text-studio-text">
+        {/* Mode 3: Upgraded Interactive Chord Detector */}
+        {mode === "chord" && chordResult && chordResult.segments.length > 0 ? (() => {
+          const currentIdx = activeChordIdx ?? 0;
+          const currentSeg = chordResult.segments[currentIdx] ?? chordResult.segments[0];
+          const nextSeg = chordResult.segments[currentIdx + 1] ?? null;
+          const currentTriad = getChordTriadInfo(currentSeg.chord, semitoneShift);
+          const nextTriad = nextSeg ? getChordTriadInfo(nextSeg.chord, semitoneShift) : null;
+          const transposedUnique = Array.from(
+            new Set(
+              chordResult.uniqueChords.map((c) => transposeChordLabel(c, semitoneShift))
+            )
+          );
+
+          return (
+            <div className="space-y-5 rounded-[14px] border border-studio-border bg-[#1A1816] p-5 sm:p-6">
+              {/* Top Header: Summary Badges + Copy / Export MIDI */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs uppercase tracking-wider text-studio-muted">
+                    {chordResult.segments.length} Chords
+                  </span>
+                  {liveKey ? (
+                    <span className="rounded-md border border-studio-border bg-[#141312] px-2.5 py-1 font-mono text-xs text-studio-text">
+                      Key: <strong className="text-accent">{liveKey.label}</strong>
+                    </span>
+                  ) : null}
+                  {bpmResult ? (
+                    <span className="rounded-md border border-studio-border bg-[#141312] px-2.5 py-1 font-mono text-xs text-studio-text">
+                      Tempo: <strong>{bpmResult.bpm} BPM</strong>
+                    </span>
+                  ) : null}
+                  <ConfidenceBadge level={chordResult.confidence} />
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyChords()}
+                    className="min-h-9 rounded-lg border border-studio-border bg-[#141312] px-3 font-mono text-xs text-studio-text transition-colors hover:border-accent"
+                  >
+                    {copiedChords ? "Copied!" : "Copy Chords"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportChordsMidi}
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-accent px-3.5 font-display text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Export Chords .mid
+                  </button>
+                </div>
+              </div>
+
+              {/* Live Chord Teleprompter: Now Playing + Piano Diagram + Next Up */}
+              <div className="grid grid-cols-1 gap-4 rounded-[14px] border border-studio-border bg-[#141312] p-4 sm:p-5 lg:grid-cols-12">
+                {/* Current Chord + Triad Notes */}
+                <div className="flex flex-col justify-between gap-3 lg:col-span-4">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`h-2 w-2 rounded-full ${
+                          isAudioPlaying ? "animate-pulse bg-accent" : "bg-emerald-500"
+                        }`}
+                      />
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-studio-muted">
+                        {isAudioPlaying ? "Now Playing" : "Selected Chord"} ·{" "}
+                        {formatTime(currentSeg.startSec)} – {formatTime(currentSeg.endSec)}
+                      </span>
+                    </div>
+                    <div className="mt-2 flex items-baseline gap-3">
+                      <span className="font-display text-5xl font-bold tracking-tight text-white">
+                        {currentTriad.label}
+                      </span>
+                      <span className="font-mono text-xs text-studio-muted">
+                        {currentTriad.quality === "minor" ? "Minor triad" : "Major triad"}
+                      </span>
+                    </div>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                      {currentTriad.noteNames.map((n, i) => (
+                        <span
+                          key={`${n}-${i}`}
+                          className={`rounded px-2 py-0.5 font-mono text-xs font-semibold ${
+                            i === 0
+                              ? "bg-accent text-white"
+                              : "border border-studio-border bg-[#1E1C1A] text-studio-text"
+                          }`}
+                        >
+                          {n}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => playTriadPreview(currentTriad.midiNotes)}
+                    className="inline-flex min-h-9 w-fit items-center gap-1.5 rounded-lg border border-[#38342F] bg-[#1E1C1A] px-3 font-mono text-xs text-studio-text transition-colors hover:border-accent hover:text-white"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="6 4 20 12 6 20 6 4" />
+                    </svg>
+                    Hear {currentTriad.label} Piano Chord
+                  </button>
+                </div>
+
+                {/* Piano Fingering Diagram */}
+                <div className="flex flex-col items-center justify-center gap-2 border-y border-studio-border py-4 lg:col-span-5 lg:border-x lg:border-y-0 lg:px-4 lg:py-0">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-studio-muted">
+                    Piano Keys ({currentTriad.noteNames.join(" · ")})
+                  </span>
+                  <ChordKeyboardDiagram
+                    midiNotes={currentTriad.midiNotes}
+                    chordLabel={currentTriad.label}
+                  />
+                </div>
+
+                {/* Next Chord Preview */}
+                <div className="flex flex-col justify-between gap-2 lg:col-span-3 lg:pl-1">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-studio-muted">
+                    Next Chord
+                  </span>
+                  {nextSeg && nextTriad ? (
+                    <button
+                      type="button"
+                      onClick={() => handlePlayChordSegment(nextSeg, currentIdx + 1)}
+                      className="flex flex-col items-start rounded-xl border border-studio-border bg-[#1A1816] p-3.5 text-left transition-colors hover:border-accent"
+                    >
+                      <span className="font-display text-3xl font-bold text-studio-text">
+                        {nextTriad.label}
+                      </span>
+                      <span className="mt-1 font-mono text-xs text-accent">
+                        {nextTriad.noteNames.join(" · ")}
+                      </span>
+                      <span className="mt-1 font-mono text-[11px] text-studio-muted">
+                        at {formatTime(nextSeg.startSec)} →
+                      </span>
+                    </button>
+                  ) : (
+                    <div className="rounded-xl border border-studio-border bg-[#1A1816] p-3.5 font-mono text-xs text-studio-muted">
+                      End of track
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Practice Control Bar: Speed + Transpose + Loop */}
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-studio-border bg-[#141312] px-4 py-3">
+                {/* Playback Speed */}
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-studio-muted">
+                    Speed
+                  </span>
+                  <div className="inline-flex rounded-lg border border-studio-border bg-[#1A1816] p-0.5">
+                    {[0.5, 0.75, 1.0].map((spd) => (
+                      <button
+                        key={spd}
+                        type="button"
+                        onClick={() => setSpeedMultiplier(spd)}
+                        className={`rounded-md px-2.5 py-1 font-mono text-xs font-semibold transition-colors ${
+                          speedMultiplier === spd
+                            ? "bg-accent text-white"
+                            : "text-studio-muted hover:text-studio-text"
+                        }`}
+                      >
+                        {spd === 1 ? "1×" : `${spd}×`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Transpose / Capo */}
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-studio-muted">
+                    Transpose
+                  </span>
+                  <div className="inline-flex items-center rounded-lg border border-studio-border bg-[#1A1816] p-0.5 font-mono text-xs">
+                    <button
+                      type="button"
+                      aria-label="Transpose down one semitone"
+                      onClick={() => setSemitoneShift((s) => Math.max(-6, s - 1))}
+                      className="rounded px-2.5 py-1 text-studio-text hover:bg-[#262320]"
+                    >
+                      −
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSemitoneShift(0)}
+                      title="Click to reset transpose"
+                      className="min-w-[54px] px-2 py-1 text-center font-semibold text-accent"
+                    >
+                      {semitoneShift > 0 ? `+${semitoneShift}` : semitoneShift} st
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Transpose up one semitone"
+                      onClick={() => setSemitoneShift((s) => Math.min(6, s + 1))}
+                      className="rounded px-2.5 py-1 text-studio-text hover:bg-[#262320]"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                {/* Loop Segment Toggle */}
+                <button
+                  type="button"
+                  onClick={() => setLoopSegment((v) => !v)}
+                  className={`inline-flex min-h-8 items-center gap-1.5 rounded-lg border px-3 font-mono text-xs font-semibold transition-colors ${
+                    loopSegment
+                      ? "border-accent bg-accent/15 text-accent"
+                      : "border-studio-border bg-[#1A1816] text-studio-muted hover:text-studio-text"
+                  }`}
+                >
+                  <span>Loop Segment: {loopSegment ? "ON" : "OFF"}</span>
+                </button>
+              </div>
+
+              {/* Unique Chords Summary */}
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <p className="text-studio-muted">
                   Unique chords:{" "}
                   <span className="font-mono font-semibold text-accent">
-                    {chordResult.uniqueChords.join(" · ")}
+                    {transposedUnique.join(" · ")}
                   </span>
                 </p>
+                <span className="font-mono text-[11px] text-studio-muted">
+                  Click any chord block to jump &amp; play along
+                </span>
               </div>
-              <ConfidenceBadge level={chordResult.confidence} />
+
+              {/* Interactive Chord Timeline Grid */}
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4">
+                {chordResult.segments.map((seg, idx) => {
+                  const isActive = currentIdx === idx;
+                  const triad = getChordTriadInfo(seg.chord, semitoneShift);
+                  const segDur = Math.max(0.5, seg.endSec - seg.startSec);
+                  return (
+                    <button
+                      key={`${seg.chord}-${seg.startSec}-${idx}`}
+                      type="button"
+                      onClick={() => handlePlayChordSegment(seg, idx)}
+                      className={`group flex flex-col items-start gap-1.5 rounded-xl border p-3.5 text-left transition-all ${
+                        isActive
+                          ? "border-accent bg-[#2B1D17] text-white shadow-[0_0_0_1px_rgba(217,78,31,0.35)]"
+                          : "border-studio-border bg-[#141312] text-studio-text hover:border-accent/70 hover:bg-[#1C1917]"
+                      }`}
+                    >
+                      <div className="flex w-full items-center justify-between">
+                        <span className="font-display text-2xl font-bold">
+                          {triad.label}
+                        </span>
+                        <span
+                          className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-[10px] transition-colors ${
+                            isActive
+                              ? "bg-accent text-white"
+                              : "bg-[#24211E] text-studio-muted group-hover:bg-accent/20 group-hover:text-accent"
+                          }`}
+                        >
+                          ▶
+                        </span>
+                      </div>
+                      <span className="font-mono text-[11px] text-accent">
+                        {triad.noteNames.join(" · ")}
+                      </span>
+                      <div className="flex w-full items-center justify-between font-mono text-[11px] text-studio-muted">
+                        <span>
+                          {formatTime(seg.startSec)} – {formatTime(seg.endSec)}
+                        </span>
+                        <span>{segDur.toFixed(1)}s</span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="border-t border-studio-border pt-3 text-xs leading-relaxed text-studio-muted">
+                {cfg.notice}
+              </p>
             </div>
-
-            <p className="font-mono text-xs text-studio-muted">
-              Click any chord block below to play that exact audio segment:
-            </p>
-
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4">
-              {chordResult.segments.map((seg, idx) => {
-                const isActive = activeChordIdx === idx;
-                return (
-                  <button
-                    key={`${seg.chord}-${seg.startSec}-${idx}`}
-                    type="button"
-                    onClick={() => handlePlayChordSegment(seg, idx)}
-                    className={`flex flex-col items-start gap-1 rounded-lg border p-3 text-left transition-colors ${
-                      isActive
-                        ? "border-accent bg-[#2B1D17] text-white"
-                        : "border-studio-border bg-[#141312] text-studio-text hover:border-accent/70"
-                    }`}
-                  >
-                    <span className="font-display text-xl font-bold">
-                      {seg.chord}
-                    </span>
-                    <span className="font-mono text-[11px] text-studio-muted">
-                      {formatTime(seg.startSec)} – {formatTime(seg.endSec)}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <p className="border-t border-studio-border pt-3 text-xs leading-relaxed text-studio-muted">
-              {cfg.notice}
-            </p>
-          </div>
-        ) : null}
+          );
+        })() : null}
 
         {!hasResult && analyzing ? (
           <div className="rounded-lg border border-studio-border bg-[#1A1816] px-4 py-6 text-center font-mono text-xs text-studio-muted">
