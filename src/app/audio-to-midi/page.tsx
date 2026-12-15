@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getAlternates } from "@/i18n/config";
 import { Workbench } from "@/components/tool/Workbench";
 import { RelatedToolsSection } from "@/components/sections/RelatedToolsSection";
 import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Free Audio to MIDI Converter — Transcribe Recordings Locally",
   description:
     "Convert supported audio files (MP3 and WAV) into playable MIDI notes right in your browser. Trim audio, preview the Piano Roll, and download .mid free.",
-  alternates: { canonical: "/audio-to-midi" },
+  alternates: getAlternates("en", "/audio-to-midi"),
 };
 
 const FORMAT_MATRIX = [

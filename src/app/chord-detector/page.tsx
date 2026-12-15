@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getAlternates } from "@/i18n/config";
 import { AudioAnalysisWorkbench } from "@/components/tool/AudioAnalysisWorkbench";
 import { RelatedToolsSection } from "@/components/sections/RelatedToolsSection";
 import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Free Online Chord Detector — Find Chords From MP3 & WAV Audio",
   description:
     "Detect major and minor chord progressions over time from any MP3 or WAV song locally in your browser. Click any chord segment to play back that moment—100% free.",
-  alternates: { canonical: "/chord-detector" },
+  alternates: getAlternates("en", "/chord-detector"),
 };
 
 const PROGRESSION_TABLE = [

@@ -22,6 +22,7 @@ import {
   type KeyResult,
 } from "@/lib/audio-analysis";
 import { trackEvent } from "@/lib/analytics";
+import { useLocale } from "@/i18n/LocaleContext";
 import { ChordKeyboardDiagram } from "./ChordKeyboardDiagram";
 
 export type AnalysisMode = "bpm" | "key" | "chord";
@@ -86,8 +87,45 @@ function ConfidenceBadge({ level }: { level: ConfidenceLevel }) {
   );
 }
 
+const MODE_CONFIG_ZH: Record<
+  AnalysisMode,
+  {
+    statusReady: string;
+    dropTitle: string;
+    ctaLabel: string;
+    sampleLabel: string;
+    notice: string;
+  }
+> = {
+  bpm: {
+    statusReady: "本地 BPM 与调性引擎 · 已就绪",
+    dropTitle: "拖入 MP3 或 WAV 音频，获取完整速度（BPM）与调性分析报告",
+    ctaLabel: "选择音频测算 BPM",
+    sampleLabel: "加载 100 BPM 示例",
+    notice:
+      "全程在浏览器本地估算 · 自由速度（Rubato）、中途变速或无鼓点弱节奏曲目可能返回近似值或半速/倍速参考。",
+  },
+  key: {
+    statusReady: "本地调性与 BPM 引擎 · 已就绪",
+    dropTitle: "拖入 MP3 或 WAV 音频，获取大小调、Camelot 混音码与速度报告",
+    ctaLabel: "选择音频检测调性",
+    sampleLabel: "加载 C 大调示例",
+    notice:
+      "通过 12 音高能量谱（Chromagram）本地估算 · 中途转调、重失真或非标准定音歌曲可能出现多个候选调性。",
+  },
+  chord: {
+    statusReady: "本地和弦检测引擎 · 已就绪",
+    dropTitle: "拖入 MP3 或 WAV 音频，按时间轴检测和弦走向并同步钢琴键位",
+    ctaLabel: "选择音频检测和弦",
+    sampleLabel: "加载 C–Am–F–G 示例",
+    notice:
+      "浏览器本地估算（大/小三和弦）· 多乐器密集混音、七和弦/延伸和弦或重混响曲目可能返回近似和弦标记。",
+  },
+};
+
 export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
-  const cfg = MODE_CONFIG[mode];
+  const isZh = useLocale() === "zh";
+  const cfg = isZh ? MODE_CONFIG_ZH[mode] : MODE_CONFIG[mode];
   const [dragActive, setDragActive] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
@@ -567,7 +605,13 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
               analyzing ? "animate-pulse bg-amber-400" : "bg-emerald-500"
             }`}
           />
-          <span>{analyzing ? "ANALYZING AUDIO LOCALLY..." : cfg.statusReady}</span>
+          <span>
+            {analyzing
+              ? isZh
+                ? "正在浏览器本地分析音频..."
+                : "ANALYZING AUDIO LOCALLY..."
+              : cfg.statusReady}
+          </span>
         </div>
 
         {fileName && !analyzing ? (
@@ -578,7 +622,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                 onClick={() => runAnalysis(audioBuffer)}
                 className="min-h-9 rounded-md border border-studio-border bg-studio px-3 font-mono text-xs text-studio-text transition-colors hover:border-accent"
               >
-                Re-Analyze
+                {isZh ? "重新分析" : "Re-Analyze"}
               </button>
             ) : null}
             <button
@@ -586,7 +630,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
               onClick={handleReset}
               className="min-h-9 rounded-md border border-studio-border bg-studio px-3 font-mono text-xs text-studio-muted transition-colors hover:border-studio-text hover:text-studio-text"
             >
-              Start New File
+              {isZh ? "更换文件" : "Start New File"}
             </button>
           </div>
         ) : null}
@@ -632,7 +676,9 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                 {cfg.dropTitle}
               </p>
               <p className="mb-5 font-mono text-xs text-studio-muted">
-                Runs 100% locally in your browser · Instant DSP analysis · Zero uploads
+                {isZh
+                  ? "100% 浏览器本地 DSP 分析 · 毫秒级出结果 · 零文件上传"
+                  : "Runs 100% locally in your browser · Instant DSP analysis · Zero uploads"}
               </p>
               <div className="mb-6 flex flex-wrap items-center justify-center gap-1.5 font-mono text-[11px] text-[#D6D3D1]">
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">.MP3</span>
@@ -666,7 +712,11 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
             </div>
 
             <div className="flex items-center gap-2.5 rounded-lg border border-studio-border bg-[#1B1917] px-4 py-3 text-xs text-studio-muted">
-              <span>Processed locally in your browser. Your audio never leaves your device.</span>
+              <span>
+                {isZh
+                  ? "100% 浏览器本地处理，你的音频不会离开你的设备。"
+                  : "Processed locally in your browser. Your audio never leaves your device."}
+              </span>
             </div>
           </>
         ) : null}
@@ -979,7 +1029,13 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                     onClick={() => void handleCopyChords()}
                     className="min-h-9 rounded-lg border border-studio-border bg-[#141312] px-3 font-mono text-xs text-studio-text transition-colors hover:border-accent"
                   >
-                    {copiedChords ? "Copied!" : "Copy Chords"}
+                    {copiedChords
+                      ? isZh
+                        ? "已复制!"
+                        : "Copied!"
+                      : isZh
+                        ? "复制和弦谱"
+                        : "Copy Chords"}
                   </button>
                   <button
                     type="button"
@@ -991,7 +1047,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                       <polyline points="7 10 12 15 17 10" />
                       <line x1="12" y1="15" x2="12" y2="3" />
                     </svg>
-                    Export Chords .mid
+                    {isZh ? "导出和弦 .mid" : "Export Chords .mid"}
                   </button>
                 </div>
               </div>

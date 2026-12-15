@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getAlternates } from "@/i18n/config";
 import { AudioAnalysisWorkbench } from "@/components/tool/AudioAnalysisWorkbench";
 import { RelatedToolsSection } from "@/components/sections/RelatedToolsSection";
 import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Free Online Key Finder — Song Key, Camelot Wheel & Scale Notes",
   description:
     "Detect the musical key, Camelot harmonic mixing code, 7 scale notes, and 12-pitch chromagram of any MP3 or WAV song locally in your browser—100% free.",
-  alternates: { canonical: "/key-finder" },
+  alternates: getAlternates("en", "/key-finder"),
 };
 
 const CAMELOT_TABLE = [

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getAlternates } from "@/i18n/config";
 import { Workbench } from "@/components/tool/Workbench";
 import { RelatedToolsSection } from "@/components/sections/RelatedToolsSection";
 import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Free WAV to MIDI Converter Online — Local PCM Transcription",
   description:
     "Convert uncompressed WAV (PCM) recordings to playable MIDI (.mid) files locally in your browser. Trim clips, inspect Piano Roll notes, and export free with zero uploads.",
-  alternates: { canonical: "/wav-to-midi" },
+  alternates: getAlternates("en", "/wav-to-midi"),
 };
 
 const WAV_VS_MP3_TABLE = [

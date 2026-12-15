@@ -9,6 +9,8 @@ import { Footer } from "@/components/layout/Footer";
 import { Analytics } from "@/components/Analytics";
 import { CookieConsent } from "@/components/CookieConsent";
 import { StructuredData } from "@/components/StructuredData";
+import { HtmlLangSync } from "@/i18n/LocaleContext";
+import { getAlternates } from "@/i18n/config";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -40,9 +42,7 @@ export const metadata: Metadata = {
   },
   description:
     "Convert MP3 and WAV audio to MIDI right in your browser. Trim clips, preview notes on a Piano Roll, listen before downloading—free with no signup.",
-  alternates: {
-    canonical: "/",
-  },
+  alternates: getAlternates("en", "/"),
   openGraph: {
     type: "website",
     siteName: "MP3toMIDI.cc",
@@ -79,6 +79,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-paper text-ink antialiased">
+        <HtmlLangSync />
         <StructuredData />
         <Header />
         <main className="flex-1">{children}</main>

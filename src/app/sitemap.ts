@@ -1,99 +1,51 @@
 import type { MetadataRoute } from "next";
+import { LOCALES, localePath, SITE_URL } from "@/i18n/config";
+
+const ROUTES: Array<{
+  path: string;
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  priority: number;
+}> = [
+  { path: "/", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/wav-to-midi", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/audio-to-midi", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/midi-player", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/bpm-finder", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/key-finder", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/chord-detector", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/midi-to-mp3", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/midi-to-sheet-music", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/mp3-tag-editor", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/about", changeFrequency: "monthly", priority: 0.5 },
+  { path: "/privacy", changeFrequency: "monthly", priority: 0.3 },
+  { path: "/cookie-policy", changeFrequency: "monthly", priority: 0.3 },
+  { path: "/terms", changeFrequency: "monthly", priority: 0.3 },
+  { path: "/contact", changeFrequency: "monthly", priority: 0.3 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://mp3tomidi.cc";
   const now = new Date();
+  const entries: MetadataRoute.Sitemap = [];
 
-  return [
-    {
-      url: `${baseUrl}/`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/wav-to-midi`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/audio-to-midi`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/midi-player`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/bpm-finder`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/key-finder`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/chord-detector`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/midi-to-mp3`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/midi-to-sheet-music`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/mp3-tag-editor`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/cookie-policy`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-  ];
+  for (const route of ROUTES) {
+    const alternates = {
+      languages: {
+        en: `${SITE_URL}${localePath("en", route.path)}`,
+        "zh-Hans": `${SITE_URL}${localePath("zh", route.path)}`,
+        "x-default": `${SITE_URL}${localePath("en", route.path)}`,
+      },
+    };
+
+    for (const locale of LOCALES) {
+      entries.push({
+        url: `${SITE_URL}${localePath(locale, route.path)}`,
+        lastModified: now,
+        changeFrequency: route.changeFrequency,
+        priority: locale === "en" ? route.priority : Number((route.priority * 0.95).toFixed(2)),
+        alternates,
+      });
+    }
+  }
+
+  return entries;
 }

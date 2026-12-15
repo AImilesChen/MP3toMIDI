@@ -1,0 +1,81 @@
+import type { Metadata } from "next";
+
+export const LOCALES = ["en", "zh"] as const;
+export const NON_DEFAULT_LOCALES = ["zh"] as const;
+
+export type Locale = (typeof LOCALES)[number];
+export type NonDefaultLocale = (typeof NON_DEFAULT_LOCALES)[number];
+
+export const DEFAULT_LOCALE: Locale = "en";
+export const SITE_URL = "https://mp3tomidi.cc";
+
+export const LOCALE_META: Record<
+  Locale,
+  { label: string; shortLabel: string; htmlLang: string; hreflang: string }
+> = {
+  en: {
+    label: "English",
+    shortLabel: "EN",
+    htmlLang: "en",
+    hreflang: "en",
+  },
+  zh: {
+    label: "简体中文",
+    shortLabel: "中文",
+    htmlLang: "zh-CN",
+    hreflang: "zh-Hans",
+  },
+};
+
+export function isValidLocale(value: string): value is Locale {
+  return (LOCALES as readonly string[]).includes(value);
+}
+
+export function isNonDefaultLocale(value: string): value is NonDefaultLocale {
+  return (NON_DEFAULT_LOCALES as readonly string[]).includes(value);
+}
+
+export function getLocaleFromPathname(pathname: string | null | undefined): Locale {
+  if (!pathname) return DEFAULT_LOCALE;
+  for (const loc of NON_DEFAULT_LOCALES) {
+    if (pathname === `/${loc}` || pathname.startsWith(`/${loc}/`)) {
+      return loc;
+    }
+  }
+  return DEFAULT_LOCALE;
+}
+
+export function stripLocalePrefix(pathname: string): string {
+  for (const loc of NON_DEFAULT_LOCALES) {
+    if (pathname === `/${loc}`) return "/";
+    if (pathname.startsWith(`/${loc}/`)) {
+      return pathname.slice(loc.length + 1) || "/";
+    }
+  }
+  return pathname || "/";
+}
+
+export function localePath(locale: Locale, path: string): string {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (locale === DEFAULT_LOCALE) {
+    return normalized;
+  }
+  return normalized === "/" ? `/${locale}` : `/${locale}${normalized}`;
+}
+
+export function getAlternates(
+  locale: Locale,
+  basePath: string
+): NonNullable<Metadata["alternates"]> {
+  const normalized = basePath.startsWith("/") ? basePath : `/${basePath}`;
+  const canonical = localePath(locale, normalized);
+  const languages: Record<string, string> = {
+    en: `${SITE_URL}${localePath("en", normalized)}`,
+    "zh-Hans": `${SITE_URL}${localePath("zh", normalized)}`,
+    "x-default": `${SITE_URL}${localePath("en", normalized)}`,
+  };
+  return {
+    canonical,
+    languages,
+  };
+}

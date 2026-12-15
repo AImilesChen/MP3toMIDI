@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getAlternates } from "@/i18n/config";
 import { MidiPlayerWorkbench } from "@/components/tool/MidiPlayerWorkbench";
 import { RelatedToolsSection } from "@/components/sections/RelatedToolsSection";
 import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Free Online MIDI Player & Piano Roll Viewer — Play .mid in Browser",
   description:
     "Play .mid and .midi files right in your browser with a built-in synthesizer and visual Piano Roll. Inspect pitch, note timing, and melody—free with no DAW install.",
-  alternates: { canonical: "/midi-player" },
+  alternates: getAlternates("en", "/midi-player"),
 };
 
 const MIDI_VS_AUDIO_TABLE = [

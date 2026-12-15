@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+
 export interface FaqItem {
   question: string;
   lead: string;
@@ -49,9 +51,12 @@ export const HOME_FAQ_ITEMS: FaqItem[] = [
 
 export function FaqSection({
   items = HOME_FAQ_ITEMS,
+  locale = "en",
 }: {
   items?: FaqItem[];
+  locale?: Locale;
 }) {
+  const isZh = locale === "zh";
   return (
     <section
       id="faq"
@@ -61,16 +66,18 @@ export function FaqSection({
       <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-4">
           <span className="mb-2.5 block font-mono text-xs font-semibold uppercase tracking-wider text-accent-hover">
-            06 / FAQ
+            {isZh ? "06 / 常见问题" : "06 / FAQ"}
           </span>
           <h2
             id="faq-heading"
             className="mb-4 font-display text-3xl font-bold text-ink sm:text-4xl"
           >
-            Frequently Asked Questions
+            {isZh ? "常见问题解答" : "Frequently Asked Questions"}
           </h2>
           <p className="text-base text-ink-secondary">
-            Straight answers about privacy, accuracy, supported audio formats, and copyright.
+            {isZh
+              ? "关于隐私安全、转换准确度、支持格式与版权使用的透明解答。"
+              : "Straight answers about privacy, accuracy, supported audio formats, and copyright."}
           </p>
         </div>
 

@@ -9,9 +9,11 @@ import {
 } from "@/lib/audio-to-midi";
 import { createMidiPlaybackController, type MidiPlaybackController } from "@/lib/midi-player";
 import { trackEvent } from "@/lib/analytics";
+import { useLocale } from "@/i18n/LocaleContext";
 import { PianoRoll } from "./PianoRoll";
 
 export function MidiPlayerWorkbench() {
+  const isZh = useLocale() === "zh";
   const [dragActive, setDragActive] = useState(false);
   const [result, setResult] = useState<ConversionResult | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -83,7 +85,7 @@ export function MidiPlayerWorkbench() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-studio-border bg-studio-panel px-5 py-3.5">
         <div className="inline-flex items-center gap-2 font-mono text-xs text-studio-muted">
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
-          <span>BROWSER SYNTHESIZER · READY</span>
+          <span>{isZh ? "浏览器本地合成器 · 已就绪" : "BROWSER SYNTHESIZER · READY"}</span>
         </div>
         {result ? (
           <button
@@ -94,7 +96,7 @@ export function MidiPlayerWorkbench() {
             }}
             className="min-h-9 rounded-md border border-studio-border bg-studio px-3 font-mono text-xs text-studio-muted hover:border-studio-text hover:text-studio-text"
           >
-            Load Another MIDI
+            {isZh ? "加载其他 MIDI" : "Load Another MIDI"}
           </button>
         ) : null}
       </div>
@@ -130,20 +132,24 @@ export function MidiPlayerWorkbench() {
                 </svg>
               </div>
               <p className="mb-2 font-display text-xl font-bold text-studio-text sm:text-2xl">
-                Drop any .mid or .midi file to play &amp; inspect on Piano Roll
+                {isZh
+                  ? "拖入任意 .mid 或 .midi 文件，在线播放并查看钢琴卷帘"
+                  : "Drop any .mid or .midi file to play & inspect on Piano Roll"}
               </p>
               <p className="mb-5 font-mono text-xs text-studio-muted">
-                Instant browser synthesizer · Visual note grid · No DAW required
+                {isZh
+                  ? "浏览器内置合成器 · 可视化音符网格 · 无需安装 DAW"
+                  : "Instant browser synthesizer · Visual note grid · No DAW required"}
               </p>
               <div className="mb-6 flex flex-wrap items-center justify-center gap-1.5 font-mono text-[11px] text-[#D6D3D1]">
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">.MID</span>
                 <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">.MIDI</span>
-                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">Piano Roll</span>
-                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">Built-in Synth</span>
+                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">{isZh ? "钢琴卷帘" : "Piano Roll"}</span>
+                <span className="rounded border border-[#38342F] bg-[#24211E] px-2.5 py-0.5">{isZh ? "内置合成器" : "Built-in Synth"}</span>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <label className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center rounded-lg bg-accent px-7 font-display text-base font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto">
-                  Select MIDI File
+                  {isZh ? "选择 MIDI 文件" : "Select MIDI File"}
                   <input
                     type="file"
                     accept=".mid,.midi,audio/midi"
@@ -163,13 +169,17 @@ export function MidiPlayerWorkbench() {
                   }}
                   className="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border border-[#3F3B36] px-6 text-sm font-medium text-studio-text transition-colors hover:border-studio-text hover:bg-[#262320] sm:w-auto"
                 >
-                  Load Sample MIDI
+                  {isZh ? "加载示例 MIDI" : "Load Sample MIDI"}
                 </button>
               </div>
             </div>
 
             <div className="flex items-center gap-2.5 rounded-lg border border-studio-border bg-[#1B1917] px-4 py-3 text-xs text-studio-muted">
-              <span>Played locally in your browser. Your MIDI files are never uploaded to our servers.</span>
+              <span>
+                {isZh
+                  ? "100% 浏览器本地播放，你的 MIDI 文件不会上传到服务器。"
+                  : "Played locally in your browser. Your MIDI files are never uploaded to our servers."}
+              </span>
             </div>
           </>
         ) : (

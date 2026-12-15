@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getAlternates } from "@/i18n/config";
 import { AudioAnalysisWorkbench } from "@/components/tool/AudioAnalysisWorkbench";
 import { RelatedToolsSection } from "@/components/sections/RelatedToolsSection";
 import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Free Online BPM Finder — Detect Song Tempo, Metronome & Tap Tempo",
   description:
     "Find the exact BPM (beats per minute) of any MP3 or WAV song locally in your browser. Includes precise tempo, half/double-time, metronome check, and Tap Tempo—100% free.",
-  alternates: { canonical: "/bpm-finder" },
+  alternates: getAlternates("en", "/bpm-finder"),
 };
 
 const GENRE_BPM_TABLE = [

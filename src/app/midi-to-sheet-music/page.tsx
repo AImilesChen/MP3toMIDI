@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getAlternates } from "@/i18n/config";
 import { MidiToSheetWorkbench } from "@/components/tool/MidiToSheetWorkbench";
 import { RelatedToolsSection } from "@/components/sections/RelatedToolsSection";
 import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Free Online MIDI to Sheet Music — Grand Staff Preview & MusicXML",
   description:
     "Turn any .mid file into readable treble and bass staff sheet music locally in your browser. Zoom, listen, print to PDF, or export MusicXML for MuseScore.",
-  alternates: { canonical: "/midi-to-sheet-music" },
+  alternates: getAlternates("en", "/midi-to-sheet-music"),
 };
 
 const NOTATION_GUIDE = [

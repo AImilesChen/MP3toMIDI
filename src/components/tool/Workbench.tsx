@@ -14,6 +14,7 @@ import {
 } from "@/lib/audio-to-midi";
 import { createMidiPlaybackController, type MidiPlaybackController } from "@/lib/midi-player";
 import { trackEvent } from "@/lib/analytics";
+import { useLocale } from "@/i18n/LocaleContext";
 import { PianoRoll } from "./PianoRoll";
 import { WaveformTrimmer } from "./WaveformTrimmer";
 
@@ -29,21 +30,30 @@ const RECOMMENDED_MAX_SEC = 120;
 const SUPPORTED_EXTS = new Set(["mp3", "wav", "m4a", "ogg", "flac", "webm", "aac"]);
 const FORMAT_BADGES = ["MP3", "WAV", "M4A", "FLAC", "OGG"];
 
-const PHASE_LABELS: Record<ConversionPhase, string> = {
-  idle: "Ready",
-  processing_audio: "Decoding audio...",
-  loading_model: "Loading model...",
-  converting_notes: "Detecting notes...",
-  generating_midi: "Building .mid...",
-  completed: "Done",
-  failed: "Stopped",
+const PHASE_LABELS: Record<ConversionPhase, { en: string; zh: string }> = {
+  idle: { en: "Ready", zh: "就绪" },
+  processing_audio: { en: "Decoding audio...", zh: "正在解码音频..." },
+  loading_model: { en: "Loading model...", zh: "正在加载本地模型..." },
+  converting_notes: { en: "Detecting notes...", zh: "正在识别音符..." },
+  generating_midi: { en: "Building .mid...", zh: "正在生成 .mid..." },
+  completed: { en: "Done", zh: "转换完成" },
+  failed: { en: "Stopped", zh: "已中止" },
+};
+
+const QUALITY_ZH: Record<TranscriptionQuality, string> = {
+  clean: "简洁",
+  balanced: "均衡",
+  detailed: "精细",
 };
 
 export function Workbench({
   pageId,
   acceptAttr = ".mp3,.wav,.m4a,.ogg,.flac,.webm,audio/*",
-  ctaLabel = "Choose Audio File",
+  ctaLabel,
 }: WorkbenchProps) {
+  const locale = useLocale();
+  const isZh = locale === "zh";
+  const resolvedCtaLabel = ctaLabel ?? (isZh ? "选择音频文件" : "Choose Audio File");
   const [inputMode, setInputMode] = useState<"upload" | "record">("upload");
   const [dragActive, setDragActive] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -345,7 +355,7 @@ export function Workbench({
                 <polyline points="17 8 12 3 7 8" />
                 <line x1="12" y1="3" x2="12" y2="15" />
               </svg>
-              Upload Audio
+              {isZh ? "上传音频" : "Upload Audio"}
             </button>
 
             <button
@@ -364,7 +374,7 @@ export function Workbench({
                 <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
                 <line x1="12" y1="19" x2="12" y2="23" />
               </svg>
-              Record Mic
+              {isZh ? "麦克风录制" : "Record Mic"}
             </button>
           </div>
 
@@ -395,7 +405,13 @@ export function Workbench({
                 </svg>
               </div>
               <p className="mb-4 font-display text-base font-semibold text-studio-text">
-                {isRecording ? `Recording ${formatTime(recordSec)}` : "Record vocals or instrument"}
+                {isRecording
+                  ? isZh
+                    ? `正在录音 ${formatTime(recordSec)}`
+                    : `Recording ${formatTime(recordSec)}`
+                  : isZh
+                    ? "直接录制人声哼唱或乐器演奏"
+                    : "Record vocals or instrument"}
               </p>
               {isRecording ? (
                 <button
@@ -403,7 +419,7 @@ export function Workbench({
                   onClick={handleStopRecording}
                   className="inline-flex min-h-11 items-center justify-center rounded-lg bg-red-600 px-5 font-display text-sm font-semibold text-white hover:bg-red-700"
                 >
-                  Stop Recording
+                  {isZh ? "停止录音" : "Stop Recording"}
                 </button>
               ) : (
                 <button
@@ -411,7 +427,7 @@ export function Workbench({
                   onClick={() => void handleStartRecording()}
                   className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 font-display text-sm font-semibold text-white hover:bg-accent-hover"
                 >
-                  Start Mic Recording
+                  {isZh ? "开始麦克风录音" : "Start Mic Recording"}
                 </button>
               )}
             </div>
@@ -457,7 +473,7 @@ export function Workbench({
               }`}
             >
               <p className="mb-3 font-display text-base font-semibold text-studio-text">
-                Drop audio here or browse
+                {isZh ? "拖拽音频到这里，或点击浏览选择" : "Drop audio here or browse"}
               </p>
               <div className="mb-4 flex flex-wrap items-center justify-center gap-1.5">
                 {FORMAT_BADGES.map((fmt) => (
@@ -470,7 +486,7 @@ export function Workbench({
                 ))}
               </div>
               <label className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-[#44403C] bg-[#24211E] px-5 font-display text-sm font-semibold text-studio-text transition-colors hover:border-accent hover:text-white">
-                {ctaLabel}
+                {resolvedCtaLabel}
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -488,7 +504,7 @@ export function Workbench({
           {/* Compact 1-Row Quality Preset */}
           <div className="flex items-center justify-between gap-3 rounded-xl border border-studio-border bg-[#1A1816] px-3.5 py-2.5">
             <span className="font-mono text-xs font-medium text-studio-muted">
-              Quality
+              {isZh ? "识别精度" : "Quality"}
             </span>
             <div className="inline-flex rounded-lg border border-studio-border bg-[#141312] p-0.5">
               {(["clean", "balanced", "detailed"] as TranscriptionQuality[]).map(
@@ -504,7 +520,7 @@ export function Workbench({
                         : "text-studio-muted hover:text-studio-text"
                     }`}
                   >
-                    {QUALITY_PRESETS[presetKey].label}
+                    {isZh ? QUALITY_ZH[presetKey] : QUALITY_PRESETS[presetKey].label}
                   </button>
                 )
               )}
@@ -521,8 +537,10 @@ export function Workbench({
             className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 font-display text-base font-semibold text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-45"
           >
             {isBusy
-              ? `${PHASE_LABELS[phase]}${progressPct !== null ? ` ${progressPct}%` : ""}`
-              : "Convert to MIDI"}
+              ? `${PHASE_LABELS[phase][locale]}${progressPct !== null ? ` ${progressPct}%` : ""}`
+              : isZh
+                ? "开始转换为 MIDI"
+                : "Convert to MIDI"}
           </button>
 
           {isBusy && progressPct !== null ? (
@@ -534,23 +552,33 @@ export function Workbench({
             </div>
           ) : (
             <p className="text-center font-mono text-[11px] text-studio-muted">
-              100% local in browser · Zero server uploads
+              {isZh
+                ? "100% 浏览器本地处理 · 零服务器上传"
+                : "100% local in browser · Zero server uploads"}
             </p>
           )}
         </div>
       </div>
 
       {/* ================= RIGHT PANEL: PIANO ROLL PREVIEW & RECENT HISTORY ================= */}
-      <div className="flex flex-col justify-between gap-5 rounded-[20px] border border-studio-border bg-studio p-6 text-studio-text shadow-[0_24px_48px_-20px_rgba(20,19,18,0.28)] lg:col-span-7 lg:min-h-[540px]">
+      <div className="flex flex-col justify-between gap-5 rounded-[20px] border border-studio-border bg-studio p-6 text-studio-text shadow-[0_24px_48px_-20px_rgba(20,19,18,0.28)] lg:col-span-7 lg:min-h-[580px]">
         <div className="flex items-center justify-between gap-2 border-b border-studio-border pb-3">
           <span className="font-display text-sm font-semibold text-studio-text">
-            {result ? result.fileName : "MIDI Preview & Recent History"}
+            {result
+              ? result.fileName
+              : isZh
+                ? "MIDI 预览与最近转换记录"
+                : "MIDI Preview & Recent History"}
           </span>
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-studio-muted">
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
             {result
-              ? `${result.notes.length} notes · ${formatTime(result.durationSec)}`
-              : "Local Engine Ready"}
+              ? isZh
+                ? `${result.notes.length} 个音符 · ${formatTime(result.durationSec)}`
+                : `${result.notes.length} notes · ${formatTime(result.durationSec)}`
+              : isZh
+                ? "本地引擎已就绪"
+                : "Local Engine Ready"}
           </span>
         </div>
 
@@ -611,7 +639,7 @@ export function Workbench({
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                Download .mid
+                {isZh ? "下载 .mid" : "Download .mid"}
               </button>
             </div>
           </div>
@@ -629,17 +657,19 @@ export function Workbench({
               </svg>
             </div>
             <p className="mb-1 font-display text-base font-semibold text-studio-text">
-              No conversions yet
+              {isZh ? "暂无转换记录" : "No conversions yet"}
             </p>
             <p className="mb-5 max-w-[34ch] text-xs text-studio-muted">
-              Your Piano Roll preview, MIDI player, and recent conversions appear right here.
+              {isZh
+                ? "转换完成后，钢琴卷帘预览、在线试听与历史记录会显示在这里。"
+                : "Your Piano Roll preview, MIDI player, and recent conversions appear right here."}
             </p>
             <button
               type="button"
               onClick={() => void handleLoadSample()}
               className="inline-flex min-h-10 items-center justify-center rounded-lg border border-[#3F3B36] bg-[#1A1816] px-4 font-display text-xs font-semibold text-studio-text transition-colors hover:border-accent hover:text-white"
             >
-              Try Sample Piano MIDI
+              {isZh ? "加载示例钢琴 MIDI" : "Try Sample Piano MIDI"}
             </button>
           </div>
         )}
@@ -649,8 +679,8 @@ export function Workbench({
           {history.length > 0 ? (
             <>
               <div className="flex items-center justify-between font-mono text-[11px] text-studio-muted">
-                <span>RECENT ({history.length})</span>
-                <span>Tab session only</span>
+                <span>{isZh ? `最近记录 (${history.length})` : `RECENT (${history.length})`}</span>
+                <span>{isZh ? "仅保存在当前标签页" : "Tab session only"}</span>
               </div>
               <div className="max-h-28 space-y-1 overflow-y-auto">
                 {history.map((item, idx) => {
@@ -692,7 +722,9 @@ export function Workbench({
           ) : null}
 
           <p className="text-[11px] leading-relaxed text-studio-muted">
-            Open-source browser AI · Accuracy varies on complex mixes · Ensure you have rights to the source audio.
+            {isZh
+              ? "开源浏览器本地 AI · 复杂多轨混音识别精度会有波动 · 请确保你对源音频拥有合法使用权。"
+              : "Open-source browser AI · Accuracy varies on complex mixes · Ensure you have rights to the source audio."}
           </p>
         </div>
       </div>

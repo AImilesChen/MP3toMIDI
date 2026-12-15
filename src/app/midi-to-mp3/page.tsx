@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getAlternates } from "@/i18n/config";
 import { MidiToMp3Workbench } from "@/components/tool/MidiToMp3Workbench";
 import { RelatedToolsSection } from "@/components/sections/RelatedToolsSection";
 import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Free Online MIDI to MP3 Converter — Synthesize .mid to MP3 & WAV",
   description:
     "Convert MIDI (.mid) files to playable 128 kbps MP3 and lossless WAV audio locally in your browser using a clean piano synthesizer—free with zero uploads.",
-  alternates: { canonical: "/midi-to-mp3" },
+  alternates: getAlternates("en", "/midi-to-mp3"),
 };
 
 const FORMAT_COMPARE = [

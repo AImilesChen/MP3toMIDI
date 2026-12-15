@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getAlternates } from "@/i18n/config";
 import { Mp3TagEditorWorkbench } from "@/components/tool/Mp3TagEditorWorkbench";
 import { RelatedToolsSection } from "@/components/sections/RelatedToolsSection";
 import { FaqSection, type FaqItem } from "@/components/sections/FaqSection";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Free Online MP3 Tag Editor — Edit ID3v2 Metadata & Album Art Locally",
   description:
     "Edit MP3 title, artist, album, year, track number, genre, comment, and album cover art directly in your browser. Lossless ID3v2.3 editing with zero uploads and no re-encoding.",
-  alternates: { canonical: "/mp3-tag-editor" },
+  alternates: getAlternates("en", "/mp3-tag-editor"),
 };
 
 const ID3_FIELD_GUIDE = [
