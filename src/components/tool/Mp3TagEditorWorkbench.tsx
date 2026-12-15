@@ -292,7 +292,7 @@ export function Mp3TagEditorWorkbench() {
                     onClick={() => fileInputRef.current?.click()}
                     className="rounded-md border border-[#38342F] bg-[#221F1C] px-2.5 py-1 text-xs font-medium text-[#E7E5E4] transition-colors hover:border-[#57534E]"
                   >
-                    Replace
+                    {ui.replaceBtn}
                   </button>
                   <button
                     type="button"
@@ -322,7 +322,7 @@ export function Mp3TagEditorWorkbench() {
           <div className="flex flex-1 flex-col rounded-xl border border-[#2C2A27] bg-[#1A1816] p-4">
             <div className="mb-3 flex items-center justify-between">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#A8A29E]">
-                Album Cover Art (APIC)
+                {ui.coverHeading}
               </span>
               {tags.cover ? (
                 <span className="font-mono text-[11px] text-[#A8A29E]">
@@ -355,14 +355,14 @@ export function Mp3TagEditorWorkbench() {
                       <circle cx="8.5" cy="8.5" r="1.5" />
                       <polyline points="21 15 16 10 5 21" />
                     </svg>
-                    <span className="font-mono text-[11px]">No Cover Art</span>
+                    <span className="font-mono text-[11px]">{ui.noCover}</span>
                   </div>
                 )}
               </div>
 
               <div className="flex flex-col items-center gap-2.5">
                 <p className="max-w-[30ch] text-xs text-[#A8A29E]">
-                  Square JPG or PNG (e.g. 500×500 or 1000×1000) embedded directly into the MP3 header.
+                  {ui.coverHint}
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
                   <button
@@ -371,7 +371,7 @@ export function Mp3TagEditorWorkbench() {
                     onClick={() => coverInputRef.current?.click()}
                     className="rounded-lg border border-[#38342F] bg-[#24211E] px-3.5 py-1.5 text-xs font-semibold text-[#F5F2EC] transition-colors hover:border-accent disabled:cursor-not-allowed disabled:opacity-45"
                   >
-                    {tags.cover ? "Change Cover" : "Upload Cover"}
+                    {tags.cover ? ui.changeCover : ui.uploadCover}
                   </button>
                   {tags.cover ? (
                     <button
@@ -379,7 +379,7 @@ export function Mp3TagEditorWorkbench() {
                       onClick={() => setTags((prev) => ({ ...prev, cover: null }))}
                       className="rounded-lg border border-[#38342F] bg-transparent px-3.5 py-1.5 text-xs font-medium text-[#A8A29E] transition-colors hover:border-red-500/50 hover:text-red-300"
                     >
-                      Remove
+                      {ui.removeCover}
                     </button>
                   ) : null}
                 </div>
@@ -410,19 +410,19 @@ export function Mp3TagEditorWorkbench() {
                     onClick={handleReset}
                     className="rounded-md border border-[#322F2B] px-2.5 py-1 text-xs font-medium text-[#D6D3D1] transition-colors hover:border-[#57534E]"
                   >
-                    Reset
+                    {ui.resetBtn}
                   </button>
                   <button
                     type="button"
                     onClick={handleClearAll}
                     className="rounded-md border border-[#322F2B] px-2.5 py-1 text-xs font-medium text-[#A8A29E] transition-colors hover:border-red-500/50 hover:text-red-300"
                   >
-                    Clear All
+                    {ui.clearAllBtn}
                   </button>
                 </div>
               ) : (
                 <span className="font-mono text-[11px] text-[#A8A29E]">
-                  Load an MP3 to unlock
+                  {ui.loadToUnlock}
                 </span>
               )}
             </div>
@@ -445,7 +445,7 @@ export function Mp3TagEditorWorkbench() {
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               <div>
                 <label htmlFor="tag-title" className={labelClass}>
-                  Track Title (TIT2)
+                  {ui.fieldTitle}
                 </label>
                 <input
                   id="tag-title"
@@ -460,7 +460,7 @@ export function Mp3TagEditorWorkbench() {
 
               <div>
                 <label htmlFor="tag-artist" className={labelClass}>
-                  Artist (TPE1)
+                  {ui.fieldArtist}
                 </label>
                 <input
                   id="tag-artist"
@@ -475,7 +475,7 @@ export function Mp3TagEditorWorkbench() {
 
               <div>
                 <label htmlFor="tag-album" className={labelClass}>
-                  Album (TALB)
+                  {ui.fieldAlbum}
                 </label>
                 <input
                   id="tag-album"
@@ -490,7 +490,7 @@ export function Mp3TagEditorWorkbench() {
 
               <div>
                 <label htmlFor="tag-album-artist" className={labelClass}>
-                  Album Artist (TPE2)
+                  {ui.fieldAlbumArtist}
                 </label>
                 <input
                   id="tag-album-artist"
@@ -508,7 +508,7 @@ export function Mp3TagEditorWorkbench() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="tag-year" className={labelClass}>
-                    Year (TYER)
+                    {ui.fieldYear}
                   </label>
                   <input
                     id="tag-year"
@@ -529,7 +529,7 @@ export function Mp3TagEditorWorkbench() {
                 </div>
                 <div>
                   <label htmlFor="tag-track" className={labelClass}>
-                    Track # (TRCK)
+                    {ui.fieldTrack}
                   </label>
                   <input
                     id="tag-track"
@@ -545,7 +545,7 @@ export function Mp3TagEditorWorkbench() {
 
               <div>
                 <label htmlFor="tag-genre" className={labelClass}>
-                  Genre (TCON)
+                  {ui.fieldGenre}
                 </label>
                 <input
                   id="tag-genre"
@@ -554,7 +554,7 @@ export function Mp3TagEditorWorkbench() {
                   disabled={!parsed}
                   value={tags.genre}
                   onChange={(e) => setTags((p) => ({ ...p, genre: e.target.value }))}
-                  placeholder="Select or type genre"
+                  placeholder={ui.genrePlaceholder}
                   className={inputClass}
                 />
                 <datalist id="mp3-genre-presets">
@@ -566,7 +566,7 @@ export function Mp3TagEditorWorkbench() {
 
               <div className="sm:col-span-2">
                 <label htmlFor="tag-comment" className={labelClass}>
-                  Comment (COMM)
+                  {ui.fieldComment}
                 </label>
                 <input
                   id="tag-comment"
@@ -574,14 +574,14 @@ export function Mp3TagEditorWorkbench() {
                   disabled={!parsed}
                   value={tags.comment}
                   onChange={(e) => setTags((p) => ({ ...p, comment: e.target.value }))}
-                  placeholder="Optional notes, BPM, key, or credits"
+                  placeholder={ui.commentPlaceholder}
                   className={inputClass}
                 />
               </div>
 
               <div className="sm:col-span-2">
                 <label htmlFor="tag-output-name" className={labelClass}>
-                  Output Filename
+                  {ui.fieldOutputName}
                 </label>
                 <div className="flex items-center overflow-hidden rounded-lg border border-[#322F2B] bg-[#1C1A18] focus-within:border-accent">
                   <input
@@ -603,7 +603,7 @@ export function Mp3TagEditorWorkbench() {
 
           <div className="mt-5 flex flex-col gap-3 border-t border-[#2C2A27] pt-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-mono text-[11px] text-[#A8A29E]">
-              Lossless ID3v2.3 · No audio re-encoding · 100% local
+              {ui.losslessFooter}
             </p>
             <button
               type="button"

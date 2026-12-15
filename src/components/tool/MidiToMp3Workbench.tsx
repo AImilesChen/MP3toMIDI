@@ -206,7 +206,7 @@ export function MidiToMp3Workbench() {
 
         {rendering ? (
           <div className="rounded-lg border border-studio-border bg-[#1A1816] px-4 py-8 text-center font-mono text-xs text-studio-muted">
-            Synthesizing notes and encoding 128 kbps MP3 locally in your browser...
+            {ui.renderingMsg}
           </div>
         ) : null}
 
@@ -237,7 +237,7 @@ export function MidiToMp3Workbench() {
                 }
                 className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 font-display text-base font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto"
               >
-                Download .mp3
+                {ui.downloadMp3}
               </button>
 
               <button
@@ -247,12 +247,12 @@ export function MidiToMp3Workbench() {
                 }
                 className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-lg border border-[#3F3B36] px-5 text-sm font-semibold text-studio-text transition-colors hover:border-studio-text hover:bg-[#262320] sm:w-auto"
               >
-                Download .wav (Lossless)
+                {ui.downloadWav}
               </button>
             </div>
 
             <p className="border-t border-studio-border pt-3 text-xs leading-relaxed text-studio-muted">
-              Rendered locally using a lightweight piano synthesizer. For studio instrument libraries or multi-track mixing, open your .mid file in a DAW.
+              {ui.resultFootnote}
             </p>
           </div>
         ) : null}

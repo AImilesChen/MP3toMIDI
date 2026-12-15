@@ -384,7 +384,7 @@ export const FR_PAGES: LocalePagesDictionary = {
         },
         {
           question: "Comment travailler un passage difficile ?",
-          lead: "Activez « Loop Segment » et passez la vitesse sur 0,5× ou 0,75×.",
+          lead: "Activez « Boucle » et passez la vitesse sur 0,5× ou 0,75×.",
           body: "Cliquez sur n'importe quel bloc d'accord pour faire tourner ce passage en boucle.",
         },
       ],

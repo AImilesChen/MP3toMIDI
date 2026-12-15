@@ -230,7 +230,7 @@ export function MidiToSheetWorkbench() {
                   )}
                 </button>
                 <span className="font-mono text-xs text-studio-muted">
-                  {formatTime(playhead)} / {formatTime(midiData.durationSec)} · Listen While Reading
+                  {formatTime(playhead)} / {formatTime(midiData.durationSec)} · {ui.listenWhileReading}
                 </span>
               </div>
 
@@ -240,20 +240,20 @@ export function MidiToSheetWorkbench() {
                   onClick={handleDownloadMusicXml}
                   className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-accent px-5 font-display text-sm font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto"
                 >
-                  Download .musicxml
+                  {ui.downloadMusicXml}
                 </button>
                 <button
                   type="button"
                   onClick={() => window.print()}
                   className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg border border-[#3F3B36] px-4 text-sm font-medium text-studio-text hover:border-studio-text hover:bg-[#262320] sm:w-auto"
                 >
-                  Print / Save PDF
+                  {ui.printPdf}
                 </button>
               </div>
             </div>
 
             <p className="border-t border-studio-border pt-3 text-xs leading-relaxed text-studio-muted">
-              Automated notation splits notes at Middle C (C4) and quantizes to an eighth-note grid for learning previews. Complex polyrhythms or multi-voice scores may need cleanup in MuseScore using the exported .musicxml file.
+              {ui.resultFootnote}
             </p>
           </div>
         )}

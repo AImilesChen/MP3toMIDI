@@ -68,16 +68,17 @@ const MODE_CONFIG: Record<
   },
 };
 
-function ConfidenceBadge({ level }: { level: ConfidenceLevel }) {
+function ConfidenceBadge({
+  level,
+  labels,
+}: {
+  level: ConfidenceLevel;
+  labels: Record<ConfidenceLevel, string>;
+}) {
   const styles: Record<ConfidenceLevel, string> = {
     high: "border-emerald-500/40 bg-emerald-950/50 text-emerald-300",
     medium: "border-amber-500/40 bg-amber-950/50 text-amber-300",
     low: "border-red-500/40 bg-red-950/50 text-red-300",
-  };
-  const labels: Record<ConfidenceLevel, string> = {
-    high: "Estimated · Strong Signal",
-    medium: "Estimated · Moderate Signal",
-    low: "Estimated · Low Confidence",
   };
   return (
     <span
@@ -502,7 +503,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
 
         <div className="mt-5 border-t border-studio-border pt-4">
           <div className="mb-1.5 flex items-center justify-between font-mono text-xs">
-            <span className="text-studio-muted">Speed</span>
+            <span className="text-studio-muted">{ui.speedLabel}</span>
             <span className="font-semibold text-accent">
               ×{speedMultiplier.toFixed(2)}
             </span>
@@ -538,7 +539,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
 
         <div className="mt-5 border-t border-studio-border pt-4">
           <div className="mb-1.5 flex items-center justify-between font-mono text-xs">
-            <span className="text-studio-muted">Semitones</span>
+            <span className="text-studio-muted">{ui.semitonesLabel}</span>
             <span className="font-semibold text-accent">
               {semitoneShift > 0 ? `+${semitoneShift}` : semitoneShift}
             </span>
@@ -710,20 +711,21 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-display text-xl font-bold text-studio-text">
-                  Track Analysis
+                  {ui.trackAnalysisHeading}
                 </h2>
                 <p className="font-mono text-xs text-studio-muted">{fileName}</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <ConfidenceBadge
                   level={mode === "bpm" ? bpmResult.confidence : keyResult.confidence}
+                  labels={ui.confidence}
                 />
                 <button
                   type="button"
                   onClick={() => void handleCopyReport()}
                   className="min-h-8 rounded-md border border-studio-border bg-[#141312] px-3 font-mono text-xs text-studio-text transition-colors hover:border-accent"
                 >
-                  {copied ? "Copied!" : "Copy Report"}
+                  {copied ? ui.copied : ui.copyReport}
                 </button>
               </div>
             </div>
@@ -836,7 +838,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                       onClick={handleTapTempo}
                       className="min-h-11 flex-1 rounded-lg border border-[#3F3B36] bg-[#1E1C1A] font-display text-sm font-semibold text-studio-text transition-colors hover:border-accent active:bg-accent active:text-white"
                     >
-                      Tap Beat Here
+                      {ui.tapBeatHere}
                     </button>
                     {tapBpm ? (
                       <button
@@ -847,7 +849,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                         }}
                         className="min-h-11 rounded-lg border border-studio-border px-3 font-mono text-xs text-studio-muted hover:text-studio-text"
                       >
-                        Reset
+                        {ui.resetLabel}
                       </button>
                     ) : null}
                   </div>
@@ -862,7 +864,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                   {/* Scale Notes Mini Keyboard */}
                   <div className="rounded-[12px] border border-studio-border bg-[#141312] p-4">
                     <span className="mb-2 block font-mono text-xs uppercase tracking-wider text-studio-muted">
-                      Notes in {liveKey.label}
+                      {ui.notesInScalePrefix} {liveKey.label}
                     </span>
                     <div className="mb-3 flex flex-wrap gap-1.5">
                       {getScaleNotes(liveKey.rootIndex, keyResult.primary.scale).noteNames.map(
@@ -881,14 +883,14 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                       )}
                     </div>
                     <p className="text-xs text-studio-muted">
-                      Root note highlighted in orange. Use these 7 notes for melodies, solos, or basslines.
+                      {ui.scaleNotesHint}
                     </p>
                   </div>
 
                   {/* Harmonic Mixing Compatible Keys */}
                   <div className="rounded-[12px] border border-studio-border bg-[#141312] p-4">
                     <span className="mb-2 block font-mono text-xs uppercase tracking-wider text-studio-muted">
-                      Harmonic Mixing Compatible Keys
+                      {ui.compatibleKeysHeading}
                     </span>
                     <div className="space-y-2">
                       {getCompatibleCamelotKeys(
@@ -913,7 +915,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                 {/* 12-Pitch-Class Chromagram */}
                 <div className="space-y-2">
                   <span className="block font-mono text-xs text-studio-muted">
-                    12-PITCH-CLASS ENERGY PROFILE (CHROMAGRAM)
+                    {ui.chromagramHeading}
                   </span>
                   <div className="grid grid-cols-12 items-end gap-1.5 rounded-lg border border-studio-border bg-[#141312] p-3 pt-5">
                     {keyResult.chroma.map((val, i) => (
@@ -964,7 +966,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-xs uppercase tracking-wider text-studio-muted">
-                    {chordResult.segments.length} Chords
+                    {chordResult.segments.length} {ui.chordsCountSuffix}
                   </span>
                   {liveKey ? (
                     <span className="rounded-md border border-studio-border bg-[#141312] px-2.5 py-1 font-mono text-xs text-studio-text">
@@ -976,7 +978,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                       Tempo: <strong>{bpmResult.bpm} BPM</strong>
                     </span>
                   ) : null}
-                  <ConfidenceBadge level={chordResult.confidence} />
+                  <ConfidenceBadge level={chordResult.confidence} labels={ui.confidence} />
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -1014,7 +1016,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                         }`}
                       />
                       <span className="font-mono text-[11px] uppercase tracking-wider text-studio-muted">
-                        {isAudioPlaying ? "Now Playing" : "Selected Chord"} ·{" "}
+                        {isAudioPlaying ? ui.nowPlaying : ui.selectedChord} ·{" "}
                         {formatTime(currentSeg.startSec)} – {formatTime(currentSeg.endSec)}
                       </span>
                     </div>
@@ -1023,7 +1025,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                         {currentTriad.label}
                       </span>
                       <span className="font-mono text-xs text-studio-muted">
-                        {currentTriad.quality === "minor" ? "Minor triad" : "Major triad"}
+                        {currentTriad.quality === "minor" ? ui.minorTriad : ui.majorTriad}
                       </span>
                     </div>
                     <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
@@ -1050,14 +1052,14 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <polygon points="6 4 20 12 6 20 6 4" />
                     </svg>
-                    Hear {currentTriad.label} Piano Chord
+                    {ui.hearChordPrefix} {currentTriad.label} {ui.hearChordSuffix}
                   </button>
                 </div>
 
                 {/* Piano Fingering Diagram */}
                 <div className="flex flex-col items-center justify-center gap-2 border-y border-studio-border py-4 lg:col-span-5 lg:border-x lg:border-y-0 lg:px-4 lg:py-0">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-studio-muted">
-                    Piano Keys ({currentTriad.noteNames.join(" · ")})
+                    {ui.pianoKeysLabel} ({currentTriad.noteNames.join(" · ")})
                   </span>
                   <ChordKeyboardDiagram
                     midiNotes={currentTriad.midiNotes}
@@ -1068,7 +1070,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                 {/* Next Chord Preview */}
                 <div className="flex flex-col justify-between gap-2 lg:col-span-3 lg:pl-1">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-studio-muted">
-                    Next Chord
+                    {ui.nextChordLabel}
                   </span>
                   {nextSeg && nextTriad ? (
                     <button
@@ -1083,12 +1085,12 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                         {nextTriad.noteNames.join(" · ")}
                       </span>
                       <span className="mt-1 font-mono text-[11px] text-studio-muted">
-                        at {formatTime(nextSeg.startSec)} →
+                        {formatTime(nextSeg.startSec)} →
                       </span>
                     </button>
                   ) : (
                     <div className="rounded-xl border border-studio-border bg-[#1A1816] p-3.5 font-mono text-xs text-studio-muted">
-                      End of track
+                      {ui.endOfTrack}
                     </div>
                   )}
                 </div>
@@ -1099,7 +1101,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                 {/* Playback Speed */}
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-studio-muted">
-                    Speed
+                    {ui.speedLabel}
                   </span>
                   <div className="inline-flex rounded-lg border border-studio-border bg-[#1A1816] p-0.5">
                     {[0.5, 0.75, 1.0].map((spd) => (
@@ -1122,7 +1124,7 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                 {/* Transpose / Capo */}
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-studio-muted">
-                    Transpose
+                    {ui.transposeLabel}
                   </span>
                   <div className="inline-flex items-center rounded-lg border border-studio-border bg-[#1A1816] p-0.5 font-mono text-xs">
                     <button
@@ -1162,20 +1164,22 @@ export function AudioAnalysisWorkbench({ mode }: AudioAnalysisWorkbenchProps) {
                       : "border-studio-border bg-[#1A1816] text-studio-muted hover:text-studio-text"
                   }`}
                 >
-                  <span>Loop Segment: {loopSegment ? "ON" : "OFF"}</span>
+                  <span>
+                    {ui.loopSegmentLabel}: {loopSegment ? "ON" : "OFF"}
+                  </span>
                 </button>
               </div>
 
               {/* Unique Chords Summary */}
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <p className="text-studio-muted">
-                  Unique chords:{" "}
+                  {ui.uniqueChordsLabel}{" "}
                   <span className="font-mono font-semibold text-accent">
                     {transposedUnique.join(" · ")}
                   </span>
                 </p>
                 <span className="font-mono text-[11px] text-studio-muted">
-                  Click any chord block to jump &amp; play along
+                  {ui.clickChordHint}
                 </span>
               </div>
 

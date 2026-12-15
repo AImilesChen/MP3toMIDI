@@ -78,6 +78,31 @@ export interface UiCopy {
     copyChords: string;
     copied: string;
     exportChordsMid: string;
+    trackAnalysisHeading: string;
+    copyReport: string;
+    speedLabel: string;
+    semitonesLabel: string;
+    tapBeatHere: string;
+    resetLabel: string;
+    notesInScalePrefix: string;
+    scaleNotesHint: string;
+    compatibleKeysHeading: string;
+    chromagramHeading: string;
+    confidence: Record<"high" | "medium" | "low", string>;
+    chordsCountSuffix: string;
+    nowPlaying: string;
+    selectedChord: string;
+    minorTriad: string;
+    majorTriad: string;
+    hearChordPrefix: string;
+    hearChordSuffix: string;
+    pianoKeysLabel: string;
+    nextChordLabel: string;
+    endOfTrack: string;
+    transposeLabel: string;
+    loopSegmentLabel: string;
+    uniqueChordsLabel: string;
+    clickChordHint: string;
     modes: Record<
       "bpm" | "key" | "chord",
       {
@@ -110,6 +135,10 @@ export interface UiCopy {
     selectMidi: string;
     loadSample: string;
     localNotice: string;
+    renderingMsg: string;
+    downloadMp3: string;
+    downloadWav: string;
+    resultFootnote: string;
   };
   midiToSheet: {
     statusReady: string;
@@ -120,12 +149,38 @@ export interface UiCopy {
     selectMidi: string;
     loadSample: string;
     localNotice: string;
+    listenWhileReading: string;
+    downloadMusicXml: string;
+    printPdf: string;
+    resultFootnote: string;
   };
   tagEditor: {
     dropTitle: string;
     dropSub: string;
     chooseMp3: string;
+    replaceBtn: string;
+    coverHeading: string;
+    noCover: string;
+    coverHint: string;
+    changeCover: string;
+    uploadCover: string;
+    removeCover: string;
     metadataHeading: string;
+    resetBtn: string;
+    clearAllBtn: string;
+    loadToUnlock: string;
+    fieldTitle: string;
+    fieldArtist: string;
+    fieldAlbum: string;
+    fieldAlbumArtist: string;
+    fieldYear: string;
+    fieldTrack: string;
+    fieldGenre: string;
+    genrePlaceholder: string;
+    fieldComment: string;
+    commentPlaceholder: string;
+    fieldOutputName: string;
+    losslessFooter: string;
     saving: string;
     saveDownload: string;
   };
@@ -225,6 +280,36 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       copyChords: "Copy Chords",
       copied: "Copied!",
       exportChordsMid: "Export Chords .mid",
+      trackAnalysisHeading: "Track Analysis",
+      copyReport: "Copy Report",
+      speedLabel: "Speed",
+      semitonesLabel: "Semitones",
+      tapBeatHere: "Tap Beat Here",
+      resetLabel: "Reset",
+      notesInScalePrefix: "Notes in",
+      scaleNotesHint:
+        "Root note highlighted in orange. Use these 7 notes for melodies, solos, or basslines.",
+      compatibleKeysHeading: "Harmonic Mixing Compatible Keys",
+      chromagramHeading: "12-PITCH-CLASS ENERGY PROFILE (CHROMAGRAM)",
+      confidence: {
+        high: "Estimated · Strong Signal",
+        medium: "Estimated · Moderate Signal",
+        low: "Estimated · Low Confidence",
+      },
+      chordsCountSuffix: "Chords",
+      nowPlaying: "Now Playing",
+      selectedChord: "Selected Chord",
+      minorTriad: "Minor triad",
+      majorTriad: "Major triad",
+      hearChordPrefix: "Hear",
+      hearChordSuffix: "Piano Chord",
+      pianoKeysLabel: "Piano Keys",
+      nextChordLabel: "Next Chord",
+      endOfTrack: "End of track",
+      transposeLabel: "Transpose",
+      loopSegmentLabel: "Loop Segment",
+      uniqueChordsLabel: "Unique chords:",
+      clickChordHint: "Click any chord block to jump & play along",
       modes: {
         bpm: {
           statusReady: "LOCAL BPM & KEY ENGINE · READY",
@@ -279,6 +364,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       loadSample: "Load Sample MIDI",
       localNotice:
         "Synthesized locally in your browser using a clean piano synth and LAME MP3 encoder. Your files are never uploaded.",
+      renderingMsg:
+        "Synthesizing notes and encoding 128 kbps MP3 locally in your browser...",
+      downloadMp3: "Download .mp3",
+      downloadWav: "Download .wav (Lossless)",
+      resultFootnote:
+        "Rendered locally using a lightweight piano synthesizer. For studio instrument libraries or multi-track mixing, open your .mid file in a DAW.",
     },
     midiToSheet: {
       statusReady: "LOCAL GRAND-STAFF NOTATION RENDERER · READY",
@@ -290,12 +381,40 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       loadSample: "Load Sample Sheet Music",
       localNotice:
         "Rendered locally in your browser. Your MIDI files are never uploaded to our servers.",
+      listenWhileReading: "Listen While Reading",
+      downloadMusicXml: "Download .musicxml",
+      printPdf: "Print / Save PDF",
+      resultFootnote:
+        "Automated notation splits notes at Middle C (C4) and quantizes to an eighth-note grid for learning previews. Complex polyrhythms or multi-voice scores may need cleanup in MuseScore using the exported .musicxml file.",
     },
     tagEditor: {
       dropTitle: "Drop an MP3 file here",
       dropSub: "Reads ID3v2.3, ID3v2.4 & ID3v1 tags locally · Zero uploads",
       chooseMp3: "Choose MP3 File",
+      replaceBtn: "Replace",
+      coverHeading: "Album Cover Art (APIC)",
+      noCover: "No Cover Art",
+      coverHint:
+        "Square JPG or PNG (e.g. 500×500 or 1000×1000) embedded directly into the MP3 header.",
+      changeCover: "Change Cover",
+      uploadCover: "Upload Cover",
+      removeCover: "Remove",
       metadataHeading: "ID3v2.3 Metadata Fields",
+      resetBtn: "Reset",
+      clearAllBtn: "Clear All",
+      loadToUnlock: "Load an MP3 to unlock",
+      fieldTitle: "Track Title (TIT2)",
+      fieldArtist: "Artist (TPE1)",
+      fieldAlbum: "Album (TALB)",
+      fieldAlbumArtist: "Album Artist (TPE2)",
+      fieldYear: "Year (TYER)",
+      fieldTrack: "Track # (TRCK)",
+      fieldGenre: "Genre (TCON)",
+      genrePlaceholder: "Select or type genre",
+      fieldComment: "Comment (COMM)",
+      commentPlaceholder: "Optional notes, BPM, key, or credits",
+      fieldOutputName: "Output Filename",
+      losslessFooter: "Lossless ID3v2.3 · No audio re-encoding · 100% local",
       saving: "Saving...",
       saveDownload: "Save & Download .mp3",
     },
@@ -391,6 +510,35 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       copyChords: "复制和弦谱",
       copied: "已复制!",
       exportChordsMid: "导出和弦 .mid",
+      trackAnalysisHeading: "音频分析报告",
+      copyReport: "复制报告",
+      speedLabel: "播放倍速",
+      semitonesLabel: "半音移调",
+      tapBeatHere: "点击此处手动打拍",
+      resetLabel: "重置",
+      notesInScalePrefix: "调内音阶：",
+      scaleNotesHint: "橙色为主音（根音），以下 7 个音符可用于即兴旋律、Solo 与贝斯编配。",
+      compatibleKeysHeading: "和声混音兼容调性（Camelot）",
+      chromagramHeading: "12 音高能量分布图（CHROMAGRAM）",
+      confidence: {
+        high: "本地估算 · 信号清晰",
+        medium: "本地估算 · 信号适中",
+        low: "本地估算 · 置信度偏低",
+      },
+      chordsCountSuffix: "个和弦段",
+      nowPlaying: "正在播放",
+      selectedChord: "当前选中和弦",
+      minorTriad: "小三和弦",
+      majorTriad: "大三和弦",
+      hearChordPrefix: "试听",
+      hearChordSuffix: "钢琴和弦",
+      pianoKeysLabel: "钢琴键位",
+      nextChordLabel: "下一个和弦",
+      endOfTrack: "已到曲尾",
+      transposeLabel: "移调",
+      loopSegmentLabel: "单段循环",
+      uniqueChordsLabel: "本曲出现和弦：",
+      clickChordHint: "点击任意和弦卡片即可跳转播放跟弹",
       modes: {
         bpm: {
           statusReady: "本地 BPM 与调性引擎 · 已就绪",
@@ -440,6 +588,11 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       loadSample: "加载示例 MIDI",
       localNotice:
         "内置钢琴音色与 LAME MP3 编码器全程在浏览器本地运行，文件不上传服务器。",
+      renderingMsg: "正在浏览器本地合成音符并编码 128 kbps MP3...",
+      downloadMp3: "下载 .mp3",
+      downloadWav: "下载 .wav（无损）",
+      resultFootnote:
+        "采用轻量钢琴合成器本地渲染。如需真实管弦乐或分轨混音，可将 .mid 导入专业 DAW 处理。",
     },
     midiToSheet: {
       statusReady: "本地大谱表渲染引擎 · 已就绪",
@@ -450,12 +603,39 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       selectMidi: "选择 MIDI 文件",
       loadSample: "加载示例五线谱",
       localNotice: "100% 浏览器本地渲染，你的 MIDI 文件不会上传到服务器。",
+      listenWhileReading: "边听边看谱",
+      downloadMusicXml: "下载 .musicxml",
+      printPdf: "打印 / 另存 PDF",
+      resultFootnote:
+        "系统默认按中央 C（C4）自动分派高低音谱号并量化为八分音符网格。复杂复调或精细排版可导出 .musicxml 在 MuseScore 中微调。",
     },
     tagEditor: {
       dropTitle: "拖入 MP3 文件到这里",
       dropSub: "本地读取 ID3v2.3 / ID3v2.4 / ID3v1 标签 · 零服务器上传",
       chooseMp3: "选择 MP3 文件",
+      replaceBtn: "更换文件",
+      coverHeading: "专辑封面图 (APIC)",
+      noCover: "暂无封面",
+      coverHint: "推荐 500×500 至 1000×1000 正方形 JPG/PNG，直接无损嵌入 MP3 文件头。",
+      changeCover: "更换封面",
+      uploadCover: "上传封面",
+      removeCover: "移除",
       metadataHeading: "ID3v2.3 标签元数据",
+      resetBtn: "还原",
+      clearAllBtn: "清空全部",
+      loadToUnlock: "载入 MP3 后解锁编辑",
+      fieldTitle: "歌曲标题 (TIT2)",
+      fieldArtist: "艺术家 (TPE1)",
+      fieldAlbum: "专辑名称 (TALB)",
+      fieldAlbumArtist: "专辑艺术家 (TPE2)",
+      fieldYear: "发行年份 (TYER)",
+      fieldTrack: "音轨号 (TRCK)",
+      fieldGenre: "流派 (TCON)",
+      genrePlaceholder: "选择或输入流派",
+      fieldComment: "备注说明 (COMM)",
+      commentPlaceholder: "可选填写 BPM、调性或制作备注",
+      fieldOutputName: "导出文件名",
+      losslessFooter: "无损 ID3v2.3 · 不重新编码音频 · 100% 本地处理",
       saving: "正在保存...",
       saveDownload: "无损保存并下载 .mp3",
     },
@@ -555,6 +735,36 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       copyChords: "Copier les accords",
       copied: "Copié !",
       exportChordsMid: "Exporter accords .mid",
+      trackAnalysisHeading: "Analyse du morceau",
+      copyReport: "Copier le rapport",
+      speedLabel: "Vitesse",
+      semitonesLabel: "Demi-tons",
+      tapBeatHere: "Tapez le tempo ici",
+      resetLabel: "Réinitialiser",
+      notesInScalePrefix: "Notes de la gamme :",
+      scaleNotesHint:
+        "Tonique en orange. Utilisez ces 7 notes pour vos mélodies, solos et lignes de basse.",
+      compatibleKeysHeading: "Tonalités compatibles (mixage harmonique)",
+      chromagramHeading: "PROFIL D'ÉNERGIE 12 TONS (CHROMAGRAMME)",
+      confidence: {
+        high: "Estimation locale · Signal fort",
+        medium: "Estimation locale · Signal modéré",
+        low: "Estimation locale · Confiance faible",
+      },
+      chordsCountSuffix: "accords",
+      nowPlaying: "En cours",
+      selectedChord: "Accord sélectionné",
+      minorTriad: "Triade mineure",
+      majorTriad: "Triade majeure",
+      hearChordPrefix: "Écouter l'accord",
+      hearChordSuffix: "au piano",
+      pianoKeysLabel: "Touches piano",
+      nextChordLabel: "Accord suivant",
+      endOfTrack: "Fin du morceau",
+      transposeLabel: "Transposer",
+      loopSegmentLabel: "Boucle",
+      uniqueChordsLabel: "Accords uniques :",
+      clickChordHint: "Cliquez sur un accord pour lancer la lecture à ce moment",
       modes: {
         bpm: {
           statusReady: "MOTEUR BPM & TONALITÉ · PRÊT",
@@ -608,6 +818,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       loadSample: "Charger un exemple MIDI",
       localNotice:
         "Synthétisé localement dans votre navigateur avec un piano propre et l'encodeur MP3 LAME. Aucun fichier n'est téléversé.",
+      renderingMsg:
+        "Synthèse des notes et encodage MP3 128 kbps en local dans votre navigateur...",
+      downloadMp3: "Télécharger .mp3",
+      downloadWav: "Télécharger .wav (sans perte)",
+      resultFootnote:
+        "Rendu local avec un synthétiseur piano léger. Pour des banques d'instruments studio ou un mixage multipiste, ouvrez le .mid dans un DAW.",
     },
     midiToSheet: {
       statusReady: "MOTEUR DE PARTITION LOCAL · PRÊT",
@@ -619,12 +835,40 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       loadSample: "Charger une partition exemple",
       localNotice:
         "Rendu 100 % local dans votre navigateur. Vos fichiers MIDI ne sont jamais envoyés sur nos serveurs.",
+      listenWhileReading: "Écouter en lisant",
+      downloadMusicXml: "Télécharger .musicxml",
+      printPdf: "Imprimer / Enregistrer PDF",
+      resultFootnote:
+        "La notation sépare automatiquement les notes au Do central (C4) sur une grille à la croche. Pour les partitions complexes, peaufinez le .musicxml dans MuseScore.",
     },
     tagEditor: {
       dropTitle: "Déposez un fichier MP3 ici",
       dropSub: "Lit les tags ID3v2.3, ID3v2.4 et ID3v1 en local · Zéro envoi",
       chooseMp3: "Choisir un fichier MP3",
+      replaceBtn: "Remplacer",
+      coverHeading: "Pochette d'album (APIC)",
+      noCover: "Aucune pochette",
+      coverHint:
+        "Image carrée JPG ou PNG (ex. 500×500 ou 1000×1000) intégrée directement dans l'en-tête MP3.",
+      changeCover: "Changer la pochette",
+      uploadCover: "Ajouter une pochette",
+      removeCover: "Supprimer",
       metadataHeading: "Métadonnées ID3v2.3",
+      resetBtn: "Rétablir",
+      clearAllBtn: "Tout effacer",
+      loadToUnlock: "Chargez un MP3 pour déverrouiller",
+      fieldTitle: "Titre (TIT2)",
+      fieldArtist: "Artiste (TPE1)",
+      fieldAlbum: "Album (TALB)",
+      fieldAlbumArtist: "Artiste de l'album (TPE2)",
+      fieldYear: "Année (TYER)",
+      fieldTrack: "N° de piste (TRCK)",
+      fieldGenre: "Genre (TCON)",
+      genrePlaceholder: "Choisir ou saisir un genre",
+      fieldComment: "Commentaire (COMM)",
+      commentPlaceholder: "Notes optionnelles, BPM, tonalité ou crédits",
+      fieldOutputName: "Nom du fichier de sortie",
+      losslessFooter: "ID3v2.3 sans perte · Sans réencodage · 100 % local",
       saving: "Enregistrement...",
       saveDownload: "Enregistrer et télécharger .mp3",
     },
