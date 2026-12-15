@@ -6,24 +6,24 @@ import { useLocale } from "@/i18n/LocaleContext";
 import { getUiCopy } from "@/i18n/ui";
 
 const TOOL_LINKS: Array<{ href: string; label: Record<Locale, string> }> = [
-  { href: "/", label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", fr: "MP3 en MIDI", de: "MP3 zu MIDI", es: "MP3 a MIDI", ja: "MP3→MIDI 変換", ko: "MP3→MIDI 변환" } },
-  { href: "/wav-to-midi", label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", fr: "WAV en MIDI", de: "WAV zu MIDI", es: "WAV a MIDI", ja: "WAV→MIDI 変換", ko: "WAV→MIDI 변환" } },
-  { href: "/audio-to-midi", label: { en: "Audio to MIDI", zh: "音频转 MIDI", fr: "Audio en MIDI", de: "Audio zu MIDI", es: "Audio a MIDI", ja: "音声→MIDI 変換", ko: "오디오→MIDI 변환" } },
-  { href: "/midi-player", label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI en ligne", de: "Online MIDI Player", es: "Reproductor MIDI", ja: "オンライン MIDI 再生", ko: "온라인 MIDI 플레이어" } },
-  { href: "/bpm-finder", label: { en: "BPM Finder", zh: "BPM 测速工具", fr: "Détecteur de BPM", de: "BPM Finder", es: "Detector de BPM", ja: "BPM 測定ツール", ko: "BPM 측정기" } },
-  { href: "/key-finder", label: { en: "Key Finder", zh: "调性检测工具", fr: "Détecteur de tonalité", de: "Tonart-Finder", es: "Detector de tonalidad", ja: "キー判定ツール", ko: "조성(키) 찾기" } },
-  { href: "/chord-detector", label: { en: "Chord Detector", zh: "和弦检测工具", fr: "Détecteur d'accords", de: "Akkord-Finder", es: "Detector de acordes", ja: "コード検出ツール", ko: "코드 감지기" } },
-  { href: "/midi-to-mp3", label: { en: "MIDI to MP3", zh: "MIDI 转 MP3", fr: "MIDI en MP3", de: "MIDI zu MP3", es: "MIDI a MP3", ja: "MIDI→MP3 変換", ko: "MIDI→MP3 변환" } },
-  { href: "/midi-to-sheet-music", label: { en: "MIDI to Sheet Music", zh: "MIDI 转五线谱", fr: "MIDI en partition", de: "MIDI zu Noten", es: "MIDI a partitura", ja: "MIDI→五線譜変換", ko: "MIDI→악보 변환" } },
-  { href: "/mp3-tag-editor", label: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器", fr: "Éditeur de tags MP3", de: "MP3 Tag Editor", es: "Editor de etiquetas MP3", ja: "MP3 タグ編集", ko: "MP3 태그 편집기" } },
+  { href: "/", label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", fr: "MP3 en MIDI", de: "MP3 zu MIDI", es: "MP3 a MIDI", ja: "MP3→MIDI 変換", ko: "MP3→MIDI 변환", pt: "MP3 para MIDI" } },
+  { href: "/wav-to-midi", label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", fr: "WAV en MIDI", de: "WAV zu MIDI", es: "WAV a MIDI", ja: "WAV→MIDI 変換", ko: "WAV→MIDI 변환", pt: "WAV para MIDI" } },
+  { href: "/audio-to-midi", label: { en: "Audio to MIDI", zh: "音频转 MIDI", fr: "Audio en MIDI", de: "Audio zu MIDI", es: "Audio a MIDI", ja: "音声→MIDI 変換", ko: "오디오→MIDI 변환", pt: "Áudio para MIDI" } },
+  { href: "/midi-player", label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI en ligne", de: "Online MIDI Player", es: "Reproductor MIDI", ja: "オンライン MIDI 再生", ko: "온라인 MIDI 플레이어", pt: "Player MIDI Online" } },
+  { href: "/bpm-finder", label: { en: "BPM Finder", zh: "BPM 测速工具", fr: "Détecteur de BPM", de: "BPM Finder", es: "Detector de BPM", ja: "BPM 測定ツール", ko: "BPM 측정기", pt: "Detector de BPM" } },
+  { href: "/key-finder", label: { en: "Key Finder", zh: "调性检测工具", fr: "Détecteur de tonalité", de: "Tonart-Finder", es: "Detector de tonalidad", ja: "キー判定ツール", ko: "조성(키) 찾기", pt: "Detector de Tom" } },
+  { href: "/chord-detector", label: { en: "Chord Detector", zh: "和弦检测工具", fr: "Détecteur d'accords", de: "Akkord-Finder", es: "Detector de acordes", ja: "コード検出ツール", ko: "코드 감지기", pt: "Detector de Acordes" } },
+  { href: "/midi-to-mp3", label: { en: "MIDI to MP3", zh: "MIDI 转 MP3", fr: "MIDI en MP3", de: "MIDI zu MP3", es: "MIDI a MP3", ja: "MIDI→MP3 変換", ko: "MIDI→MP3 변환", pt: "MIDI para MP3" } },
+  { href: "/midi-to-sheet-music", label: { en: "MIDI to Sheet Music", zh: "MIDI 转五线谱", fr: "MIDI en partition", de: "MIDI zu Noten", es: "MIDI a partitura", ja: "MIDI→五線譜変換", ko: "MIDI→악보 변환", pt: "MIDI para Partitura" } },
+  { href: "/mp3-tag-editor", label: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器", fr: "Éditeur de tags MP3", de: "MP3 Tag Editor", es: "Editor de etiquetas MP3", ja: "MP3 タグ編集", ko: "MP3 태그 편집기", pt: "Editor de Tags MP3" } },
 ];
 
 const LEGAL_LINKS: Array<{ href: string; label: Record<Locale, string> }> = [
-  { href: "/about", label: { en: "About", zh: "关于我们", fr: "À propos", de: "Über uns", es: "Acerca de", ja: "サイトについて", ko: "사이트 소개" } },
-  { href: "/privacy", label: { en: "Privacy Policy", zh: "隐私政策", fr: "Confidentialité", de: "Datenschutz", es: "Privacidad", ja: "プライバシーポリシー", ko: "개인정보 처리방침" } },
-  { href: "/cookie-policy", label: { en: "Cookie Policy", zh: "Cookie 政策", fr: "Politique de cookies", de: "Cookie-Richtlinie", es: "Política de cookies", ja: "Cookie ポリシー", ko: "쿠키 정책" } },
-  { href: "/terms", label: { en: "Terms of Service", zh: "服务条款", fr: "Conditions d'utilisation", de: "Nutzungsbedingungen", es: "Términos de servicio", ja: "利用規約", ko: "이용약관" } },
-  { href: "/contact", label: { en: "Contact & Copyright", zh: "联系与版权说明", fr: "Contact et droits d'auteur", de: "Kontakt & Urheberrecht", es: "Contacto y derechos", ja: "お問い合わせ・著作権", ko: "문의 및 저작권" } },
+  { href: "/about", label: { en: "About", zh: "关于我们", fr: "À propos", de: "Über uns", es: "Acerca de", ja: "サイトについて", ko: "사이트 소개", pt: "Sobre" } },
+  { href: "/privacy", label: { en: "Privacy Policy", zh: "隐私政策", fr: "Confidentialité", de: "Datenschutz", es: "Privacidad", ja: "プライバシーポリシー", ko: "개인정보 처리방침", pt: "Privacidade" } },
+  { href: "/cookie-policy", label: { en: "Cookie Policy", zh: "Cookie 政策", fr: "Politique de cookies", de: "Cookie-Richtlinie", es: "Política de cookies", ja: "Cookie ポリシー", ko: "쿠키 정책", pt: "Política de Cookies" } },
+  { href: "/terms", label: { en: "Terms of Service", zh: "服务条款", fr: "Conditions d'utilisation", de: "Nutzungsbedingungen", es: "Términos de servicio", ja: "利用規約", ko: "이용약관", pt: "Termos de Uso" } },
+  { href: "/contact", label: { en: "Contact & Copyright", zh: "联系与版权说明", fr: "Contact et droits d'auteur", de: "Kontakt & Urheberrecht", es: "Contacto y derechos", ja: "お問い合わせ・著作権", ko: "문의 및 저작권", pt: "Contato e Direitos" } },
 ];
 
 export function Footer() {
