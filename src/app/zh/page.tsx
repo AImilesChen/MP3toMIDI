@@ -45,22 +45,20 @@ export default function ZhHomePage() {
     <>
       <section
         aria-labelledby="zh-hero-heading"
-        className="overflow-hidden border-b border-hairline bg-paper pb-10 pt-5 sm:pb-12 sm:pt-7"
+        className="overflow-hidden border-b border-hairline bg-paper pb-10 pt-6 sm:pb-14 sm:pt-8"
       >
-        <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <div className="mb-4 flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <h1
-                id="zh-hero-heading"
-                className="font-display text-[1.9rem] font-bold leading-[1.1] tracking-tight text-ink sm:text-[2.4rem]"
-              >
-                免费在线 MP3 转 MIDI 转换器
-              </h1>
-              <p className="mt-1.5 text-[0.95rem] text-ink-secondary">
-                上传 MP3/WAV 或麦克风录制，裁剪片段，在钢琴卷帘预览音符并一键导出标准 .mid 文件。
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-ink-muted">
+        <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-5 px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[820px] text-center">
+            <h1
+              id="zh-hero-heading"
+              className="mb-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]"
+            >
+              免费在线 MP3 转 MIDI 转换器
+            </h1>
+            <p className="mx-auto max-w-[68ch] text-base text-ink-secondary">
+              上传 MP3/WAV 或麦克风录制，裁剪片段，在钢琴卷帘预览音符并一键导出标准 .mid 文件。
+            </p>
+            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs font-medium text-ink-muted">
               <span className="inline-flex items-center gap-1">
                 <span className="text-emerald-600">✓</span> 100% 免费
               </span>
