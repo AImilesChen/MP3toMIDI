@@ -547,6 +547,59 @@ export const IT_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "piano-to-midi": {
+      metaTitle: "Convertitore gratuito Piano in MIDI online — 2 tracce per Synthesia",
+      metaDescription:
+        "Trascrivi registrazioni di pianoforte solo (MP3, WAV, M4A o microfono) in MIDI a 2 tracce (mano destra/sinistra) per Synthesia e DAW. 100% gratis e locale.",
+      h1: "Convertitore gratuito Piano in MIDI online",
+      subtitle:
+        "Trascrivi l'audio di pianoforte in MIDI a 2 tracce (mano destra e sinistra) pronto per Synthesia, con Piano Roll bicolore, punto split regolabile e ascolto a mani separate.",
+      stepsKicker: "01 / Trascrizione pianoforte",
+      stepsHeading: "Converti audio di pianoforte in MIDI a 2 tracce in 3 passaggi",
+      steps: [
+        {
+          title: "Carica un audio di pianoforte o registra dal microfono",
+          desc: "Apri un MP3, WAV o M4A di pianoforte solo e ritaglia il passaggio desiderato.",
+        },
+        {
+          title: "Regola il punto split e ascolta ogni mano",
+          desc: "Mano destra in arancione e sinistra in blu: cambia G3, C4 o E4 dal vivo e rallenta a 0,5×–1×.",
+        },
+        {
+          title: "Scarica .mid a 2 tracce per Synthesia o DAW",
+          desc: "Esporta un file .mid standard a 2 tracce pronto per Synthesia, MuseScore, FL Studio o Logic Pro.",
+        },
+      ],
+      table: {
+        kicker: "02 / MIDI 2 tracce vs 1 traccia",
+        heading: "Perché usare un MIDI per pianoforte a 2 tracce (destra/sinistra)?",
+        columns: ["Funzione", "MIDI Piano 2 tracce (qui)", "MIDI 1 traccia generico"],
+        rows: [
+          ["Synthesia (note che cadono)", "Colora automaticamente mano destra (Traccia 1) e sinistra (Traccia 2)", "Tutte le note di un solo colore"],
+          ["Punto di divisione", "Cambia G3, C4 o E4 dal vivo senza rilanciare l'IA", "Nessuna separazione mani"],
+          ["Ascolto a mani separate", "Solo mano destra o sinistra a velocità 0,5×–1×", "Solo riproduzione completa"],
+          ["Estensione 88 tasti e velocity", "Filtrato su A0–C8 preservando la dinamica del tocco", "Estensione generica"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Il file .mid a 2 tracce separa automaticamente mano destra e sinistra in Synthesia?",
+          lead: "Sì — crea due tracce separate: Piano Right Hand e Piano Left Hand.",
+          body: "Synthesia, Flowkey e MuseScore le colorano subito separatamente per studiare una mano alla volta.",
+        },
+        {
+          question: "Come scegliere il punto split (G3, C4 o E4)?",
+          lead: "Parti dal Do centrale (C4) e regola osservando i colori sul Piano Roll.",
+          body: "Il cambio aggiorna colori ed esportazione all'istante senza rifare la trascrizione.",
+        },
+        {
+          question: "Viene mantenuta la dinamica (velocity) dei tasti?",
+          lead: "Sì, ogni nota conserva intensità di tocco e durata reali.",
+          body: "Le sfumature piano e forte restano fedeli in Synthesia e nella tua DAW.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Editor di tag MP3 gratis online — modifica metadati ID3v2 e copertina senza perdita",
       metaDescription:

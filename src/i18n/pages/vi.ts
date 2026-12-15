@@ -547,6 +547,59 @@ export const VI_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "piano-to-midi": {
+      metaTitle: "Chuyển Piano sang MIDI miễn phí online — 2 Track tách tay cho Synthesia",
+      metaDescription:
+        "Chuyển bản thu piano độc tấu (MP3, WAV, M4A hoặc micro) thành MIDI 2 track tách tay phải/tay trái cho Synthesia và DAW. 100% miễn phí, cục bộ trên trình duyệt.",
+      h1: "Công cụ chuyển Piano sang MIDI miễn phí online",
+      subtitle:
+        "Ký âm bản thu piano thành MIDI 2 track (tay phải & tay trái) chuẩn cho Synthesia — kèm Piano Roll 2 màu, chỉnh điểm tách G3/C4/E4 trực tiếp và nghe riêng từng tay.",
+      stepsKicker: "01 / Ký âm piano 2 track",
+      stepsHeading: "Chuyển âm thanh piano sang MIDI 2 track trong 3 bước",
+      steps: [
+        {
+          title: "Mở bản thu piano hoặc thu trực tiếp qua micro",
+          desc: "Tải tệp MP3, WAV hoặc M4A piano độc tấu và cắt đúng đoạn nhạc cần chuyển.",
+        },
+        {
+          title: "Chỉnh điểm tách tay và nghe riêng từng tay",
+          desc: "Tay phải (cam) và tay trái (xanh dương): đổi G3, C4 hoặc E4 tức thì và tập chậm 0.5×–1×.",
+        },
+        {
+          title: "Tải .mid 2 track cho Synthesia hoặc DAW",
+          desc: "Xuất tệp .mid 2 track chuẩn sẵn sàng phân màu tự động trong Synthesia, MuseScore, FL Studio hoặc Logic Pro.",
+        },
+      ],
+      table: {
+        kicker: "02 / MIDI 2 Track vs 1 Track",
+        heading: "Vì sao bản nhạc piano nên dùng MIDI 2 track (tách tay phải/trái)?",
+        columns: ["Tính năng", "MIDI Piano 2 Track (trang này)", "MIDI 1 Track thông thường"],
+        rows: [
+          ["Synthesia (nốt rơi)", "Tự động tô 2 màu riêng cho Tay phải (Track 1) và Tay trái (Track 2)", "Tất cả nốt chung một màu"],
+          ["Điểm tách hai tay", "Đổi G3, C4 hoặc E4 ngay lập tức không cần chạy lại AI", "Không tách tay"],
+          ["Nghe tập từng tay", "Bật riêng tay phải hoặc tay trái ở tốc độ 0.5×–1×", "Chỉ phát gộp cả bài"],
+          ["Quãng 88 phím & lực phím", "Lọc đúng quãng A0–C8 và giữ nguyên lực nhấn (velocity)", "Quãng nhạc cụ chung"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Tệp .mid 2 track có tự động tách màu tay phải và tay trái trong Synthesia không?",
+          lead: "Có — tệp gồm 2 track độc lập là Piano Right Hand và Piano Left Hand.",
+          body: "Khi mở trong Synthesia, Flowkey hoặc MuseScore, hai tay sẽ tự phân màu để bạn tập riêng từng tay.",
+        },
+        {
+          question: "Nên chọn điểm tách tay G3, C4 hay E4?",
+          lead: "Hãy bắt đầu từ Đô giữa (C4), sau đó điều chỉnh theo màu sắc trên Piano Roll.",
+          body: "Mọi thay đổi cập nhật màu và tệp xuất ngay lập tức mà không cần phân tích lại.",
+        },
+        {
+          question: "Lực nhấn phím đàn (velocity) có được giữ nguyên không?",
+          lead: "Có, từng nốt nhạc đều lưu đầy đủ lực nhấn mạnh nhẹ và trường độ.",
+          body: "Sắc thái to nhỏ của bản piano vẫn tự nhiên khi mở trong Synthesia hoặc DAW.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Chỉnh sửa thẻ MP3 miễn phí trực tuyến — sửa ID3v2 & ảnh bìa không giảm chất lượng",
       metaDescription:

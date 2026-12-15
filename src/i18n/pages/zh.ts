@@ -552,6 +552,59 @@ export const ZH_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "piano-to-midi": {
+      metaTitle: "免费在线钢琴转 MIDI 工具 — 左右手双轨分色，Synthesia 瀑布流就绪",
+      metaDescription:
+        "在浏览器本地将独奏钢琴 MP3、WAV、M4A 或麦克风录音转为左右手双轨 MIDI（.mid），支持双色钢琴卷帘、可调分界点、单手试听与 Synthesia 瀑布流导入。",
+      h1: "免费在线钢琴转 MIDI 工具",
+      subtitle:
+        "专攻钢琴录音扒谱：自动按中央 C 分离左右手为双轨 .mid（Synthesia 就绪），配双色钢琴卷帘、实时分界点调整与单手慢放试听。",
+      stepsKicker: "01 / 钢琴双轨扒谱流程",
+      stepsHeading: "3 步将钢琴录音转为 Synthesia 双轨 MIDI",
+      steps: [
+        {
+          title: "拖入钢琴音频或麦克风实时录制",
+          desc: "打开 MP3、WAV、M4A 钢琴曲或直接录制电钢/真钢演奏，并用波形条裁剪核心片段。",
+        },
+        {
+          title: "调整左右手分界点并单手试听",
+          desc: "橙色代表右手、蓝色代表左手，支持实时切换 G3 / C4 / E4 分界点与 0.5× 慢放单手听音。",
+        },
+        {
+          title: "一键导出双轨 .mid（Synthesia / DAW）",
+          desc: "生成包含独立右手轨与左手轨的标准 .mid，导入 Synthesia 自动分色练琴。",
+        },
+      ],
+      table: {
+        kicker: "02 / 钢琴双轨 vs 普通单轨",
+        heading: "为什么钢琴曲推荐使用双轨 MIDI（左手/右手分离）？",
+        columns: ["特性", "钢琴双轨 MIDI（本页专属）", "普通单轨 MIDI"],
+        rows: [
+          ["Synthesia 瀑布流分色", "自动将 Track 1（右手）与 Track 2（左手）分色显示", "全部音符混为同一种颜色，无法分手练习"],
+          ["左右手分界点", "支持实时切换 G3 / C4 / E4，无需重新跑 AI", "不支持分界调整"],
+          ["分手练琴试听", "支持仅听右手、仅听左手及 0.5×–1× 变速", "只能合并播放全部音符"],
+          ["88 键音域与力度", "限定标准钢琴 A0–C8 音域，完整保留触键力度", "通用多乐器音域"],
+        ],
+      },
+      faqs: [
+        {
+          question: "导出的双轨 .mid 导入 Synthesia 后会自动区分左手和右手颜色吗？",
+          lead: "会的，双轨 .mid 内置独立的「Piano Right Hand」与「Piano Left Hand」两条音轨。",
+          body: "导入 Synthesia、Flowkey 或 MuseScore 后即可自动识别为右手和左手，方便分别设置颜色与单手练习。",
+        },
+        {
+          question: "左右手分界点应该选 G3、C4 还是 E4？",
+          lead: "建议先用默认的中央 C（C4），再看双色钢琴卷帘效果实时微调。",
+          body: "若左手伴奏偏低可选 G3，若左手伴奏跨越到中音区可选 E4；切换分界点后卷帘颜色和导出音轨立即更新，无需重新识别。",
+        },
+        {
+          question: "会保留钢琴演奏的按键力度（Velocity）吗？",
+          lead: "会，每个检测到的音符都会保留真实的力度强弱与时值。",
+          body: "导入 Synthesia、Pianoteq 或 DAW 后仍能保留原曲的强弱层次感。",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "免费在线 MP3 标签编辑器 — 不限次数、无损改封面、无需注册",
       metaDescription:

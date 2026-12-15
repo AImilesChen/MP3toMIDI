@@ -68,6 +68,7 @@ export type ToolSlug =
   | "midi-to-mp3"
   | "midi-to-sheet-music"
   | "mp3-to-sheet-music"
+  | "piano-to-midi"
   | "mp3-tag-editor";
 
 export type LegalSlug =

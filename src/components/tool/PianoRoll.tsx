@@ -28,6 +28,8 @@ interface PianoRollProps {
   notes: DetectedNote[];
   durationSec: number;
   currentTimeSec: number;
+  /** Optional MIDI split point (e.g. 60 = C4) to color Right Hand (orange) vs Left Hand (sky blue) */
+  splitMidi?: number;
 }
 
 const BLACK_KEY_INDICES = new Set([1, 3, 6, 8, 10]);
@@ -37,6 +39,7 @@ export function PianoRoll({
   notes,
   durationSec,
   currentTimeSec,
+  splitMidi,
 }: PianoRollProps) {
   const rollUi = ROLL_LABELS[useLocale()];
   const [zoom, setZoom] = useState(1);
@@ -191,6 +194,22 @@ export function PianoRoll({
               }
             )}
 
+            {/* Optional Right / Left hand split guide line */}
+            {typeof splitMidi === "number" &&
+              splitMidi > minMidi &&
+              splitMidi <= maxMidi && (
+                <line
+                  x1={0}
+                  y1={(maxMidi - splitMidi + 1) * rowHeight}
+                  x2={viewWidth}
+                  y2={(maxMidi - splitMidi + 1) * rowHeight}
+                  stroke="#38BDF8"
+                  strokeOpacity="0.45"
+                  strokeWidth="1"
+                  strokeDasharray="4 4"
+                />
+              )}
+
             {/* Note blocks */}
             {notes.map((note, idx) => {
               const rowIdx = maxMidi - note.midi;
@@ -201,6 +220,14 @@ export function PianoRoll({
               const isActive =
                 currentTimeSec >= note.time &&
                 currentTimeSec <= note.time + note.duration;
+              const isLeftHand = typeof splitMidi === "number" && note.midi < splitMidi;
+              const fillColor = isLeftHand
+                ? isActive
+                  ? "#7DD3FC"
+                  : "#38BDF8"
+                : isActive
+                  ? "#F59E0B"
+                  : "#D94E1F";
 
               return (
                 <rect
@@ -210,7 +237,7 @@ export function PianoRoll({
                   width={w}
                   height={h}
                   rx={2}
-                  fill={isActive ? "#F59E0B" : "#D94E1F"}
+                  fill={fillColor}
                   opacity={Math.max(0.65, note.velocity)}
                   onMouseEnter={() => setHoveredNote(note)}
                   onMouseLeave={() => setHoveredNote(null)}

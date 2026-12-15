@@ -545,6 +545,59 @@ export const ZH_TW_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "piano-to-midi": {
+      metaTitle: "免費線上鋼琴轉 MIDI 工具 — 左右手雙軌分色，Synthesia 瀑布流就緒",
+      metaDescription:
+        "在瀏覽器本機將獨奏鋼琴 MP3、WAV、M4A 或麥克風錄音轉為左右手雙軌 MIDI（.mid），支援雙色鋼琴捲簾、可調分界點、單手試聽與 Synthesia 匯入。",
+      h1: "免費線上鋼琴轉 MIDI 工具",
+      subtitle:
+        "專為鋼琴錄音設計：依中央 C 自動分離左右手為雙軌 .mid（Synthesia 就緒），搭配雙色鋼琴捲簾、即時分界點調整與單手慢放試聽。",
+      stepsKicker: "01 / 鋼琴雙軌採譜流程",
+      stepsHeading: "3 步驟將鋼琴錄音轉為 Synthesia 雙軌 MIDI",
+      steps: [
+        {
+          title: "拖曳鋼琴音訊或麥克風即時錄音",
+          desc: "載入 MP3、WAV、M4A 鋼琴檔或直接錄製電鋼/原聲鋼琴演奏，並裁切需要的段落。",
+        },
+        {
+          title: "調整左右手分界點並單手試聽",
+          desc: "橘色為右手、藍色為左手，可即時切換 G3 / C4 / E4 分界點並以 0.5× 慢速單手試聽。",
+        },
+        {
+          title: "一鍵下載雙軌 .mid（Synthesia / DAW）",
+          desc: "匯出含獨立右手軌與左手軌的標準 .mid，匯入 Synthesia 即自動分色練琴。",
+        },
+      ],
+      table: {
+        kicker: "02 / 鋼琴雙軌 vs 一般單軌",
+        heading: "為什麼鋼琴曲更適合使用雙軌 MIDI（左右手分離）？",
+        columns: ["功能特色", "鋼琴雙軌 MIDI（本頁專屬）", "一般單軌 MIDI"],
+        rows: [
+          ["Synthesia 瀑布流分色", "自動將 Track 1（右手）與 Track 2（左手）分色顯示", "所有音符同一顏色，難以分手練習"],
+          ["左右手分界點", "即時切換 G3 / C4 / E4，免重新執行 AI", "無法調整分界點"],
+          ["分手練習試聽", "支援僅聽右手、僅聽左手與 0.5×–1× 變速", "僅能合併播放全部音符"],
+          ["88 鍵音域與力度", "限定標準鋼琴 A0–C8 音域，完整保留觸鍵力度", "一般多樂器音域"],
+        ],
+      },
+      faqs: [
+        {
+          question: "匯出的雙軌 .mid 匯入 Synthesia 後會自動區分左手與右手顏色嗎？",
+          lead: "會，雙軌 .mid 內含獨立的「Piano Right Hand」與「Piano Left Hand」兩條音軌。",
+          body: "匯入 Synthesia、Flowkey 或 MuseScore 後會自動分派左右手顏色，方便單手練習。",
+        },
+        {
+          question: "左右手分界點該選 G3、C4 還是 E4？",
+          lead: "建議先從預設中央 C（C4）開始，再依雙色鋼琴捲簾分佈即時微調。",
+          body: "左手伴奏偏低可選 G3，伴奏跨至中音區可選 E4；切換後顏色與匯出音軌立即更新。",
+        },
+        {
+          question: "會保留鋼琴演奏的按鍵力度（Velocity）嗎？",
+          lead: "會，每個偵測到的音符皆保留真實力度與時值。",
+          body: "在 Synthesia、Pianoteq 或 DAW 中播放都能維持原本的強弱表情。",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "免費線上 MP3 標籤編輯器 — 無損修改 ID3v2 資訊與專輯封面",
       metaDescription:

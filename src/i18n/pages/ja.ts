@@ -547,6 +547,59 @@ export const JA_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "piano-to-midi": {
+      metaTitle: "無料オンライン ピアノ→MIDI 変換 — 右手・左手 2トラック分離 (Synthesia 対応)",
+      metaDescription:
+        "ピアノ独奏の MP3・WAV・M4A やマイク録音をブラウザ内で右手・左手 2トラック MIDI（.mid）に変換。Synthesia や DAW に最適、完全無料・登録不要。",
+      h1: "無料オンライン ピアノ→MIDI 変換ツール",
+      subtitle:
+        "ピアノ録音を右手（オレンジ）・左手（ブルー）の 2トラック MIDI（.mid）へ自動分離。分割点（G3 / C4 / E4）の即時調整や片手ソロ再生にも対応し、Synthesia でそのまま練習できます。",
+      stepsKicker: "01 / ピアノ 2トラック変換",
+      stepsHeading: "3 ステップでピアノ録音を Synthesia 用 2トラック MIDI に変換",
+      steps: [
+        {
+          title: "ピアノ音声を開くかマイクで録音",
+          desc: "MP3・WAV・M4A のピアノ音源を読み込み、必要なフレーズを波形でトリミングします。",
+        },
+        {
+          title: "分割点を調整して片手ずつ試聴",
+          desc: "右手（オレンジ）・左手（ブルー）を確認しながら G3 / C4 / E4 を即時切替、0.5× スロー再生もできます。",
+        },
+        {
+          title: "Synthesia 対応 2トラック .mid を保存",
+          desc: "右手・左手が別トラックになった標準 .mid を出力。Synthesia や MuseScore、DAW でそのまま使えます。",
+        },
+      ],
+      table: {
+        kicker: "02 / 2トラック MIDI vs 1トラック MIDI",
+        heading: "ピアノ練習・Synthesia に 2トラック MIDI が最適な理由",
+        columns: ["機能", "ピアノ 2トラック MIDI（本ページ）", "通常の 1トラック MIDI"],
+        rows: [
+          ["Synthesia の色分け", "Track 1（右手）と Track 2（左手）を自動で別カラー表示", "全音符が同じ色になり片手練習がしにくい"],
+          ["左右分割点の変更", "AI 再解析なしで G3 / C4 / E4 をリアルタイム切替", "分割調整なし"],
+          ["片手ソロ試聴", "右手のみ・左手のみを 0.5×〜1× で確認可能", "全音符の同時再生のみ"],
+          ["88鍵音域・ベロシティ", "ピアノ音域 A0〜C8 に最適化し強弱（ベロシティ）を保持", "汎用楽器レンジ"],
+        ],
+      },
+      faqs: [
+        {
+          question: "出力した 2トラック .mid を Synthesia に入れると自動で右手・左手に色分けされますか？",
+          lead: "はい、Piano Right Hand と Piano Left Hand の 2 トラック構成で出力されます。",
+          body: "Synthesia や Flowkey、MuseScore に読み込むだけで右手・左手が自動的に分かれ、片手練習にすぐ使えます。",
+        },
+        {
+          question: "左右分割点（G3 / C4 / E4）はどう選べばよいですか？",
+          lead: "まずは中央ド（C4）を試し、2色ピアノロールを見ながら曲に合わせて調整してください。",
+          body: "分割点を変えても AI 再処理は不要で、色分けと出力トラックが即座に反映されます。",
+        },
+        {
+          question: "ピアノ演奏の打鍵の強弱（ベロシティ）は維持されますか？",
+          lead: "はい、検出した各音符の強弱と長さがそのまま .mid に記録されます。",
+          body: "伴奏とメロディの音量バランスを保ったまま Synthesia や DAW で再生できます。",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "MP3 タグ編集 無料オンライン — 無劣化で曲名・ジャケット変更・登録不要",
       metaDescription:

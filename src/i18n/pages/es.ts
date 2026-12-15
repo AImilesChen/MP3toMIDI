@@ -547,6 +547,59 @@ export const ES_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "piano-to-midi": {
+      metaTitle: "Convertidor gratis de Piano a MIDI online — 2 pistas para Synthesia",
+      metaDescription:
+        "Convierte grabaciones de piano solo (MP3, WAV, M4A o micrófono) en MIDI de 2 pistas (mano derecha e izquierda) para Synthesia y DAW. 100 % gratis y local.",
+      h1: "Convertidor gratis de Piano a MIDI online",
+      subtitle:
+        "Transcribe audio de piano en MIDI de 2 pistas (mano derecha e izquierda) listo para Synthesia, con Piano Roll bicolor, punto de división ajustable y escucha por mano.",
+      stepsKicker: "01 / Transcripción de piano",
+      stepsHeading: "Convierte audio de piano en MIDI de 2 pistas en 3 pasos",
+      steps: [
+        {
+          title: "Carga un audio de piano o graba con micrófono",
+          desc: "Abre un MP3, WAV o M4A de piano solo y recorta exactamente el fragmento deseado.",
+        },
+        {
+          title: "Ajusta la división de manos y escucha cada mano",
+          desc: "Mano derecha en naranja y mano izquierda en azul: cambia entre G3, C4 o E4 en vivo y practica a 0,5×–1×.",
+        },
+        {
+          title: "Descarga .mid de 2 pistas para Synthesia o DAW",
+          desc: "Exporta un archivo .mid estándar de 2 pistas listo para Synthesia, MuseScore, FL Studio o Logic Pro.",
+        },
+      ],
+      table: {
+        kicker: "02 / MIDI 2 pistas vs 1 pista",
+        heading: "Ventajas del MIDI de piano en 2 pistas (mano derecha e izquierda)",
+        columns: ["Función", "MIDI Piano 2 pistas (aquí)", "MIDI 1 pista genérico"],
+        rows: [
+          ["Synthesia (notas cayendo)", "Colorea mano derecha (Pista 1) e izquierda (Pista 2) por separado", "Todas las notas en un solo color"],
+          ["Punto de división", "Cambia G3, C4 o E4 al instante sin repetir la IA", "Sin separación de manos"],
+          ["Práctica por mano", "Escucha solo derecha o izquierda a velocidad 0,5×–1×", "Solo reproducción conjunta"],
+          ["Rango 88 teclas y velocidad", "Filtrado a A0–C8 conservando la dinámica (velocity)", "Rango genérico"],
+        ],
+      },
+      faqs: [
+        {
+          question: "¿El archivo .mid de 2 pistas separa automáticamente mano derecha e izquierda en Synthesia?",
+          lead: "Sí — incluye pistas independientes de Piano Right Hand y Piano Left Hand.",
+          body: "Al abrirlo en Synthesia, Flowkey o MuseScore, cada mano aparece con su propio color.",
+        },
+        {
+          question: "¿Cómo elegir el punto de división (G3, C4 o E4)?",
+          lead: "Empieza con Do central (C4) y ajústalo mirando el Piano Roll bicolor.",
+          body: "El cambio actualiza los colores y la exportación al instante sin volver a transcribir.",
+        },
+        {
+          question: "¿Se conserva la dinámica (velocity) de las teclas del piano?",
+          lead: "Sí, cada nota guarda su fuerza de pulsación y duración reales.",
+          body: "Las notas suaves y fuertes mantienen su expresividad en Synthesia y en tu DAW.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Editor de etiquetas MP3 gratis online — Sin límites, sin pérdida y sin registro",
       metaDescription:

@@ -547,6 +547,59 @@ export const ID_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "piano-to-midi": {
+      metaTitle: "Konverter Piano ke MIDI Gratis Online — 2 Track untuk Synthesia",
+      metaDescription:
+        "Ubah rekaman piano solo (MP3, WAV, M4A, atau mikrofon) menjadi MIDI 2 track (tangan kanan/kiri) untuk Synthesia dan DAW. 100% gratis, tanpa daftar, lokal di browser.",
+      h1: "Konverter Piano ke MIDI Gratis Online",
+      subtitle:
+        "Transkripsikan rekaman piano menjadi MIDI 2 track (tangan kanan & kiri) siap pakai untuk Synthesia — lengkap dengan Piano Roll dua warna, titik pisah G3/C4/E4, dan latihan satu tangan.",
+      stepsKicker: "01 / Transkripsi Piano",
+      stepsHeading: "Ubah audio piano ke MIDI 2 track dalam 3 langkah",
+      steps: [
+        {
+          title: "Pilih rekaman piano atau rekam lewat mikrofon",
+          desc: "Buka file MP3, WAV, atau M4A piano solo, lalu potong bagian yang diinginkan.",
+        },
+        {
+          title: "Atur titik pisah tangan & dengarkan per tangan",
+          desc: "Tangan kanan (oranye) dan tangan kiri (biru): ubah G3, C4, atau E4 langsung dan putar di kecepatan 0.5×–1×.",
+        },
+        {
+          title: "Unduh .mid 2 track untuk Synthesia atau DAW",
+          desc: "Ekspor file .mid 2 track standar yang langsung terpisah warnanya di Synthesia, MuseScore, FL Studio, atau Logic Pro.",
+        },
+      ],
+      table: {
+        kicker: "02 / MIDI 2 Track vs 1 Track",
+        heading: "Mengapa MIDI piano 2 track (kanan/kiri) lebih cocok untuk latihan?",
+        columns: ["Fitur", "MIDI Piano 2 Track (di sini)", "MIDI 1 Track standar"],
+        rows: [
+          ["Synthesia (not jatuh)", "Otomatis membedakan warna Tangan Kanan (Track 1) & Kiri (Track 2)", "Semua not satu warna saja"],
+          ["Titik pisah tangan", "Bisa ganti G3, C4, atau E4 langsung tanpa ulang AI", "Tidak ada pemisahan tangan"],
+          ["Latihan satu tangan", "Putar hanya tangan kanan atau kiri di 0.5×–1×", "Hanya putar bersamaan"],
+          ["Rentang 88 tuts & velocity", "Difilter ke A0–C8 dengan dinamika sentuhan (velocity) utuh", "Rentang instrumen umum"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Apakah file .mid 2 track otomatis memisahkan tangan kanan dan kiri di Synthesia?",
+          lead: "Ya — file menyimpan track terpisah untuk Piano Right Hand dan Piano Left Hand.",
+          body: "Saat dibuka di Synthesia, Flowkey, atau MuseScore, kedua tangan langsung tampil dengan warna berbeda.",
+        },
+        {
+          question: "Bagaimana cara memilih titik pisah tangan (G3, C4, atau E4)?",
+          lead: "Mulai dari Do tengah (C4), lalu sesuaikan sambil melihat warna Piano Roll.",
+          body: "Perubahan langsung memperbarui warna dan hasil ekspor tanpa perlu mengulang transkripsi.",
+        },
+        {
+          question: "Apakah dinamika sentuhan tuts (velocity) tetap tersimpan?",
+          lead: "Ya, setiap not mempertahankan kekuatan sentuhan dan durasi aslinya.",
+          body: "Nuansa lembut dan keras tetap terasa alami di Synthesia maupun DAW.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Editor Tag MP3 Gratis Online — Ubah Metadata ID3v2 & Sampul Tanpa Kompresi",
       metaDescription:

@@ -540,6 +540,59 @@ export const TR_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "piano-to-midi": {
+      metaTitle: "Ücretsiz Online Piyanodan MIDI'ye Dönüştürücü — Synthesia İçin 2 Kanal Ayrımı",
+      metaDescription:
+        "Solo piyano MP3, WAV, M4A veya mikrofon kayıtlarını Synthesia ve DAW için 2 kanallı (sağ/sol el) MIDI'ye (.mid) çevirin. %100 ücretsiz, tarayıcıda yerel.",
+      h1: "Ücretsiz Online Piyanodan MIDI'ye Dönüştürücü",
+      subtitle:
+        "Piyano kayıtlarını Synthesia için 2 kanallı (Sağ El / Sol El) MIDI'ye (.mid) dönüştürün — iki renkli Piano Roll, ayarlanabilir el ayrımı (G3/C4/E4) ve tek el dinleme ile.",
+      stepsKicker: "01 / Piyano 2 Kanallı Çıkarım",
+      stepsHeading: "Piyano sesini 3 adımda Synthesia uyumlu 2 kanallı MIDI'ye çevirin",
+      steps: [
+        {
+          title: "Piyano kaydı seçin veya mikrofonla kaydedin",
+          desc: "Solo piyano MP3, WAV veya M4A dosyasını bırakın ve istediğiniz bölümü dalga formunda kırpın.",
+        },
+        {
+          title: "El ayrımını ayarlayın ve tek tek dinleyin",
+          desc: "Sağ el turuncu, sol el mavi: G3, C4 veya E4 ayrım noktasını anlık değiştirip 0.5×–1× hızda dinleyin.",
+        },
+        {
+          title: "Synthesia veya DAW için 2 kanallı .mid indirin",
+          desc: "Synthesia, MuseScore, FL Studio ve Logic Pro ile tam uyumlu 2 kanallı standart .mid dosyasını indirin.",
+        },
+      ],
+      table: {
+        kicker: "02 / 2 Kanallı vs Tek Kanallı MIDI",
+        heading: "Piyano pratiği ve Synthesia için neden 2 kanallı MIDI?",
+        columns: ["Özellik", "2 Kanallı Piyano MIDI (burada)", "Standart Tek Kanal MIDI"],
+        rows: [
+          ["Synthesia düşen notalar", "Sağ El (Kanal 1) ve Sol Eli (Kanal 2) otomatik ayrı renklendirir", "Tüm notalar tek renkte görünür"],
+          ["El ayrım noktası", "Yapay zekâyı tekrar çalıştırmadan G3, C4 veya E4 değiştirilebilir", "El ayrımı yok"],
+          ["Tek el solo dinleme", "Yalnızca sağ veya sol eli 0.5×–1× hızda dinleyin", "Sadece tüm notalar birlikte çalar"],
+          ["88 tuş aralığı ve tuş şiddeti", "A0–C8 piyano aralığına filtrelenir ve velocity korunur", "Genel enstrüman aralığı"],
+        ],
+      },
+      faqs: [
+        {
+          question: "İndirdiğim 2 kanallı .mid dosyası Synthesia'da sağ ve sol eli otomatik ayırır mı?",
+          lead: "Evet — Piano Right Hand ve Piano Left Hand olarak iki ayrı MIDI kanalı yazılır.",
+          body: "Synthesia, Flowkey ve MuseScore bu iki kanalı otomatik farklı renklerle göstererek tek el çalışmanızı kolaylaştırır.",
+        },
+        {
+          question: "El ayrım noktasını (G3, C4 veya E4) nasıl seçmeliyim?",
+          lead: "Orta Do (C4) ile başlayıp iki renkli Piano Roll'a bakarak parçaya göre anında ayarlayın.",
+          body: "Seçimi değiştirmek renkleri ve dışa aktarım kanallarını yeniden analiz etmeden anında günceller.",
+        },
+        {
+          question: "Piyano tuş şiddeti (velocity) korunuyor mu?",
+          lead: "Evet, algılanan her notanın tuş şiddeti ve süresi korunur.",
+          body: "Yumuşak eşlikler ve vurgulu melodiler Synthesia veya DAW'da doğal dinamiklerini korur.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Ücretsiz Online MP3 Etiket Düzenleyici — Kayıpsız ID3v2 ve Albüm Kapağı",
       metaDescription:

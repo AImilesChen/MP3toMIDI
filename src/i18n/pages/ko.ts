@@ -547,6 +547,59 @@ export const KO_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "piano-to-midi": {
+      metaTitle: "무료 온라인 피아노→MIDI 변환기 — 오른손·왼손 2트랙 분리 (Synthesia 지원)",
+      metaDescription:
+        "솔로 피아노 MP3, WAV, M4A 또는 마이크 녹음을 브라우저에서 Synthesia용 오른손·왼손 2트랙 MIDI(.mid)로 변환하세요. 100% 무료, 가입 없음.",
+      h1: "무료 온라인 피아노→MIDI 변환기",
+      subtitle:
+        "피아노 녹음을 오른손(오렌지)·왼손(블루) 2트랙 MIDI(.mid)로 자동 분리합니다. 기준음(G3/C4/E4) 실시간 조정과 한손 듣기로 Synthesia 및 DAW 연습에 바로 활용하세요.",
+      stepsKicker: "01 / 피아노 2트랙 채보",
+      stepsHeading: "3단계로 피아노 오디오를 Synthesia용 2트랙 MIDI로 변환",
+      steps: [
+        {
+          title: "피아노 오디오 열기 또는 마이크 녹음",
+          desc: "MP3, WAV, M4A 피아노 파일을 불러오거나 직접 연주 녹음 후 원하는 구간을 자릅니다.",
+        },
+        {
+          title: "양손 기준음 조정 및 한손 미리듣기",
+          desc: "오른손(오렌지)·왼손(블루) 피아노 롤을 보며 G3 / C4 / E4를 실시간 변경하고 0.5× 속도로 들어보세요.",
+        },
+        {
+          title: "Synthesia용 2트랙 .mid 다운로드",
+          desc: "오른손·왼손 트랙이 분리된 표준 .mid 파일을 저장해 Synthesia, MuseScore, DAW에서 바로 사용하세요.",
+        },
+      ],
+      table: {
+        kicker: "02 / 2트랙 MIDI vs 1트랙 MIDI",
+        heading: "피아노 연습과 Synthesia에 2트랙 MIDI가 유리한 이유",
+        columns: ["기능", "피아노 2트랙 MIDI (이 페이지)", "일반 1트랙 MIDI"],
+        rows: [
+          ["Synthesia 낙하 노트 색상", "Track 1(오른손)과 Track 2(왼손)를 자동으로 색상 분리", "모든 음표가 한 색으로 표시됨"],
+          ["양손 기준음 설정", "AI 재실행 없이 G3 / C4 / E4 실시간 전환", "양손 분리 기능 없음"],
+          ["한손 솔로 재생", "오른손만 또는 왼손만 0.5×~1× 속도로 재생", "전체 동시 재생만 가능"],
+          ["88건반 음역 및 벨로시티", "피아노 음역(A0–C8) 필터 및 타건 강약 보존", "일반 다악기 음역"],
+        ],
+      },
+      faqs: [
+        {
+          question: "내보낸 2트랙 .mid 파일을 Synthesia에 넣으면 왼손·오른손이 자동 분리되나요?",
+          lead: "네 — Piano Right Hand와 Piano Left Hand 두 개의 독립 트랙으로 저장됩니다.",
+          body: "Synthesia, Flowkey, MuseScore에서 불러오면 양손 색상이 자동으로 나뉘어 한손 연습이 편리합니다.",
+        },
+        {
+          question: "양손 기준음(G3, C4, E4)은 어떻게 선택하면 좋나요?",
+          lead: "기본값인 가온 다(C4)로 시작한 뒤 피아노 롤 색상을 보며 곡에 맞게 조정하세요.",
+          body: "기준음을 바꿔도 AI를 다시 돌릴 필요 없이 색상과 내보내기 트랙이 즉시 반영됩니다.",
+        },
+        {
+          question: "피아노 연주의 강약(Velocity)도 유지되나요?",
+          lead: "네, 감지된 모든 음표의 타건 강약과 길이가 그대로 기록됩니다.",
+          body: "Synthesia나 DAW에서 원곡의 다이내믹을 자연스럽게 살려 재생할 수 있습니다.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "MP3 태그 편집기 무료 온라인 — 무손실 곡정보·앨범커버 변경·가입 불필요",
       metaDescription:

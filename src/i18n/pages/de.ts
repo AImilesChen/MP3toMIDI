@@ -547,6 +547,59 @@ export const DE_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "piano-to-midi": {
+      metaTitle: "Kostenloser Online Klavier zu MIDI Konverter — 2 Spuren für Synthesia",
+      metaDescription:
+        "Wandeln Sie Solo-Klavieraufnahmen (MP3, WAV, M4A oder Mikrofon) lokal im Browser in 2-Spur-MIDI (Rechte/Linke Hand) für Synthesia & DAWs um. 100 % kostenlos.",
+      h1: "Kostenloser Online Klavier zu MIDI Konverter",
+      subtitle:
+        "Transkribieren Sie Klavieraufnahmen lokal in 2-Spur-MIDI (Rechte & Linke Hand) für Synthesia — mit zweifarbiger Piano Roll, einstellbarem Split-Punkt und Hand-Solo-Wiedergabe.",
+      stepsKicker: "01 / Klavier-Transkription",
+      stepsHeading: "Klavier-Audio in 3 Schritten in 2-Spur-MIDI umwandeln",
+      steps: [
+        {
+          title: "Klavieraufnahme laden oder live aufnehmen",
+          desc: "Öffnen Sie eine MP3-, WAV- oder M4A-Klavierdatei und schneiden Sie den gewünschten Abschnitt zu.",
+        },
+        {
+          title: "Split-Punkt anpassen & einzelne Hand anhören",
+          desc: "Rechte Hand (Orange), Linke Hand (Blau): G3, C4 oder E4 live umschalten und bei 0,5×–1× üben.",
+        },
+        {
+          title: "2-Spur-.mid für Synthesia oder DAW exportieren",
+          desc: "Laden Sie eine echte 2-Spur-SMF-.mid-Datei für Synthesia, MuseScore, FL Studio oder Logic Pro herunter.",
+        },
+      ],
+      table: {
+        kicker: "02 / 2-Spur vs. 1-Spur MIDI",
+        heading: "Warum 2-Spur-Klavier-MIDI für Synthesia & Üben besser ist",
+        columns: ["Funktion", "2-Spur-Klavier-MIDI (hier)", "Standard 1-Spur-MIDI"],
+        rows: [
+          ["Synthesia Falling Notes", "Färbt Rechte Hand (Spur 1) & Linke Hand (Spur 2) getrennt ein", "Alle Noten nur in einer Farbe"],
+          ["Split-Punkt", "Live zwischen G3, C4 und E4 umschaltbar ohne neuen KI-Lauf", "Keine Handtrennung"],
+          ["Hand-Solo-Wiedergabe", "Nur Rechte oder nur Linke Hand bei 0,5×–1× hören", "Nur alle Noten gemeinsam"],
+          ["88-Tasten-Bereich & Velocity", "Auf A0–C8 gefiltert inkl. Anschlagdynamik", "Allgemeiner Bereich"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Trennt die 2-Spur-.mid-Datei in Synthesia automatisch linke und rechte Hand?",
+          lead: "Ja — die Datei enthält getrennte Spuren für Piano Right Hand und Piano Left Hand.",
+          body: "Synthesia und MuseScore erkennen beide Hände sofort farblich getrennt.",
+        },
+        {
+          question: "Welchen Split-Punkt (G3, C4 oder E4) sollte ich wählen?",
+          lead: "Starten Sie mit dem mittleren C (C4) und prüfen Sie die Farben in der Piano Roll.",
+          body: "Änderungen aktualisieren Farben und Export sofort ohne erneute Analyse.",
+        },
+        {
+          question: "Bleibt die Anschlagdynamik (Velocity) erhalten?",
+          lead: "Ja, jede erkannte Klaviernote behält ihre gemessene Velocity und Länge.",
+          body: "Leise Begleitungen und betonte Melodien bleiben dynamisch erhalten.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "MP3 Tag Editor kostenlos online — Unbegrenzt, verlustfrei & ohne Anmeldung",
       metaDescription:

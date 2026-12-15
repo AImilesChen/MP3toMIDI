@@ -150,6 +150,27 @@ const MORE_TOOLS: NavTool[] = [
     },
   },
   {
+    href: "/piano-to-midi",
+    label: { en: "Piano to MIDI", zh: "钢琴转 MIDI", "zh-TW": "鋼琴轉 MIDI", fr: "Piano en MIDI", de: "Klavier zu MIDI", es: "Piano a MIDI", ja: "ピアノ→MIDI", ko: "피아노→MIDI", pt: "Piano para MIDI", ru: "Пианино в MIDI", it: "Piano in MIDI", id: "Piano ke MIDI", vi: "Piano sang MIDI", th: "เปียโนเป็น MIDI", tr: "Piyano→MIDI" },
+    desc: {
+      en: "2-track left/right hand split (Synthesia)",
+      zh: "左右手双轨分色，Synthesia 瀑布流就绪",
+      "zh-TW": "左右手雙軌分色，Synthesia 瀑布流就緒",
+      fr: "2 pistes main droite/gauche (Synthesia)",
+      de: "2-Spur Rechte/Linke Hand (Synthesia)",
+      es: "2 pistas mano der./izq. (Synthesia)",
+      ja: "右手・左手 2トラック分離 (Synthesia)",
+      ko: "오른손·왼손 2트랙 분리 (Synthesia)",
+      pt: "2 faixas mão dir./esq. (Synthesia)",
+      ru: "2 дорожки правая/левая рука (Synthesia)",
+      it: "2 tracce mano destra/sinistra (Synthesia)",
+      id: "2 track tangan kanan/kiri (Synthesia)",
+      vi: "2 track tách tay phải/trái (Synthesia)",
+      th: "แยก 2 แทร็กมือขวา/ซ้าย (Synthesia)",
+      tr: "Sağ/sol el 2 kanallı ayrım (Synthesia)",
+    },
+  },
+  {
     href: "/wav-to-midi",
     label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", "zh-TW": "WAV 轉 MIDI", fr: "WAV en MIDI", de: "WAV zu MIDI", es: "WAV a MIDI", ja: "WAV→MIDI", ko: "WAV→MIDI", pt: "WAV para MIDI", ru: "WAV в MIDI", it: "WAV in MIDI", id: "WAV ke MIDI", vi: "WAV sang MIDI", th: "WAV→MIDI", tr: "WAV→MIDI" },
     desc: {

@@ -376,3 +376,45 @@ export async function createSamplePianoResult(): Promise<ConversionResult> {
     fileName: "sample-piano-arpeggio.mid",
   };
 }
+
+/**
+ * Builds a Synthesia-ready 2-track SMF Type 1 MIDI file:
+ * - Track 1 (Channel 0): Right Hand (notes >= splitMidi, within 88-key A0-C8 range)
+ * - Track 2 (Channel 1): Left Hand  (notes <  splitMidi, within 88-key A0-C8 range)
+ */
+export async function buildDualHandMidiBytes(
+  notes: DetectedNote[],
+  splitMidi = 60,
+  bpm = 120
+): Promise<Uint8Array> {
+  const { Midi } = await import("@tonejs/midi");
+  const midi = new Midi();
+  midi.header.setTempo(Math.max(40, Math.min(240, Math.round(bpm || 120))));
+
+  const rightTrack = midi.addTrack();
+  rightTrack.name = "Piano Right Hand";
+  rightTrack.channel = 0;
+  rightTrack.instrument.number = 0;
+
+  const leftTrack = midi.addTrack();
+  leftTrack.name = "Piano Left Hand";
+  leftTrack.channel = 1;
+  leftTrack.instrument.number = 0;
+
+  for (const n of notes) {
+    if (n.midi < 21 || n.midi > 108) continue;
+    const payload = {
+      midi: n.midi,
+      time: Math.max(0, n.time),
+      duration: Math.max(0.05, n.duration),
+      velocity: Math.max(0.15, Math.min(1, n.velocity)),
+    };
+    if (n.midi >= splitMidi) {
+      rightTrack.addNote(payload);
+    } else {
+      leftTrack.addNote(payload);
+    }
+  }
+
+  return midi.toArray();
+}
