@@ -22,7 +22,7 @@ interface NavTool {
 const DIRECT_NAV_TOOLS: NavTool[] = [
   {
     href: "/",
-    label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", fr: "MP3 en MIDI", de: "MP3 zu MIDI", es: "MP3 a MIDI", ja: "MP3→MIDI", ko: "MP3→MIDI", pt: "MP3 para MIDI" },
+    label: { en: "MP3 to MIDI", zh: "MP3 转 MIDI", fr: "MP3 en MIDI", de: "MP3 zu MIDI", es: "MP3 a MIDI", ja: "MP3→MIDI", ko: "MP3→MIDI", pt: "MP3 para MIDI", ru: "MP3 в MIDI" },
     desc: {
       en: "Convert MP3 to .mid locally",
       zh: "浏览器本地 MP3 转 .mid",
@@ -32,11 +32,12 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
       ja: "MP3 をローカルで .mid に変換",
       ko: "MP3를 브라우저에서 로컬로 .mid 변환",
       pt: "Converter MP3 em .mid localmente",
+      ru: "Конвертация MP3 в .mid локально",
     },
   },
   {
     href: "/midi-to-mp3",
-    label: { en: "MIDI to MP3", zh: "MIDI 转 MP3", fr: "MIDI en MP3", de: "MIDI zu MP3", es: "MIDI a MP3", ja: "MIDI→MP3", ko: "MIDI→MP3", pt: "MIDI para MP3" },
+    label: { en: "MIDI to MP3", zh: "MIDI 转 MP3", fr: "MIDI en MP3", de: "MIDI zu MP3", es: "MIDI a MP3", ja: "MIDI→MP3", ko: "MIDI→MP3", pt: "MIDI para MP3", ru: "MIDI в MP3" },
     desc: {
       en: "Synthesize .mid to MP3/WAV",
       zh: "本地合成 MP3 与无损 WAV",
@@ -46,11 +47,12 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
       ja: ".mid を MP3・無劣化 WAV に変換",
       ko: ".mid를 MP3 및 무손실 WAV로 합성",
       pt: "Sintetizar .mid em MP3 e WAV",
+      ru: "Синтез .mid в MP3 и WAV без потерь",
     },
   },
   {
     href: "/midi-to-sheet-music",
-    label: { en: "Sheet Music", zh: "五线谱", fr: "Partitions", de: "Noten", es: "Partituras", ja: "楽譜変換", ko: "악보 변환", pt: "Partituras" },
+    label: { en: "Sheet Music", zh: "五线谱", fr: "Partitions", de: "Noten", es: "Partituras", ja: "楽譜変換", ko: "악보 변환", pt: "Partituras", ru: "Ноты" },
     desc: {
       en: "Grand staff & MusicXML",
       zh: "大谱表预览、打印与 MusicXML",
@@ -60,11 +62,12 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
       ja: "大譜表表示・PDF 印刷・MusicXML",
       ko: "대보표 미리보기, PDF 인쇄 및 MusicXML",
       pt: "Partitura piano, PDF e MusicXML",
+      ru: "Живые ноты, PDF, SVG и MusicXML",
     },
   },
   {
     href: "/bpm-finder",
-    label: { en: "BPM Finder", zh: "BPM 测速", fr: "BPM", de: "BPM", es: "BPM", ja: "BPM測定", ko: "BPM 측정", pt: "BPM" },
+    label: { en: "BPM Finder", zh: "BPM 测速", fr: "BPM", de: "BPM", es: "BPM", ja: "BPM測定", ko: "BPM 측정", pt: "BPM", ru: "BPM" },
     desc: {
       en: "Estimate song tempo",
       zh: "本地测算歌曲速度与节拍",
@@ -74,11 +77,12 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
       ja: "テンポ測定＆メトロノーム確認",
       ko: "곡 템포(BPM) 측정 및 메트로놈 확인",
       pt: "Medir andamento e metrônomo",
+      ru: "Темп песни, метроном и Tap Tempo",
     },
   },
   {
     href: "/chord-detector",
-    label: { en: "Chord Detector", zh: "和弦检测", fr: "Accords", de: "Akkorde", es: "Acordes", ja: "コード検出", ko: "코드 찾기", pt: "Acordes" },
+    label: { en: "Chord Detector", zh: "和弦检测", fr: "Accords", de: "Akkorde", es: "Acordes", ja: "コード検出", ko: "코드 찾기", pt: "Acordes", ru: "Аккорды" },
     desc: {
       en: "Detect chord timeline",
       zh: "实时扒和弦、钢琴键位与导出",
@@ -88,6 +92,7 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
       ja: "コード解析・鍵盤図・.mid 出力",
       ko: "실시간 코드 분석, 피아노 건반 및 .mid 내보내기",
       pt: "Cifras ao vivo, piano e .mid",
+      ru: "Аккорды онлайн, пианино и .mid",
     },
   },
 ];
@@ -95,7 +100,7 @@ const DIRECT_NAV_TOOLS: NavTool[] = [
 const MORE_TOOLS: NavTool[] = [
   {
     href: "/wav-to-midi",
-    label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", fr: "WAV en MIDI", de: "WAV zu MIDI", es: "WAV a MIDI", ja: "WAV→MIDI", ko: "WAV→MIDI", pt: "WAV para MIDI" },
+    label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", fr: "WAV en MIDI", de: "WAV zu MIDI", es: "WAV a MIDI", ja: "WAV→MIDI", ko: "WAV→MIDI", pt: "WAV para MIDI", ru: "WAV в MIDI" },
     desc: {
       en: "Uncompressed WAV to .mid",
       zh: "无损 WAV 录音转 MIDI 音符",
@@ -105,11 +110,12 @@ const MORE_TOOLS: NavTool[] = [
       ja: "非圧縮 WAV をローカルで .mid 化",
       ko: "무손실 WAV 녹음을 로컬에서 .mid로 변환",
       pt: "WAV sem perda para .mid",
+      ru: "Несжатый WAV в .mid локально",
     },
   },
   {
     href: "/audio-to-midi",
-    label: { en: "Audio to MIDI", zh: "音频转 MIDI", fr: "Audio en MIDI", de: "Audio zu MIDI", es: "Audio a MIDI", ja: "音声→MIDI", ko: "오디오→MIDI", pt: "Áudio para MIDI" },
+    label: { en: "Audio to MIDI", zh: "音频转 MIDI", fr: "Audio en MIDI", de: "Audio zu MIDI", es: "Audio a MIDI", ja: "音声→MIDI", ko: "오디오→MIDI", pt: "Áudio para MIDI", ru: "Аудио в MIDI" },
     desc: {
       en: "Transcribe supported audio",
       zh: "支持多种音频格式本地转码",
@@ -119,11 +125,12 @@ const MORE_TOOLS: NavTool[] = [
       ja: "MP3・WAV・M4A・FLAC を MIDI 変換",
       ko: "MP3, WAV, M4A, FLAC을 MIDI로 채보",
       pt: "Transcrever MP3, WAV, M4A e FLAC",
+      ru: "MP3, WAV, M4A, FLAC и микрофон",
     },
   },
   {
     href: "/key-finder",
-    label: { en: "Key Finder", zh: "调性检测", fr: "Tonalité", de: "Tonart-Finder", es: "Tonalidad", ja: "キー判定", ko: "키 찾기", pt: "Tom Musical" },
+    label: { en: "Key Finder", zh: "调性检测", fr: "Tonalité", de: "Tonart-Finder", es: "Tonalidad", ja: "キー判定", ko: "키 찾기", pt: "Tom Musical", ru: "Тональность" },
     desc: {
       en: "Musical key, scale & Camelot",
       zh: "检测大小调、音阶与 Camelot 码",
@@ -133,11 +140,12 @@ const MORE_TOOLS: NavTool[] = [
       ja: "調・スケール・Camelot コード解析",
       ko: "조성, 음계 및 Camelot 코드 분석",
       pt: "Tonalidade, escala e Camelot",
+      ru: "Тональность, гамма и Camelot",
     },
   },
   {
     href: "/midi-player",
-    label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI", de: "MIDI Player", es: "Reproductor MIDI", ja: "MIDI 再生", ko: "MIDI 플레이어", pt: "Player MIDI" },
+    label: { en: "Online MIDI Player", zh: "在线 MIDI 播放器", fr: "Lecteur MIDI", de: "MIDI Player", es: "Reproductor MIDI", ja: "MIDI 再生", ko: "MIDI 플레이어", pt: "Player MIDI", ru: "MIDI-плеер" },
     desc: {
       en: "Play .mid + Piano Roll",
       zh: "在线试听 .mid 与钢琴卷帘预览",
@@ -147,11 +155,12 @@ const MORE_TOOLS: NavTool[] = [
       ja: ".mid 即再生＆ピアノロール表示",
       ko: ".mid 즉시 재생 및 피아노 롤 미리보기",
       pt: "Ouvir .mid e ver Piano Roll",
+      ru: "Слушать .mid и смотреть Piano Roll",
     },
   },
   {
     href: "/mp3-tag-editor",
-    label: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器", fr: "Tags MP3", de: "MP3 Tag Editor", es: "Etiquetas MP3", ja: "MP3 タグ編集", ko: "MP3 태그 편집", pt: "Tags MP3" },
+    label: { en: "MP3 Tag Editor", zh: "MP3 标签编辑器", fr: "Tags MP3", de: "MP3 Tag Editor", es: "Etiquetas MP3", ja: "MP3 タグ編集", ko: "MP3 태그 편집", pt: "Tags MP3", ru: "Теги MP3" },
     desc: {
       en: "Edit ID3v2 tags & cover art",
       zh: "无损修改歌名、歌手与专辑封面",
@@ -161,6 +170,7 @@ const MORE_TOOLS: NavTool[] = [
       ja: "曲名・ジャケットを無劣化編集",
       ko: "ID3v2 태그 및 앨범 커버 무손실 편집",
       pt: "Editar tags ID3v2 e capa",
+      ru: "Теги ID3v2 и обложка без потерь",
     },
   },
 ];

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-export const LOCALES = ["en", "zh", "fr", "de", "es", "ja", "ko", "pt"] as const;
-export const NON_DEFAULT_LOCALES = ["zh", "fr", "de", "es", "ja", "ko", "pt"] as const;
+export const LOCALES = ["en", "zh", "fr", "de", "es", "ja", "ko", "pt", "ru"] as const;
+export const NON_DEFAULT_LOCALES = ["zh", "fr", "de", "es", "ja", "ko", "pt", "ru"] as const;
 
 export type Locale = (typeof LOCALES)[number];
 export type NonDefaultLocale = (typeof NON_DEFAULT_LOCALES)[number];
@@ -60,6 +60,12 @@ export const LOCALE_META: Record<
     shortLabel: "PT",
     htmlLang: "pt",
     hreflang: "pt",
+  },
+  ru: {
+    label: "Русский",
+    shortLabel: "RU",
+    htmlLang: "ru",
+    hreflang: "ru",
   },
 };
 
