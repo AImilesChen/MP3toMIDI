@@ -600,6 +600,59 @@ export const FR_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "vocal-to-midi": {
+      metaTitle: "Convertisseur Voix / Fredonnement en MIDI gratuit — Monophonique",
+      metaDescription:
+        "Transformez chant, fredonnement, acapella ou mémo vocal M4A en MIDI monophonique propre dans votre navigateur. Filtre de souffle, tessiture et transposition ±12.",
+      h1: "Convertisseur Voix et Fredonnement en MIDI gratuit",
+      subtitle:
+        "Chantez ou fredonnez au micro — ou importez un mémo vocal M4A — pour extraire une mélodie .mid monophonique propre avec filtre de souffle, choix de tessiture et transposition.",
+      stepsKicker: "01 / Voix vers MIDI",
+      stepsHeading: "Transformer une voix ou un fredonnement en MIDI en 3 étapes",
+      steps: [
+        {
+          title: "Enregistrez votre voix ou importez un mémo vocal",
+          desc: "Fredonnez au micro ou déposez un MP3, WAV ou M4A et découpez la phrase souhaitée.",
+        },
+        {
+          title: "Nettoyez les souffles et verrouillez en monophonique",
+          desc: "Gardez le mode monophonique actif, réglez le filtre 80ms/140ms et transposez ±12 demi-tons en direct.",
+        },
+        {
+          title: "Écoutez et téléchargez un .mid prêt pour votre DAW",
+          desc: "Glissez le fichier .mid dans FL Studio, Ableton Live, Logic Pro ou GarageBand sur n'importe quel synthé.",
+        },
+      ],
+      table: {
+        kicker: "02 / MIDI vocal monophonique vs générique",
+        heading: "Pourquoi un mode vocal monophonique donne des mélodies plus propres ?",
+        columns: ["Fonction", "Voix en MIDI (ici)", "Convertisseur polyphonique générique"],
+        rows: [
+          ["Verrouillage monophonique", "Supprime les harmoniques parasites pour garder une seule ligne mélodique", "Crée souvent des accords involontaires"],
+          ["Filtre de souffle (80/140ms)", "Retire les micro-notes dues aux respirations et consonnes", "Laisse des points parasites"],
+          ["Tessiture Homme / Femme", "Filtre sur E2–G4, F3–C6 ou E2–C6", "Capte les bruits graves de la pièce"],
+          ["Transposition instantanée (±12)", "Décalez la hauteur avant d'exporter le .mid", "Oblige à transposer dans le DAW"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Puis-je simplement fredonner au micro sans savoir jouer d'instrument ?",
+          lead: "Oui — cliquez sur Démarrer l'enregistrement, fredonnez et obtenez un .mid en quelques secondes.",
+          body: "Idéal pour capturer une idée de mélodie et lui attribuer un piano ou un synthé dans votre DAW.",
+        },
+        {
+          question: "À quoi servent le verrouillage monophonique et le filtre de souffle ?",
+          lead: "Ils éliminent instantanément les notes parasites créées par les respirations et harmoniques vocales.",
+          body: "Tout se met à jour en direct sur le Piano Roll sans relancer la transcription.",
+        },
+        {
+          question: "Les mémos vocaux iPhone (.m4a) sont-ils compatibles ?",
+          lead: "Oui, déposez directement vos fichiers .m4a, .mp3 ou .wav — 100 % en local dans le navigateur.",
+          body: "Aucun fichier n'est envoyé sur nos serveurs.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Éditeur de tags MP3 gratuit — Illimité, sans perte et sans inscription",
       metaDescription:

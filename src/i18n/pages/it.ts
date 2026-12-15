@@ -600,6 +600,59 @@ export const IT_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "vocal-to-midi": {
+      metaTitle: "Convertitore gratuito Voce e Canticchio in MIDI — Monofonico",
+      metaDescription:
+        "Trasforma canto, melodie canticchiate, acapella o memo vocali M4A in MIDI monofonico pulito nel browser. Filtro respiri, estensione vocale e trasposizione ±12.",
+      h1: "Convertitore gratuito Voce e Canticchio in MIDI",
+      subtitle:
+        "Canta o canticchia al microfono — oppure carica un memo vocale M4A — per ottenere una melodia .mid monofonica pulita con filtro respiri, estensione vocale e trasposizione ±12.",
+      stepsKicker: "01 / Da voce a MIDI",
+      stepsHeading: "Trasforma voce o canticchio in MIDI pulito in 3 passaggi",
+      steps: [
+        {
+          title: "Registra la voce o carica un memo vocale M4A",
+          desc: "Canticchia nel microfono o apri un MP3, WAV o M4A e ritaglia la frase desiderata.",
+        },
+        {
+          title: "Attiva blocco monofonico, filtro respiri e trasposizione",
+          desc: "Rimuovi note spurie di respiro (80/140ms) e trasponi ±12 semitoni in tempo reale.",
+        },
+        {
+          title: "Ascolta e scarica .mid pronto per la tua DAW",
+          desc: "Trascina il file .mid in FL Studio, Ableton Live, Logic Pro o GarageBand con qualsiasi synth.",
+        },
+      ],
+      table: {
+        kicker: "02 / MIDI vocale monofonico vs generico",
+        heading: "Perché la modalità vocale monofonica produce melodie più pulite",
+        columns: ["Funzione", "Voce in MIDI (qui)", "Convertitore polifonico generico"],
+        rows: [
+          ["Blocco monofonico", "Mantiene solo la nota melodica principale in ogni istante", "Spesso crea accordi accidentali dagli armonici"],
+          ["Filtro respiri (80/140ms)", "Elimina micro-note dovute a respiri e consonanti", "Lascia punti spuri"],
+          ["Estensione Uomo / Donna", "Filtra su E2–G4, F3–C6 o E2–C6", "Cattura ronzii ambientali bassi"],
+          ["Trasposizione live (±12)", "Sposta semitoni o ottave prima di scaricare il .mid", "Richiede trasposizione manuale nella DAW"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Posso semplicemente canticchiare al microfono per creare una melodia MIDI?",
+          lead: "Sì — avvia la registrazione, canticchia l'idea e ottieni un file .mid standard in pochi secondi.",
+          body: "Perfetto per fissare melodie senza tastiera MIDI.",
+        },
+        {
+          question: "A cosa servono il blocco monofonico e il filtro respiri?",
+          lead: "Ripuliscono in tempo reale le note fantasma causate da respiri e armonici vocali.",
+          body: "Tutto si aggiorna subito sul Piano Roll senza ripetere l'analisi.",
+        },
+        {
+          question: "Funziona con i memo vocali di iPhone (.m4a)?",
+          lead: "Sì, .m4a, .mp3 e .wav sono elaborati al 100% localmente nel browser.",
+          body: "Le tue demo vocali non vengono mai caricate su server.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Editor di tag MP3 gratis online — modifica metadati ID3v2 e copertina senza perdita",
       metaDescription:

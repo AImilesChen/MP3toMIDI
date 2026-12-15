@@ -600,6 +600,59 @@ export const VI_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "vocal-to-midi": {
+      metaTitle: "Chuyển giọng hát & ngân nga sang MIDI miễn phí — Khóa đơn âm",
+      metaDescription:
+        "Chuyển giọng hát, ngân nga, acapella hoặc ghi âm M4A thành giai điệu MIDI đơn âm sạch trên trình duyệt. Khóa đơn âm, lọc hơi thở, quãng giọng & dịch tông ±12.",
+      h1: "Công cụ chuyển giọng hát & ngân nga sang MIDI miễn phí",
+      subtitle:
+        "Hát hoặc ngân nga qua micro — hay thả ghi âm M4A — để trích xuất giai điệu .mid đơn âm sạch với khóa đơn âm, lọc hơi thở và dịch tông ±12 nửa cung.",
+      stepsKicker: "01 / Giọng hát sang MIDI",
+      stepsHeading: "Chuyển giọng hát hoặc ngân nga thành MIDI sạch trong 3 bước",
+      steps: [
+        {
+          title: "Thu âm giọng hát hoặc mở tệp ghi âm M4A",
+          desc: "Ngân nga trực tiếp qua micro hoặc tải MP3, WAV, M4A rồi cắt đúng câu hát cần chuyển.",
+        },
+        {
+          title: "Bật khóa đơn âm, lọc hơi thở và dịch tông tức thì",
+          desc: "Loại bỏ nốt nhiễu hơi thở (80/140ms) và dịch tông ±12 nửa cung ngay lập tức không cần chạy lại.",
+        },
+        {
+          title: "Nghe thử và tải .mid đưa vào DAW",
+          desc: "Kéo tệp .mid vào FL Studio, Ableton Live, Logic Pro hoặc GarageBand để gán bất kỳ tiếng đàn nào.",
+        },
+      ],
+      table: {
+        kicker: "02 / MIDI đơn âm giọng hát vs chuyển đổi thường",
+        heading: "Vì sao chế độ đơn âm cho giai điệu giọng hát sạch hơn nhiều?",
+        columns: ["Tính năng", "Giọng hát sang MIDI (trang này)", "Bộ chuyển đa âm thông thường"],
+        rows: [
+          ["Khóa đơn âm (Monophonic)", "Chỉ giữ nốt giai điệu chính mạnh nhất tại mỗi thời điểm", "Dễ tạo hợp âm nhiễu do họa âm giọng"],
+          ["Lọc hơi thở (80/140ms)", "Xóa các chấm nốt cực ngắn từ tiếng thở và phụ âm", "Để lại nhiều nốt rác vụn"],
+          ["Quãng giọng Nam / Nữ", "Lọc theo E2–G4, F3–C6 hoặc E2–C6", "Bắt cả tiếng ù trầm của phòng"],
+          ["Dịch tông tức thì (±12)", "Nâng/hạ nửa cung hoặc quãng tám trước khi tải .mid", "Phải chỉnh tay trong DAW"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Không biết chơi đàn, chỉ ngân nga vào micro có tạo được MIDI không?",
+          lead: "Có — nhấn Bắt đầu thu, ngân nga giai điệu và nhận tệp .mid chuẩn chỉ sau vài giây.",
+          body: "Rất tiện cho người viết nhạc không có đàn MIDI.",
+        },
+        {
+          question: "Khóa đơn âm và lọc hơi thở có tác dụng gì?",
+          lead: "Giúp loại bỏ tức thì nốt nhiễu do tiếng thở và họa âm giọng mà không cần phân tích lại.",
+          body: "Kết quả cập nhật ngay trên Piano Roll.",
+        },
+        {
+          question: "Có dùng được tệp ghi âm giọng nói trên iPhone (.m4a) không?",
+          lead: "Có — .m4a, .mp3 và .wav đều xử lý 100% cục bộ ngay trên trình duyệt.",
+          body: "Bản demo giọng hát của bạn không bao giờ bị tải lên máy chủ.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Chỉnh sửa thẻ MP3 miễn phí trực tuyến — sửa ID3v2 & ảnh bìa không giảm chất lượng",
       metaDescription:

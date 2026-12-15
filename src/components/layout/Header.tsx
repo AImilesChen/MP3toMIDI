@@ -171,6 +171,27 @@ const MORE_TOOLS: NavTool[] = [
     },
   },
   {
+    href: "/vocal-to-midi",
+    label: { en: "Vocal to MIDI", zh: "人声/哼唱转 MIDI", "zh-TW": "人聲/哼唱轉 MIDI", fr: "Voix en MIDI", de: "Gesang zu MIDI", es: "Voz a MIDI", ja: "ボーカル→MIDI", ko: "보컬→MIDI", pt: "Voz para MIDI", ru: "Вокал в MIDI", it: "Voce in MIDI", id: "Vokal ke MIDI", vi: "Giọng hát sang MIDI", th: "เสียงร้องเป็น MIDI", tr: "Vokal→MIDI" },
+    desc: {
+      en: "Sing or hum to clean monophonic .mid",
+      zh: "哼唱/清唱单音净化，过滤气息杂音",
+      "zh-TW": "哼唱/清唱單音淨化，過濾氣息雜音",
+      fr: "Chanter ou fredonner en .mid monophonique",
+      de: "Singen/Summen in sauberes Monophon-.mid",
+      es: "Canta o tararea a .mid monofónico limpio",
+      ja: "鼻歌・歌声を単音 .mid にノイズ除去変換",
+      ko: "노래·흥얼거림 단음 .mid 변환 및 잡음 제거",
+      pt: "Cante ou cantarole para .mid monofônico",
+      ru: "Вокал и напев в чистый монофонический .mid",
+      it: "Canta o canticchia in .mid monofonico pulito",
+      id: "Nyanyi atau senandung jadi .mid monofonik",
+      vi: "Hát hoặc ngân nga sang .mid đơn âm sạch",
+      th: "ฮัมหรือร้องเพลงเป็น .mid โน้ตเดี่ยวสะอาด",
+      tr: "Şarkı veya mırıldanmayı monofonik .mid'e çevir",
+    },
+  },
+  {
     href: "/wav-to-midi",
     label: { en: "WAV to MIDI", zh: "WAV 转 MIDI", "zh-TW": "WAV 轉 MIDI", fr: "WAV en MIDI", de: "WAV zu MIDI", es: "WAV a MIDI", ja: "WAV→MIDI", ko: "WAV→MIDI", pt: "WAV para MIDI", ru: "WAV в MIDI", it: "WAV in MIDI", id: "WAV ke MIDI", vi: "WAV sang MIDI", th: "WAV→MIDI", tr: "WAV→MIDI" },
     desc: {

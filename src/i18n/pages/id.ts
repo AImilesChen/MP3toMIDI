@@ -600,6 +600,59 @@ export const ID_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "vocal-to-midi": {
+      metaTitle: "Konverter Vokal & Senandung ke MIDI Gratis — Mode Monofonik",
+      metaDescription:
+        "Ubah nyanyian, senandung, acapella, atau memo suara M4A menjadi MIDI monofonik bersih di browser. Kunci monofonik, filter napas, rentang vokal & transpos ±12.",
+      h1: "Konverter Vokal & Senandung ke MIDI Gratis",
+      subtitle:
+        "Nyanyikan atau senandungkan melodi ke mikrofon — atau masukkan memo suara M4A — untuk membuat melodi .mid monofonik bersih dengan filter napas dan transpos ±12.",
+      stepsKicker: "01 / Vokal ke MIDI",
+      stepsHeading: "Ubah suara atau senandung jadi MIDI bersih dalam 3 langkah",
+      steps: [
+        {
+          title: "Rekam suara atau pilih memo suara M4A",
+          desc: "Senandungkan melodi di mikrofon atau buka MP3, WAV, atau M4A lalu potong frasa vokal yang diinginkan.",
+        },
+        {
+          title: "Aktifkan kunci monofonik, filter napas & transpos",
+          desc: "Bersihkan not napas pendek (80/140ms) dan geser nada ±12 semitone langsung tanpa ulang analisis.",
+        },
+        {
+          title: "Dengarkan & unduh .mid siap pakai di DAW",
+          desc: "Seret file .mid ke FL Studio, Ableton Live, Logic Pro, atau GarageBand dengan instrumen apa saja.",
+        },
+      ],
+      table: {
+        kicker: "02 / MIDI Vokal Monofonik vs Standar",
+        heading: "Mengapa mode vokal monofonik menghasilkan melodi jauh lebih rapi?",
+        columns: ["Fitur", "Vokal ke MIDI (di sini)", "Konverter polifonik biasa"],
+        rows: [
+          ["Kunci monofonik", "Hanya mempertahankan satu not melodi terkuat di setiap saat", "Sering muncul akor liar dari harmonik vokal"],
+          ["Filter napas (80/140ms)", "Menghapus titik not singkat akibat napas dan konsonan", "Menyisakan titik not acak"],
+          ["Rentang Pria / Wanita", "Menyaring ke E2–G4, F3–C6, atau E2–C6", "Menangkap dengung ruangan rendah"],
+          ["Transpos langsung (±12)", "Geser nada atau oktaf sebelum mengunduh .mid", "Harus diubah manual di DAW"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Bisakah saya cukup bersenandung ke mikrofon untuk membuat melodi MIDI?",
+          lead: "Bisa — klik Mulai Rekam, senandungkan ide Anda, dan dapatkan file .mid standar dalam hitungan detik.",
+          body: "Cocok bagi pencipta lagu yang tidak memiliki keyboard MIDI.",
+        },
+        {
+          question: "Apa fungsi kunci monofonik dan filter napas?",
+          lead: "Keduanya membersihkan not liar dari napas dan harmonik suara secara instan tanpa analisis ulang.",
+          body: "Hasil pembersihan langsung terlihat di Piano Roll.",
+        },
+        {
+          question: "Apakah memo suara iPhone (.m4a) didukung?",
+          lead: "Ya — file .m4a, .mp3, dan .wav diproses 100% lokal di browser Anda.",
+          body: "Demo vokal Anda tidak pernah diunggah ke server mana pun.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Editor Tag MP3 Gratis Online — Ubah Metadata ID3v2 & Sampul Tanpa Kompresi",
       metaDescription:

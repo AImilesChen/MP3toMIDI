@@ -593,6 +593,59 @@ export const TR_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "vocal-to-midi": {
+      metaTitle: "Ücretsiz Online Vokal ve Mırıldanmadan MIDI'ye — Monofonik Temizleme",
+      metaDescription:
+        "Şarkı söyleme, mırıldanma, akapella veya M4A sesli notlarını tarayıcıda temiz monofonik MIDI'ye (.mid) çevirin. Nefes filtresi, vokal aralığı ve ±12 transpoze.",
+      h1: "Ücretsiz Online Vokal ve Mırıldanmadan MIDI'ye Dönüştürücü",
+      subtitle:
+        "Mikrofona mırıldanın veya M4A sesli not bırakın — monofonik kilitleme, nefes filtresi, vokal aralığı ve ±12 transpoze ile temiz .mid melodisi çıkarın.",
+      stepsKicker: "01 / Vokalden MIDI'ye",
+      stepsHeading: "Vokal veya mırıldanmayı 3 adımda temiz MIDI'ye çevirin",
+      steps: [
+        {
+          title: "Sesinizi kaydedin veya M4A sesli not seçin",
+          desc: "Tarayıcı mikrofonuna mırıldanın ya da MP3, WAV, M4A vokal dosyasını bırakıp istediğiniz bölümü kırpın.",
+        },
+        {
+          title: "Monofonik kilidi, nefes filtresini ve transpozeyi ayarlayın",
+          desc: "80/140ms nefes parazitlerini ve armonik hayalet notaları anında temizleyin, ±12 yarım ton transpoze edin.",
+        },
+        {
+          title: "Dinleyin ve DAW için .mid indirin",
+          desc: "Temiz melodi .mid dosyasını FL Studio, Ableton Live, Logic Pro veya GarageBand içine sürükleyin.",
+        },
+      ],
+      table: {
+        kicker: "02 / Monofonik Vokal MIDI vs Standart Dönüştürme",
+        heading: "Vokal ve mırıldanmada monofonik temizleme neden daha iyi sonuç verir?",
+        columns: ["Özellik", "Vokalden MIDI'ye (burada)", "Standart polifonik dönüştürücü"],
+        rows: [
+          ["Monofonik kilit", "Her anda yalnızca en güçlü ana melodi notasını tutar", "Vokal armoniklerinden yanlış akorlar üretebilir"],
+          ["Nefes filtresi (80/140ms)", "Nefes ve ünsüzlerden kaynaklı kısa parazitleri siler", "Cümle başlarında gereksiz noktalar bırakır"],
+          ["Erkek / Kadın aralığı", "E2–G4, F3–C6 veya E2–C6 aralığına filtreler", "Oda uğultusunu da nota sanabilir"],
+          ["Anlık transpoze (±12)", "İndirmeden önce tonu veya oktavı kaydırın", "DAW içinde elle düzeltme gerekir"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Enstrüman çalmadan sadece mikrofona mırıldanarak MIDI üretebilir miyim?",
+          lead: "Evet — Kaydı Başlat'a tıklayıp melodinizi mırıldanmanız saniyeler içinde standart .mid üretir.",
+          body: "MIDI klavyesi olmayan besteciler ve prodüktörler için idealdir.",
+        },
+        {
+          question: "Monofonik kilit ve nefes filtresi ne işe yarar?",
+          lead: "Nefes seslerinden ve vokal armoniklerinden doğan hayalet notaları yeniden analiz etmeden anında temizler.",
+          body: "Piano Roll üzerinde temizliği canlı görüp hemen indirebilirsiniz.",
+        },
+        {
+          question: "iPhone Sesli Notlar (.m4a) dosyaları destekleniyor mu?",
+          lead: "Evet — .m4a, .mp3 ve .wav dosyaları %100 tarayıcınızda yerel olarak işlenir.",
+          body: "Yayınlanmamış vokal demolarınız asla sunucuya yüklenmez.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Ücretsiz Online MP3 Etiket Düzenleyici — Kayıpsız ID3v2 ve Albüm Kapağı",
       metaDescription:

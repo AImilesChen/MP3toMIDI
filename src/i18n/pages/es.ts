@@ -600,6 +600,59 @@ export const ES_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "vocal-to-midi": {
+      metaTitle: "Convertidor gratis de Voz / Tarareo a MIDI online — Monofónico",
+      metaDescription:
+        "Convierte canto, tarareo, acapella o notas de voz M4A en MIDI monofónico limpio en tu navegador. Incluye bloqueo monofónico, filtro de aire, rango vocal y transposición.",
+      h1: "Convertidor gratis de Voz y Tarareo a MIDI online",
+      subtitle:
+        "Canta o tararea al micrófono — o sube una nota de voz M4A — para extraer melodías .mid monofónicas limpias en local con filtro de respiración, rango vocal y transposición ±12.",
+      stepsKicker: "01 / Voz a MIDI",
+      stepsHeading: "Convierte tu voz o tarareo en MIDI limpio en 3 pasos",
+      steps: [
+        {
+          title: "Graba tu voz o sube una nota de voz M4A",
+          desc: "Tararea al micrófono o abre un MP3, WAV o M4A y recorta exactamente la frase vocal.",
+        },
+        {
+          title: "Activa bloqueo monofónico, filtro de aire y transposición",
+          desc: "Elimina notas parásitas de respiración (80/140ms) y transpone ±12 semitonos al instante sin repetir la IA.",
+        },
+        {
+          title: "Escucha y descarga .mid listo para tu DAW",
+          desc: "Arrastra la melodía a FL Studio, Ableton Live, Logic Pro o GarageBand y asígnale cualquier instrumento.",
+        },
+      ],
+      table: {
+        kicker: "02 / MIDI vocal monofónico vs genérico",
+        heading: "Por qué el modo vocal monofónico genera melodías mucho más limpias",
+        columns: ["Función", "Voz a MIDI (aquí)", "Convertidor polifónico genérico"],
+        rows: [
+          ["Bloqueo monofónico", "Deja solo la nota principal más fuerte en cada instante", "Suele generar acordes accidentales por armónicos"],
+          ["Filtro de respiración (80/140ms)", "Borra micro-notas de aire y consonantes al instante", "Deja puntos sueltos"],
+          ["Rango Hombre / Mujer", "Filtra en E2–G4, F3–C6 o E2–C6", "Capta ruido grave de ambiente"],
+          ["Transposición en vivo (±12)", "Sube o baja semitonos u octavas antes de exportar", "Requiere ajustar manualmente en DAW"],
+        ],
+      },
+      faqs: [
+        {
+          question: "¿Puedo tararear o silbar al micrófono para crear una melodía MIDI?",
+          lead: "Sí — pulsa Iniciar grabación, tararea tu idea y obtén un .mid estándar en segundos.",
+          body: "No necesitas tocar piano ni teclado MIDI para llevar tu melodía al DAW.",
+        },
+        {
+          question: "¿Para qué sirven el bloqueo monofónico y el filtro de aire?",
+          lead: "Limpian notas fantasma provocadas por respiraciones y armónicos vocales en tiempo real.",
+          body: "Se actualizan al instante en el Piano Roll sin repetir el análisis.",
+        },
+        {
+          question: "¿Puedo subir notas de voz del iPhone (.m4a)?",
+          lead: "Sí, acepta .m4a, .mp3 y .wav 100 % localmente en tu navegador.",
+          body: "Tus ideas vocales nunca se suben a ningún servidor.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Editor de etiquetas MP3 gratis online — Sin límites, sin pérdida y sin registro",
       metaDescription:

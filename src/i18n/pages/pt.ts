@@ -600,6 +600,59 @@ export const PT_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "vocal-to-midi": {
+      metaTitle: "Conversor Grátis de Voz e Cantarolar para MIDI — Monofônico",
+      metaDescription:
+        "Transforme canto, cantarolar, acapella ou áudios M4A do celular em MIDI monofônico limpo no navegador. Trava monofônica, filtro de respiração e transposição ±12.",
+      h1: "Conversor Grátis de Voz e Cantarolar para MIDI",
+      subtitle:
+        "Cante ou cantarole no microfone — ou carregue um áudio M4A do celular — para extrair melodias .mid monofônicas limpas com filtro de respiração, alcance vocal e transposição.",
+      stepsKicker: "01 / Voz para MIDI",
+      stepsHeading: "Transforme voz ou cantarolar em MIDI limpo em 3 passos",
+      steps: [
+        {
+          title: "Grave sua voz ou carregue um áudio M4A",
+          desc: "Cantarole no microfone ou abra MP3, WAV ou M4A e recorte exatamente a frase vocal.",
+        },
+        {
+          title: "Ative trava monofônica, filtro de respiração e transposição",
+          desc: "Remova notas fantasmas (80/140ms) e transponha ±12 semitons ao vivo sem repetir a análise.",
+        },
+        {
+          title: "Ouça e baixe .mid pronto para sua DAW",
+          desc: "Arraste a melodia para o FL Studio, Ableton Live, Logic Pro ou GarageBand com qualquer timbre.",
+        },
+      ],
+      table: {
+        kicker: "02 / MIDI Vocal Monofônico vs Genérico",
+        heading: "Por que o modo vocal monofônico gera melodias muito mais limpas?",
+        columns: ["Recurso", "Voz para MIDI (aqui)", "Conversor polifônico genérico"],
+        rows: [
+          ["Trava monofônica", "Mantém apenas a nota principal mais forte a cada instante", "Cria acordes acidentais com harmônicos da voz"],
+          ["Filtro de respiração (80/140ms)", "Remove micro-notas de fôlego e consoantes ao vivo", "Deixa pontinhos soltos antes das frases"],
+          ["Alcance Masculino / Feminino", "Filtra em E2–G4, F3–C6 ou E2–C6", "Capta ruído grave do ambiente"],
+          ["Transposição instantânea (±12)", "Ajuste semitons ou oitavas antes de baixar o .mid", "Exige transpor manualmente na DAW"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Posso apenas cantarolar ou assobiar no microfone para gerar MIDI?",
+          lead: "Sim — clique em Iniciar gravação, cantarole sua ideia e obtenha um .mid padrão em segundos.",
+          body: "Ideal para compositores sem teclado MIDI.",
+        },
+        {
+          question: "Para que servem a trava monofônica e o filtro de respiração?",
+          lead: "Eles removem notas fantasmas de respiração e harmônicos vocais em tempo real.",
+          body: "Tudo atualiza na hora no Piano Roll sem refazer a transcrição.",
+        },
+        {
+          question: "Funciona com gravações de voz do iPhone (.m4a)?",
+          lead: "Sim, aceita .m4a, .mp3 e .wav 100% localmente no navegador.",
+          body: "Seus rascunhos vocais nunca são enviados para servidores.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "Editor de Tags MP3 Grátis Online — Alterar Metadados e Capa Sem Perda",
       metaDescription:

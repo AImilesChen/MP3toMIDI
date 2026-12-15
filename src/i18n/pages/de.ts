@@ -600,6 +600,59 @@ export const DE_PAGES: LocalePagesDictionary = {
       ],
     },
 
+    "vocal-to-midi": {
+      metaTitle: "Kostenloser Online Gesang & Summen zu MIDI Konverter — Monophon",
+      metaDescription:
+        "Wandeln Sie Gesang, Summen, Acapella oder M4A-Sprachmemos lokal im Browser in sauberes monophones MIDI (.mid) um. Mit Atemfilter, Stimmumfang & Transponieren.",
+      h1: "Kostenloser Online Gesang & Summen zu MIDI Konverter",
+      subtitle:
+        "Singen oder summen Sie ins Mikrofon — oder laden Sie eine M4A-Sprachmemo — für saubere monophone MIDI-Melodien (.mid) mit Atemfilter, Stimmumfang und ±12-Transposition.",
+      stepsKicker: "01 / Gesang zu MIDI",
+      stepsHeading: "Gesang oder Summen in 3 Schritten in sauberes MIDI wandeln",
+      steps: [
+        {
+          title: "Stimme aufnehmen oder Sprachmemo laden",
+          desc: "Summen Sie direkt ins Mikrofon oder öffnen Sie MP3, WAV oder M4A und schneiden Sie die Passage zu.",
+        },
+        {
+          title: "Monophon-Sperre, Atemfilter & Transponieren live nutzen",
+          desc: "Entfernen Sie Oberton- und Atem-Störnoten (80/140ms) und verschieben Sie die Tonhöhe bis ±12 Halbtöne.",
+        },
+        {
+          title: "Anhören und sauberes .mid für Ihre DAW laden",
+          desc: "Ziehen Sie die Melodie direkt in FL Studio, Ableton Live, Logic Pro oder GarageBand.",
+        },
+      ],
+      table: {
+        kicker: "02 / Monophones Gesangs-MIDI vs. Standard",
+        heading: "Warum ein spezieller Gesangs-Modus sauberere Melodien liefert",
+        columns: ["Funktion", "Gesang zu MIDI (hier)", "Allgemeiner Polyphon-Konverter"],
+        rows: [
+          ["Monophon-Sperre", "Behält pro Zeitpunkt nur den stärksten Melodieton", "Erzeugt oft versehentliche Akkord-Artefakte"],
+          ["Atemfilter (80/140ms)", "Entfernt ultrakurze Atem- und Konsonanten-Punkte", "Hinterlässt Störpunkte"],
+          ["Stimmumfang (Mann/Frau)", "Filtert auf E2–G4, F3–C6 oder E2–C6", "Nimmt tiefes Raumbrummen auf"],
+          ["Sofort-Transponieren (±12)", "Tonhöhe oder Oktave vor dem Export anpassen", "Manuell in der DAW nötig"],
+        ],
+      },
+      faqs: [
+        {
+          question: "Kann ich einfach eine Melodie ins Mikrofon summen und als MIDI speichern?",
+          lead: "Ja — Aufnahme starten, Melodie summen und in Sekunden eine Standard-.mid-Datei erhalten.",
+          body: "Ideal für Songwriter ohne MIDI-Keyboard.",
+        },
+        {
+          question: "Wozu dienen Monophon-Sperre und Atemfilter?",
+          lead: "Sie entfernen überlappende Oberton-Geisternoten und kurze Atemgeräusche in Echtzeit.",
+          body: "Jede Änderung aktualisiert Piano Roll und Export sofort ohne neue Analyse.",
+        },
+        {
+          question: "Funktionieren iPhone-Sprachmemos (.m4a)?",
+          lead: "Ja — .m4a, .mp3 und .wav werden 100 % lokal im Browser verarbeitet.",
+          body: "Ihre unveröffentlichten Gesangsideen verlassen niemals Ihr Gerät.",
+        },
+      ],
+    },
+
     "mp3-tag-editor": {
       metaTitle: "MP3 Tag Editor kostenlos online — Unbegrenzt, verlustfrei & ohne Anmeldung",
       metaDescription:

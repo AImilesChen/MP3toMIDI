@@ -418,3 +418,146 @@ export async function buildDualHandMidiBytes(
 
   return midi.toArray();
 }
+
+export type VocalRangePreset = "all" | "male" | "female";
+
+export const VOCAL_RANGE_BOUNDS: Record<
+  VocalRangePreset,
+  { minMidi: number; maxMidi: number; label: string }
+> = {
+  all: { minMidi: 40, maxMidi: 84, label: "E2–C6" },
+  male: { minMidi: 40, maxMidi: 67, label: "E2–G4" },
+  female: { minMidi: 53, maxMidi: 84, label: "F3–C6" },
+};
+
+export interface VocalCleanOptions {
+  rangePreset: VocalRangePreset;
+  monophonic: boolean;
+  minDurationSec: number;
+  transposeSemitones: number;
+}
+
+/**
+ * Cleans vocal/hummed note transcriptions in-memory (0ms, no AI re-run):
+ * - Filters to chosen vocal range
+ * - Removes ultra-short breath/sibilant blips
+ * - Enforces monophonic melody line (resolves overlapping harmonic ghost notes)
+ * - Applies semitone transposition
+ */
+export function cleanVocalNotes(
+  rawNotes: DetectedNote[],
+  options: VocalCleanOptions
+): DetectedNote[] {
+  const { minMidi, maxMidi } = VOCAL_RANGE_BOUNDS[options.rangePreset];
+
+  let filtered = rawNotes
+    .filter(
+      (n) =>
+        n.midi >= minMidi &&
+        n.midi <= maxMidi &&
+        n.duration >= options.minDurationSec
+    )
+    .map((n) => ({ ...n }))
+    .sort((a, b) => a.time - b.time || b.velocity - a.velocity);
+
+  if (options.monophonic && filtered.length > 1) {
+    const mono: DetectedNote[] = [];
+    for (const note of filtered) {
+      const prev = mono[mono.length - 1];
+      if (!prev) {
+        mono.push(note);
+        continue;
+      }
+      const prevEnd = prev.time + prev.duration;
+      // Simultaneous onset within 45ms -> keep stronger/higher-confidence note
+      if (Math.abs(note.time - prev.time) < 0.045) {
+        if (note.velocity > prev.velocity) {
+          mono[mono.length - 1] = note;
+        }
+        continue;
+      }
+      // Overlapping tail -> trim previous note cleanly so melody stays monophonic
+      if (note.time < prevEnd) {
+        const trimmedDur = note.time - prev.time;
+        if (trimmedDur >= Math.max(0.05, options.minDurationSec * 0.6)) {
+          prev.duration = Number(trimmedDur.toFixed(3));
+          mono.push(note);
+        } else if (note.velocity > prev.velocity) {
+          mono[mono.length - 1] = note;
+        }
+      } else {
+        mono.push(note);
+      }
+    }
+    filtered = mono;
+  }
+
+  return filtered.map((n) => {
+    const shifted = Math.max(21, Math.min(108, Math.round(n.midi + options.transposeSemitones)));
+    return {
+      ...n,
+      midi: shifted,
+      name: midiNumberToNoteName(shifted),
+    };
+  });
+}
+
+export async function buildCleanMelodyMidiBytes(
+  notes: DetectedNote[],
+  bpm = 120,
+  trackName = "Vocal Melody"
+): Promise<Uint8Array> {
+  const { Midi } = await import("@tonejs/midi");
+  const midi = new Midi();
+  midi.header.setTempo(Math.max(40, Math.min(240, Math.round(bpm || 120))));
+  const track = midi.addTrack();
+  track.name = trackName;
+  track.channel = 0;
+  track.instrument.number = 0;
+
+  for (const n of notes) {
+    track.addNote({
+      midi: Math.max(21, Math.min(108, Math.round(n.midi))),
+      time: Math.max(0, n.time),
+      duration: Math.max(0.05, n.duration),
+      velocity: Math.max(0.2, Math.min(1, n.velocity)),
+    });
+  }
+  return midi.toArray();
+}
+
+/**
+ * Sample monophonic vocal melody (with a couple of subtle breath/harmonic artifacts
+ * so visitors can see Monophonic Lock and Breath Filter working live).
+ */
+export async function createSampleVocalMelodyResult(): Promise<ConversionResult> {
+  const raw: Array<{ midi: number; time: number; duration: number; velocity: number }> = [
+    { midi: 60, time: 0.1, duration: 0.55, velocity: 0.82 },
+    { midi: 72, time: 0.11, duration: 0.12, velocity: 0.32 }, // overtone ghost
+    { midi: 62, time: 0.7, duration: 0.45, velocity: 0.8 },
+    { midi: 64, time: 1.2, duration: 0.75, velocity: 0.88 },
+    { midi: 58, time: 2.0, duration: 0.06, velocity: 0.25 }, // breath blip
+    { midi: 67, time: 2.1, duration: 0.6, velocity: 0.9 },
+    { midi: 65, time: 2.75, duration: 0.45, velocity: 0.82 },
+    { midi: 64, time: 3.25, duration: 0.85, velocity: 0.86 },
+    { midi: 62, time: 4.2, duration: 0.5, velocity: 0.78 },
+    { midi: 64, time: 4.75, duration: 0.5, velocity: 0.84 },
+    { midi: 67, time: 5.3, duration: 0.65, velocity: 0.9 },
+    { midi: 69, time: 6.0, duration: 0.55, velocity: 0.88 },
+    { midi: 67, time: 6.6, duration: 1.2, velocity: 0.85 },
+  ];
+
+  const notes: DetectedNote[] = raw.map((n) => ({
+    ...n,
+    name: midiNumberToNoteName(n.midi),
+  }));
+  const midiBytes = await buildCleanMelodyMidiBytes(notes, 110, "Sample Vocal Melody");
+
+  return {
+    notes,
+    durationSec: 8.0,
+    bpm: 110,
+    midiBytes,
+    fileName: "sample-vocal-melody.mid",
+  };
+}

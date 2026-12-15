@@ -16,6 +16,7 @@ import { MidiToMp3Workbench } from "@/components/tool/MidiToMp3Workbench";
 import { MidiToSheetWorkbench } from "@/components/tool/MidiToSheetWorkbench";
 import { Mp3ToSheetWorkbench } from "@/components/tool/Mp3ToSheetWorkbench";
 import { PianoToMidiWorkbench } from "@/components/tool/PianoToMidiWorkbench";
+import { VocalToMidiWorkbench } from "@/components/tool/VocalToMidiWorkbench";
 import { Mp3TagEditorWorkbench } from "@/components/tool/Mp3TagEditorWorkbench";
 import { RelatedToolsSection } from "@/components/sections/RelatedToolsSection";
 import { FaqSection } from "@/components/sections/FaqSection";
@@ -211,6 +212,8 @@ function renderWorkbenchForSlug(slug: ToolSlug, ctaLabel?: string) {
       return <Mp3ToSheetWorkbench />;
     case "piano-to-midi":
       return <PianoToMidiWorkbench />;
+    case "vocal-to-midi":
+      return <VocalToMidiWorkbench />;
     case "mp3-tag-editor":
       return <Mp3TagEditorWorkbench />;
   }
