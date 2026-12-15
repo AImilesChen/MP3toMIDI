@@ -299,7 +299,7 @@ export const IT_PAGES: LocalePagesDictionary = {
         },
         {
           title: "Consulta tonalità principale, relativa e Camelot",
-          desc: "Ottieni subito la tonalità più probabile, la relativa maggiore/minore e le chiavi compatibili per il mixaggio.",
+          desc: "Ottieni subito la tonalità più probabile, la relativa maggiore/minore e le tonalità compatibili per il mixaggio.",
         },
         {
           title: "Usa le 7 note della scala o imposta l'Auto-Tune",
@@ -551,7 +551,7 @@ export const IT_PAGES: LocalePagesDictionary = {
 
   legal: {
     about: {
-      metaTitle: "Chi siamo — MP3toMIDI.cc strumenti audio e MIDI gratuiti nel browser",
+      metaTitle: "Chi siamo — MP3toMIDI.cc: strumenti audio e MIDI gratuiti nel browser",
       metaDescription:
         "Scopri come MP3toMIDI.cc offre 10 strumenti audio e MIDI gratuiti al 100% locali nel browser e consulta i crediti open-source.",
       kicker: "CHI SIAMO",

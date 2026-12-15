@@ -2702,7 +2702,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         "Risposte chiare su privacy, precisione della trascrizione, formati supportati e diritti d'autore.",
     },
     finalCta: {
-      heading: "Basta tirare a indovinare le note ad orecchio",
+      heading: "Basta tirare a indovinare le note a orecchio",
       body: "Apri un file MP3 o WAV su MP3toMIDI.cc. Controlla le note sul Piano Roll e scarica un file .mid standard senza caricare nulla su server esterni.",
       button: "Converti MP3 in MIDI gratis",
       footnote: "100% locale nel browser · Senza registrazione · File .mid standard",
@@ -2919,7 +2919,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       saving: "Salvataggio...",
       saveDownload: "Salva e scarica .mp3",
       statusLoadedV2Prefix: "Tag esistenti caricati:",
-      statusLoadedV1: "Tag ID3v1 legacy caricati (verranno aggiornati a ID3v2.3 al salvataggio).",
+      statusLoadedV1: "Vecchi tag ID3v1 caricati (verranno aggiornati a ID3v2.3 al salvataggio).",
       statusNoTags: "Nessun tag ID3 trovato — compila i nuovi metadati qui sotto.",
       statusCoverUpdated: "Copertina aggiornata — clicca su Salva per esportare il .mp3.",
       statusSavedPrefix: "Salvato:",
